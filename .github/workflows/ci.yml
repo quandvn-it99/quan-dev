@@ -1,0 +1,62 @@
+# CI cho mọi PR vào main và mọi push lên main.
+# Đây là nguồn duy nhất của cấu hình CI (không còn bản mẫu trong docs/).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Chỉ huỷ run cũ của PR; run trên main luôn chạy hết để mỗi commit có trạng thái rõ ràng
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    name: Web – lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm --filter web lint
+      - run: pnpm --filter web typecheck
+      - run: pnpm --filter web test
+      - run: pnpm --filter web build
+
+  # TODO(test/p1-playwright-e2e): bỏ comment job e2e khi đã có Playwright,
+  # rồi thêm check "E2E – Playwright + axe" vào branch protection của main.
+  # e2e:
+  #   name: E2E – Playwright + axe
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 10
+  #   needs: web
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: pnpm/action-setup@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 22
+  #         cache: pnpm
+  #     - run: pnpm install --frozen-lockfile
+  #     - run: pnpm exec playwright install --with-deps chromium
+  #     - run: pnpm e2e
+  #     - uses: actions/upload-artifact@v4
+  #       if: failure()
+  #       with:
+  #         name: playwright-report
+  #         path: playwright-report/
+  #         retention-days: 7
+
+  # Phase 3: thêm job backend (dotnet build + dotnet test) tại đây

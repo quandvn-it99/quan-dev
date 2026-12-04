@@ -56,21 +56,23 @@ e2e/
 ## Task (mỗi task = 1 nhánh = 1 PR)
 
 1. `chore/p1-init-web-app` – pnpm workspace, Vite React TS, ESLint, Prettier, script chuẩn
-2. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
-3. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
-4. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
-5. `feat/p1-hero-section`
-6. `feat/p1-skills-and-marquee`
-7. `feat/p1-experience-timeline`
-8. `feat/p1-projects-section`
-9. `feat/p1-certifications-section`
-10. `feat/p1-contact-section`
-11. `feat/p1-scroll-animations`
-12. `feat/p1-seo-meta`
+2. `ci/p1-github-actions` – `.github/workflows/ci.yml` (nguồn duy nhất của CI; job `e2e` tạm comment), bật branch protection cho `main`
+3. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
+4. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
+5. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
+6. `feat/p1-hero-section`
+7. `feat/p1-skills-and-marquee`
+8. `feat/p1-experience-timeline`
+9. `feat/p1-projects-section`
+10. `feat/p1-certifications-section`
+11. `feat/p1-contact-section`
+12. `feat/p1-scroll-animations`
+13. `feat/p1-seo-meta`
     - Thêm `<meta name="description">` vào `apps/web/index.html` (nội dung theo ngôn ngữ, lấy từ i18n)
     - Thay `apps/web/public/favicon.svg`: chữ "Q" đang dùng `font-family="monospace"` nên mỗi máy hiển thị khác → đổi sang `<path>`
-13. `test/p1-playwright-e2e`
-14. `ci/p1-github-actions` – chép `docs/templates/ci.yml` vào `.github/workflows/`, bật branch protection cho `main`
+14. `test/p1-playwright-e2e`
+    - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
+    - Thêm check `E2E – Playwright + axe` vào branch protection của `main`
 15. `chore/p1-deploy`
 
 ## Điểm cần học trong phase này
