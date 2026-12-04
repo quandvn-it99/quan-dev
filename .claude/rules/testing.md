@@ -8,4 +8,4 @@
   - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
   - chạy trên Chromium desktop và một kích thước điện thoại
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
-- Trước khi báo xong việc: lint, typecheck, test đều phải xanh. Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.
+- Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.

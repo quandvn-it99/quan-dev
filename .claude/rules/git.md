@@ -25,6 +25,12 @@
 - Mô tả theo `.github/pull_request_template.md`.
 - Không tự merge. Chỉ merge khi người dùng gọi `/git-merge`.
 
+## CI (GitHub Actions)
+
+- Cấu hình CI chỉ có ở `.github/workflows/ci.yml`; không tạo bản mẫu song song trong `docs/`.
+- `main` được bảo vệ bằng ruleset `protect-main` trên GitHub. Check bắt buộc khớp với `name:` của job (hiện tại: `Web – lint, typecheck, test, build`). Đổi tên job hoặc thêm job bắt buộc (e2e, backend) thì nhắc người dùng cập nhật ruleset.
+- Nâng version action: lấy bản major mới nhất từ release trên GitHub, đọc release notes các bản major bị nhảy qua trước khi sửa.
+
 ## Cấm
 
 - Commit/push/merge khi người dùng chưa gọi skill

@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-04
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** `ci/p1-github-actions` (task 2 – CI, đưa lên trước Tailwind)
+**Nhánh đang làm:** _chưa có_
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -13,6 +13,14 @@
 - Bộ khung Claude Code: CLAUDE.md, `.claude/` (rules, skills, agent, settings), docs
 - Bản thiết kế giao diện trên Claude (hero, kỹ năng, kinh nghiệm, dự án, chứng chỉ, liên hệ, đổi ngôn ngữ VI/EN)
 - Task 1: monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier, Vitest) – PR #1
+- Task 2: CI GitHub Actions – PR #2 (đã merge, `dd9af4d`)
+  - `.github/workflows/ci.yml` là nguồn duy nhất (đã xoá `docs/templates/ci.yml`)
+  - Job `Web – lint, typecheck, test, build`: `format:check` → lint → typecheck → test → build
+  - Job `e2e` đang để dạng comment, bật lại ở task 14 (`test/p1-playwright-e2e`)
+  - Action bản chạy Node 24: checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7
+  - Task CI được đưa lên trước Tailwind; thứ tự task đã đánh lại trong `docs/phases/phase-1-main-site.md`
+- Repo `quan-dev` chuyển sang **public**; ruleset `protect-main` (Active, không ai bypass) cho `main`:
+  cấm xoá nhánh, bắt buộc PR (0 approval, chỉ squash merge), bắt buộc check `Web – lint, typecheck, test, build`, cấm force push
 
 ## Đang dở
 
@@ -20,8 +28,8 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 2: CI GitHub Actions (nhánh `ci/p1-github-actions`) → mở PR, rồi người dùng bật branch protection cho `main` (bắt buộc check `Web – lint, typecheck, test, build`; repo đang private nên cần chuyển public hoặc GitHub Pro)
-2. Task 3: Tailwind + font + design token (nhánh `chore/p1-tailwind-setup`)
+1. Task 3: Tailwind v4 + font + design token, `cn()` (nhánh `chore/p1-tailwind-setup`)
+2. Task 4: i18n VI/EN + `LanguageSwitcher` (nhánh `feat/p1-i18n-setup`)
 
 ## Còn treo / cần người dùng cung cấp
 

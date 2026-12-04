@@ -27,3 +27,32 @@ Mỗi mục: ngày · quyết định · lý do · phương án đã loại. Mu�
 ## 2026-12-04 · Squash merge, PR tiêu đề `#<số> - …`
 
 - **Lý do:** mỗi PR là một commit trên `main`, dễ đọc lịch sử; số trong tiêu đề lấy đúng số GitHub cấp nên không lệch.
+
+## 2026-12-04 · CI làm ngay sau khởi tạo (task 2), không để cuối phase
+
+- **Lý do:** mọi PR sau (Tailwind, i18n, các section) đều được lint/typecheck/test/build tự động; branch protection chặn merge khi CI đỏ. Job e2e tạm comment vì chưa có Playwright, bật lại ở task `test/p1-playwright-e2e`.
+- **Đã loại:** giữ CI là task 14 như kế hoạch ban đầu (13 PR đầu không có kiểm tra tự động).
+
+## 2026-12-04 · `.github/workflows/ci.yml` là nguồn duy nhất của CI
+
+- **Lý do:** giữ thêm bản mẫu `docs/templates/ci.yml` khiến mỗi lần sửa phải sửa 2 nơi. Job e2e để dạng comment ngay trong workflow, nên không cần bản mẫu.
+- **Cấu hình:** `permissions: contents: read`; `timeout-minutes: 10`; chỉ huỷ run cũ với PR (`cancel-in-progress` theo `pull_request`) để mỗi commit trên `main` luôn có trạng thái rõ; chạy `pnpm format:check` trước lint.
+- **Đã loại:** giữ template song song.
+
+## 2026-12-04 · Action dùng tag major chạy Node 24, chưa ghim SHA
+
+- **Lý do:** GitHub đã ngừng hỗ trợ Node 20 cho action; nâng lên checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7 (đã đọc release notes, không có breaking change ảnh hưởng). Dự án cá nhân nên tag major là đủ.
+- **Đã loại (tạm):** ghim action theo commit SHA (an toàn chuỗi cung ứng hơn nhưng khó cập nhật bằng tay).
+- **Xem lại khi:** bật Dependabot cho GitHub Actions → có thể chuyển sang ghim SHA.
+
+## 2026-12-04 · Repo public + ruleset `protect-main` cho `main`
+
+- **Lý do:** GitHub Free chỉ cho bật branch protection/ruleset với repo public. Đây là CV online nên code public cũng là một phần portfolio; repo không chứa secret (quy tắc cấm commit `.env`, connection string thật vẫn giữ nguyên). Dùng ruleset (cách GitHub khuyên dùng) thay cho branch protection kiểu cũ.
+- **Luật:** cấm xoá `main`; bắt buộc PR với 0 approval (tác giả không tự approve được) và chỉ cho squash merge (khớp `/git-merge`); bắt buộc check `Web – lint, typecheck, test, build`; cấm force push; không ai được bypass.
+- **Đã loại:** giữ private + GitHub Pro (tốn phí cho dự án cá nhân); giữ private không bảo vệ `main` (CI đỏ vẫn merge được).
+- **Xem lại khi:** thêm check bắt buộc mới (e2e ở task 14, backend ở Phase 3) → thêm vào ruleset.
+
+## 2026-12-04 · Chấp nhận `tsc -b` chạy 2 lần trong CI
+
+- **Lý do:** `typecheck` và `build` (`tsc -b && vite build`) đều chạy `tsc -b`; nhờ cache `.tsbuildinfo` nên tốn thêm rất ít, và giữ `build` tự kiểm tra kiểu khi chạy riêng.
+- **Đã loại (tạm):** đổi `build` thành chỉ `vite build`.
