@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-04
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** _chưa có_
+**Nhánh đang làm:** `docs/p1-wrap-up-tailwind` (chỉ tài liệu + skill, chưa commit)
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -13,27 +13,32 @@
 - Bộ khung Claude Code: CLAUDE.md, `.claude/` (rules, skills, agent, settings), docs
 - Bản thiết kế giao diện trên Claude (hero, kỹ năng, kinh nghiệm, dự án, chứng chỉ, liên hệ, đổi ngôn ngữ VI/EN)
 - Task 1: monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier, Vitest) – PR #1
-- Task 2: CI GitHub Actions – PR #2 (đã merge, `dd9af4d`)
-  - `.github/workflows/ci.yml` là nguồn duy nhất (đã xoá `docs/templates/ci.yml`)
-  - Job `Web – lint, typecheck, test, build`: `format:check` → lint → typecheck → test → build
-  - Job `e2e` đang để dạng comment, bật lại ở task 14 (`test/p1-playwright-e2e`)
-  - Action bản chạy Node 24: checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7
-  - Task CI được đưa lên trước Tailwind; thứ tự task đã đánh lại trong `docs/phases/phase-1-main-site.md`
-- Repo `quan-dev` chuyển sang **public**; ruleset `protect-main` (Active, không ai bypass) cho `main`:
-  cấm xoá nhánh, bắt buộc PR (0 approval, chỉ squash merge), bắt buộc check `Web – lint, typecheck, test, build`, cấm force push
+- Task 2: CI GitHub Actions – PR #2. Job `Web – lint, typecheck, test, build` (`format:check` → lint → typecheck → test → build); job `e2e` để comment, bật ở task 14
+- Repo `quan-dev` **public**; ruleset `protect-main` cho `main`: bắt buộc PR (0 approval, chỉ squash), bắt buộc check CI ở trên, cấm xoá/force push
+- Task 3: Tailwind v4 + font + design token + `cn()` – PR #5 (đã merge, `af1959c`)
+  - `@tailwindcss/vite`; token màu/font trong `@theme` ở `apps/web/src/styles/index.css`
+    (`background`, `foreground`, `muted`, `accent-teal/violet/amber/green`, `font-sans`, `font-mono`)
+  - Font tự host bằng `@fontsource` (Be Vietnam Pro 400–700, JetBrains Mono Variable) – lý do trong DECISIONS
+  - `apps/web/src/lib/cn.ts` (clsx + tailwind-merge) có test
+  - `prettier-plugin-tailwindcss` sắp xếp class, kể cả trong `cn(...)`
+  - Trang xem thử tạm `features/design-preview` đang là nội dung duy nhất của `App`
 
 ## Đang dở
 
-_Không có_
+- Nhánh `docs/p1-wrap-up-tailwind`: cập nhật HANDOFF, ROADMAP, rule frontend, skill `/git-commit` (`--body-file`). Chờ `/git-commit`.
 
 ## Lưu ý cho task sau
 
-- Task 6 (hero, `feat/p1-hero-section`): **xoá thư mục `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />` khỏi `App.tsx` (chỉ là trang xem thử token tạm thời từ task 3).
+- Task 6 (hero, `feat/p1-hero-section`): **xoá thư mục `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />` khỏi `App.tsx`. Hero phải có `<h1>` (trang preview chưa có).
+- **Không deploy** khi `design-preview` còn tồn tại.
+- Phase 2 (`apps/learn`): `.prettierrc.json` đang trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides` cho `apps/learn/**`.
 
 ## Việc tiếp theo
 
-1. Task 3: Tailwind v4 + font + design token, `cn()` (nhánh `chore/p1-tailwind-setup`)
-2. Task 4: i18n VI/EN + `LanguageSwitcher` (nhánh `feat/p1-i18n-setup`)
+1. `/git-commit` + `/git-merge` nhánh `docs/p1-wrap-up-tailwind`
+2. Task 4: i18n VI/EN + `LanguageSwitcher` có cờ, lưu localStorage (`feat/p1-i18n-setup`)
+3. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`)
+4. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
 
 ## Còn treo / cần người dùng cung cấp
 

@@ -32,6 +32,9 @@ src/
 - TypeScript `strict`. Không `any`; dữ liệu không rõ kiểu dùng `unknown` rồi thu hẹp.
 - Props khai báo bằng `type`, destructure trong tham số.
 - Style bằng Tailwind. Gộp class bằng helper `cn()` (clsx + tailwind-merge) trong `lib/cn.ts`.
+- Màu và font lấy từ design token trong `@theme` của `src/styles/index.css` (`bg-background`, `text-accent-teal`, `font-mono`); không viết mã hex hay tên font trong component. Cần màu mới thì thêm token ở đó.
+- Class Tailwind viết đủ tên (`'bg-accent-teal'`), không ghép chuỗi (`` `bg-${color}` ``) vì Tailwind quét source sẽ không thấy.
+- CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
 - Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
 - Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.

@@ -46,7 +46,10 @@ Lỗi → dừng, báo lỗi ngắn gọn bằng tiếng Việt, không commit.
 - `gh pr view --json number,url,title` để xem nhánh đã có PR chưa.
   - **Đã có PR**: chỉ push (bước 5), báo link PR, xong.
 - **Chưa có PR**:
-  1. `gh pr create --base main --head <nhánh> --title "<tóm tắt tiếng Anh>" --body "<mô tả>"`. Mô tả theo `.github/pull_request_template.md`: Tóm tắt, Thay đổi chính, Cách kiểm tra, Ảnh chụp (nếu đổi giao diện), Phase.
+  1. Viết mô tả theo `.github/pull_request_template.md` (Tóm tắt, Thay đổi chính, Cách kiểm tra, Ảnh chụp nếu đổi giao diện, Phase) vào một file markdown **ngoài repo** (thư mục scratchpad/temp), rồi tạo PR bằng `--body-file`:
+     `gh pr create --base main --head <nhánh> --title "<tóm tắt tiếng Anh>" --body-file <file>`
+     - **Luôn dùng `--body-file`, không dùng `--body "..."`**: trên Windows, PowerShell 5.1 làm hỏng dấu ngoặc kép khi truyền chuỗi nhiều dòng cho `gh` (lỗi `unknown arguments`).
+     - Ảnh chụp (desktop + mobile khi đổi giao diện): đặt cạnh file mô tả, tham chiếu `![Desktop](./preview-desktop.jpg)` trong mô tả và thêm `--attach ./preview-desktop.jpg` để `gh` tải ảnh lên.
   2. Lấy số PR GitHub vừa cấp: `gh pr view --json number`.
   3. Đổi tiêu đề thành `#<số> - <tóm tắt tiếng Anh>`: `gh pr edit <số> --title "#<số> - <tóm tắt>"`.
 
