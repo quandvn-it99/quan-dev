@@ -26,6 +26,10 @@
 
 _Không có_
 
+## Lưu ý cho task sau
+
+- Task 6 (hero, `feat/p1-hero-section`): **xoá thư mục `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />` khỏi `App.tsx` (chỉ là trang xem thử token tạm thời từ task 3).
+
 ## Việc tiếp theo
 
 1. Task 3: Tailwind v4 + font + design token, `cn()` (nhánh `chore/p1-tailwind-setup`)

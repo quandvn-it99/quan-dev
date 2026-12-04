@@ -61,6 +61,18 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Commit cũ:** `dd9af4d` (`#2 - …`) và `dedea10` (`docs(docs): …`) giữ nguyên; không viết lại lịch sử `main` (ruleset cấm force push).
 - **Đã loại:** để GitHub tự chọn tiêu đề; đặt "Default commit message: Pull request title" trong Settings (commit trên `main` sẽ là `#<số> - …`, không theo Conventional Commits).
 
+## 2026-12-04 · Tự host font bằng `@fontsource` thay vì Google Fonts
+
+- **Quyết định:** `@fontsource/be-vietnam-pro` (weight 400/500/600/700) và `@fontsource-variable/jetbrains-mono`, import trong `apps/web/src/styles/index.css`.
+- **Lý do:**
+  - Tốc độ: file `.woff2` được Vite build ra cùng domain với trang, tên có hash nên cache lâu dài; không thêm DNS + TLS tới 2 domain của Google. Trình duyệt đã chia cache theo site từ 2020 nên Google Fonts không còn lợi thế "font có sẵn trong cache".
+  - Lighthouse: không có CSS bên thứ ba chặn render; muốn tối ưu thêm có thể `preload` font chính.
+  - Quyền riêng tư: không gửi IP người xem cho Google (đã có án GDPR ở Đức năm 2022 vì nhúng Google Fonts).
+  - Vẫn có subset `vietnamese`/`latin`/`latin-ext` với `unicode-range`, trình duyệt chỉ tải phần cần; `font-display: swap` sẵn.
+  - Version ghim trong `pnpm-lock.yaml`, chạy được offline khi dev.
+- **Đã loại:** Google Fonts qua `<link>` (thêm kết nối bên thứ ba, lộ IP người xem, render-blocking).
+- **Xem lại khi:** cần weight/font mới → thêm `@import` tương ứng; Lighthouse báo font làm chậm LCP → thêm `<link rel="preload">` cho file font chính (task SEO/deploy).
+
 ## 2026-12-04 · Chấp nhận `tsc -b` chạy 2 lần trong CI
 
 - **Lý do:** `typecheck` và `build` (`tsc -b && vite build`) đều chạy `tsc -b`; nhờ cache `.tsbuildinfo` nên tốn thêm rất ít, và giữ `build` tự kiểm tra kiểu khi chạy riêng.
