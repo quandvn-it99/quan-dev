@@ -52,6 +52,15 @@ Mỗi mục: ngày · quyết định · lý do · phương án đã loại. Mu�
 - **Đã loại:** giữ private + GitHub Pro (tốn phí cho dự án cá nhân); giữ private không bảo vệ `main` (CI đỏ vẫn merge được).
 - **Xem lại khi:** thêm check bắt buộc mới (e2e ở task 14, backend ở Phase 3) → thêm vào ruleset.
 
+## 2026-12-04 · Commit squash trên `main` dùng Conventional Commits + `(#số)`
+
+Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
+
+- **Quyết định:** commit squash trên `main` có dạng `<type>(<scope>): <tóm tắt tiếng Anh> (#<số PR>)`, scope tuỳ chọn và bỏ khi trùng type (`docs: …`, không `docs(docs): …`). `/git-merge` luôn truyền `--subject`. Tiêu đề PR `#<số> - …` giữ nguyên nhưng chỉ để hiển thị trên GitHub.
+- **Lý do:** khi không truyền `--subject`, GitHub lấy commit message nếu PR có 1 commit, lấy tiêu đề PR nếu có nhiều commit, nên `main` có lẫn `#2 - …` và `docs(docs): …`. Định dạng thống nhất giúp `git log --oneline` dễ đọc và sau này tạo changelog tự động được; `(#số)` vẫn giữ liên kết tới PR.
+- **Commit cũ:** `dd9af4d` (`#2 - …`) và `dedea10` (`docs(docs): …`) giữ nguyên; không viết lại lịch sử `main` (ruleset cấm force push).
+- **Đã loại:** để GitHub tự chọn tiêu đề; đặt "Default commit message: Pull request title" trong Settings (commit trên `main` sẽ là `#<số> - …`, không theo Conventional Commits).
+
 ## 2026-12-04 · Chấp nhận `tsc -b` chạy 2 lần trong CI
 
 - **Lý do:** `typecheck` và `build` (`tsc -b && vite build`) đều chạy `tsc -b`; nhờ cache `.tsbuildinfo` nên tốn thêm rất ít, và giữ `build` tự kiểm tra kiểu khi chạy riêng.
