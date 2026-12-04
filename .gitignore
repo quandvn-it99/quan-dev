@@ -1,0 +1,33 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# Claude Code – cấu hình cá nhân, không chia sẻ
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/

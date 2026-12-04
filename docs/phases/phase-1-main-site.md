@@ -1,0 +1,81 @@
+# Phase 1 – Trang chính tĩnh (xxx.com)
+
+## Mục tiêu
+
+Trang profile song ngữ VI/EN dùng làm CV online, nhìn chuyên nghiệp, nhanh, đạt chuẩn accessibility. Chưa có backend.
+
+## Definition of Done
+
+- Tất cả section trong ROADMAP Phase 1 hoàn thành, nội dung thật (không còn placeholder `[...]`)
+- Chạy tốt từ 375px đến 1440px
+- Lighthouse ≥ 90 ở cả 4 mục; Playwright + axe xanh
+- CI xanh trên `main`; đã deploy lên xxx.com
+
+## Thiết kế tham chiếu
+
+Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFBAb
+
+- Nền tối `#0B0F14`, chữ `#E6E8EB`, phụ `#A9B1BA`
+- Màu nhấn: teal `#5EEAD4`, tím `#A5B4FC`, cam `#F5B971`, xanh lá `#86EFAC`
+- Font: Be Vietnam Pro (chữ), JetBrains Mono (nhãn, code)
+- Hiệu ứng: đốm sáng trôi nền, viền ảnh đại diện xoay, chữ tên gradient chạy, dải công nghệ chạy ngang, thẻ nổi khi hover, xuất hiện khi cuộn
+
+## Thư viện
+
+| Thư viện | Dùng cho |
+|---|---|
+| vite, react, react-dom, typescript | nền tảng |
+| tailwindcss v4 + @tailwindcss/vite | giao diện |
+| motion | animation |
+| lucide-react | icon |
+| i18next, react-i18next, i18next-browser-languagedetector | VI/EN |
+| clsx, tailwind-merge | gộp class (`cn()`) |
+| eslint, prettier, prettier-plugin-tailwindcss | chất lượng code |
+| vitest, @testing-library/react, @testing-library/jest-dom, jsdom | unit test |
+| @playwright/test, @axe-core/playwright | e2e + accessibility |
+
+## Cấu trúc
+
+```
+apps/web/
+  index.html
+  public/            favicon, og-image, robots.txt, sitemap.xml, cv.pdf
+  src/
+    app/App.tsx
+    components/layout/   Header.tsx, Footer.tsx, Section.tsx
+    components/ui/       Button.tsx, Badge.tsx, Card.tsx, LanguageSwitcher.tsx, FlagIcon.tsx
+    features/            hero/, tech-marquee/, skills/, experience/, projects/, certifications/, contact/
+    i18n/                index.ts, locales/vi.json, locales/en.json
+    content/             projects.ts, certifications.ts, experience.ts
+    lib/cn.ts
+    styles/index.css
+e2e/
+  home.spec.ts, language-switch.spec.ts, accessibility.spec.ts
+```
+
+## Task (mỗi task = 1 nhánh = 1 PR)
+
+1. `chore/p1-init-web-app` – pnpm workspace, Vite React TS, ESLint, Prettier, script chuẩn
+2. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
+3. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
+4. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
+5. `feat/p1-hero-section`
+6. `feat/p1-skills-and-marquee`
+7. `feat/p1-experience-timeline`
+8. `feat/p1-projects-section`
+9. `feat/p1-certifications-section`
+10. `feat/p1-contact-section`
+11. `feat/p1-scroll-animations`
+12. `feat/p1-seo-meta`
+13. `test/p1-playwright-e2e`
+14. `ci/p1-github-actions` – chép `docs/templates/ci.yml` vào `.github/workflows/`, bật branch protection cho `main`
+15. `chore/p1-deploy`
+
+## Điểm cần học trong phase này
+
+- Component, props, state, hooks (`useState`, `useEffect`) – so sánh với WebForms/Razor
+- TypeScript type cho props và dữ liệu
+- Tailwind utility class
+- i18n và context
+- Viết test với Testing Library và Playwright
+- Quy trình nhánh → PR → review → merge

@@ -1,0 +1,46 @@
+---
+paths:
+  - "apps/**/*.{ts,tsx,css,json}"
+  - "packages/**/*.{ts,tsx,css,json}"
+---
+
+# Frontend (React + TypeScript)
+
+## Cấu trúc một app (ví dụ `apps/web`)
+
+```
+src/
+  app/            App.tsx, providers, router (nếu có)
+  components/
+    ui/           nút, thẻ, badge… dùng lại được, không chứa nội dung cụ thể
+    layout/       Header, Footer, Section
+  features/       mỗi section/tính năng một thư mục
+    hero/         HeroSection.tsx, HeroSection.test.tsx, index.ts
+    experience/
+    projects/
+  i18n/           index.ts, locales/vi.json, locales/en.json
+  content/        dữ liệu tĩnh có cấu trúc (dự án, chứng chỉ…) – text hiển thị vẫn qua i18n
+  hooks/  lib/  styles/  assets/
+```
+
+- `features/*` chỉ import từ `components/`, `hooks/`, `lib/`, `i18n/`, `content/` – không import chéo giữa các feature.
+- Mỗi thư mục feature có `index.ts` export ra ngoài.
+
+## Code
+
+- Function component + hooks. Không class component.
+- TypeScript `strict`. Không `any`; dữ liệu không rõ kiểu dùng `unknown` rồi thu hẹp.
+- Props khai báo bằng `type`, destructure trong tham số.
+- Style bằng Tailwind. Gộp class bằng helper `cn()` (clsx + tailwind-merge) trong `lib/cn.ts`.
+- Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
+- Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
+- Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
+- Ngôn ngữ chọn được lưu localStorage, mặc định `vi`.
+
+## Accessibility và hiệu năng
+
+- Dùng thẻ đúng nghĩa: `<button>`, `<a href>`, `<nav>`, `<section>`, một `<h1>` mỗi trang.
+- Nút chỉ có icon phải có `aria-label`. Vùng bấm tối thiểu 44×44px.
+- Độ tương phản chữ ≥ 4.5:1.
+- Mục tiêu Lighthouse ≥ 90 cho cả 4 mục (Performance, Accessibility, Best Practices, SEO).
+- Mobile-first: thiết kế từ 375px trở lên.

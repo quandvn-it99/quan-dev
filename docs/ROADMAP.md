@@ -1,0 +1,50 @@
+# Roadmap
+
+Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong
+
+## Phase 1 – Trang chính tĩnh (xxx.com) 🟦
+
+Chi tiết: `docs/phases/phase-1-main-site.md`
+
+- [ ] Khởi tạo monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier)
+- [ ] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu
+- [ ] i18n VI/EN (react-i18next), nút đổi ngôn ngữ cờ 🇺🇸 EN / 🇻🇳 VN, lưu localStorage
+- [ ] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com)
+- [ ] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA
+- [ ] Dải công nghệ chạy ngang
+- [ ] Kỹ năng
+- [ ] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ
+- [ ] Dự án
+- [ ] Chứng chỉ Claude Certified
+- [ ] Liên hệ + footer
+- [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion
+- [ ] Responsive (375px → 1440px)
+- [ ] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml`
+- [ ] File CV PDF cho nút "Tải CV"
+- [ ] Vitest + Testing Library cho component chính
+- [ ] Playwright e2e + axe accessibility
+- [ ] GitHub Actions CI chạy trên mọi PR
+- [ ] Lighthouse ≥ 90 cả 4 mục
+- [ ] Deploy xxx.com
+
+## Phase 2 – Luyện tiếng Anh (learn.xxx.com) ⬜
+
+- [ ] Chốt tính năng (từ vựng, flashcard, quiz, theo dõi tiến độ…)
+- [ ] Tách code dùng chung sang `packages/ui` nếu cần
+- [ ] `apps/learn` chạy với dữ liệu mẫu (mock) trước khi có API
+
+## Phase 3 – Backend (learn-api.xxx.com) ⬜
+
+- [ ] Solution ASP.NET 10 theo `.claude/rules/backend.md`
+- [ ] EF Core + SQL Server, migration đầu tiên
+- [ ] API cho Phase 2, Swagger/OpenAPI
+- [ ] xUnit unit + integration test
+- [ ] Nối `apps/learn` vào API thật
+- [ ] CI cho backend, deploy
+
+## Phase 4 – Admin (admin.xxx.com) ⬜
+
+- [ ] Xác thực + phân quyền admin
+- [ ] Admin API
+- [ ] `apps/admin`: quản lý nội dung Phase 2 / dữ liệu Phase 3
+- [ ] Deploy
