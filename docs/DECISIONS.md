@@ -18,6 +18,12 @@ Mỗi mục: ngày · quyết định · lý do · phương án đã loại. Mu�
 - **Lý do:** Tailwind cho tốc độ làm giao diện và đồng bộ design token; Motion (Framer Motion) cho animation khi cuộn và hiệu ứng hover mượt, có hỗ trợ reduced-motion.
 - **Bổ sung từ Phase 4:** shadcn/ui cho form, bảng, dialog của trang admin.
 
+## 2026-12-04 · TypeScript 6.0 thay vì 7.0
+
+- **Lý do:** `typescript-eslint` 8.74 (bản mới nhất) khai báo peer `typescript >=4.8.4 <6.1.0`, chưa hỗ trợ TypeScript 7. Lint có kiểm tra kiểu (`strictTypeChecked`) cần typescript-eslint chạy ổn định, nên ghim `typescript@~6.0.3` (bản mới nhất trong khoảng hỗ trợ). ESLint 10 thì mọi plugin (typescript-eslint, react-hooks, react-refresh, eslint-config-prettier) đều hỗ trợ nên giữ bản mới nhất.
+- **Đã loại:** TypeScript 7 + bỏ qua cảnh báo peer (lint có thể lỗi ngầm khó đoán); bỏ lint có kiểm tra kiểu (mất nhiều luật hữu ích).
+- **Xem lại khi:** typescript-eslint phát hành bản có peer `typescript` bao gồm 7.x.
+
 ## 2026-12-04 · Squash merge, PR tiêu đề `#<số> - …`
 
 - **Lý do:** mỗi PR là một commit trên `main`, dễ đọc lịch sử; số trong tiêu đề lấy đúng số GitHub cấp nên không lệch.

@@ -67,6 +67,8 @@ e2e/
 10. `feat/p1-contact-section`
 11. `feat/p1-scroll-animations`
 12. `feat/p1-seo-meta`
+    - Thêm `<meta name="description">` vào `apps/web/index.html` (nội dung theo ngôn ngữ, lấy từ i18n)
+    - Thay `apps/web/public/favicon.svg`: chữ "Q" đang dùng `font-family="monospace"` nên mỗi máy hiển thị khác → đổi sang `<path>`
 13. `test/p1-playwright-e2e`
 14. `ci/p1-github-actions` – chép `docs/templates/ci.yml` vào `.github/workflows/`, bật branch protection cho `main`
 15. `chore/p1-deploy`
