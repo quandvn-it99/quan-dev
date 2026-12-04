@@ -3,9 +3,9 @@
 > File này được nạp tự động vào mọi phiên Claude Code (qua `@docs/HANDOFF.md` trong CLAUDE.md).
 > Cập nhật bằng `/wrap-up` cuối mỗi phiên. Giữ ngắn, chỉ ghi trạng thái hiện tại.
 
-**Cập nhật:** 2026-12-04
+**Cập nhật:** 2026-12-05
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** `docs/p1-wrap-up-tailwind` (chỉ tài liệu + skill, chưa commit)
+**Nhánh đang làm:** _chưa có_
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -22,10 +22,12 @@
   - `apps/web/src/lib/cn.ts` (clsx + tailwind-merge) có test
   - `prettier-plugin-tailwindcss` sắp xếp class, kể cả trong `cn(...)`
   - Trang xem thử tạm `features/design-preview` đang là nội dung duy nhất của `App`
+- Wrap-up task 3 – PR #6 (đã merge, `10b91de`): cập nhật HANDOFF/ROADMAP; `/git-commit` luôn tạo PR bằng `--body-file`
+  (+ `--attach` cho ảnh); rule frontend thêm quy ước design token, tên class Tailwind đầy đủ, import CSS trước `App`
 
 ## Đang dở
 
-- Nhánh `docs/p1-wrap-up-tailwind`: cập nhật HANDOFF, ROADMAP, rule frontend, skill `/git-commit` (`--body-file`). Chờ `/git-commit`.
+_Không có_
 
 ## Lưu ý cho task sau
 
@@ -35,10 +37,9 @@
 
 ## Việc tiếp theo
 
-1. `/git-commit` + `/git-merge` nhánh `docs/p1-wrap-up-tailwind`
-2. Task 4: i18n VI/EN + `LanguageSwitcher` có cờ, lưu localStorage (`feat/p1-i18n-setup`)
-3. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`)
-4. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
+1. Task 4: i18n VI/EN + `LanguageSwitcher` có cờ, lưu localStorage, **ngôn ngữ mặc định `en`** (`feat/p1-i18n-setup`)
+2. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`)
+3. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
 
 ## Còn treo / cần người dùng cung cấp
 
