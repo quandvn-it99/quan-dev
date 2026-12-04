@@ -40,6 +40,7 @@ packages/          Code dùng chung giữa các app (chỉ tạo khi thật sự
 backend/           Phase 3–4 – solution ASP.NET
 e2e/               Playwright tests
 docs/              ROADMAP, HANDOFF, DECISIONS, phases/
+.github/           workflows/ci.yml (CI), pull_request_template.md
 .claude/           rules, skills, agents, settings
 ```
 
@@ -54,10 +55,11 @@ pnpm --filter web build      # build
 pnpm --filter web lint       # ESLint
 pnpm --filter web typecheck  # tsc --noEmit
 pnpm --filter web test       # Vitest
+pnpm format:check            # Prettier (CI chạy bước này trước lint)
 pnpm e2e                     # Playwright
 ```
 
-Sau khi sửa code, tự chạy `lint`, `typecheck`, `test` của app liên quan trước khi báo xong.
+Sau khi sửa code, tự chạy `format:check` và `lint`, `typecheck`, `test` của app liên quan trước khi báo xong (giống CI).
 
 ## Git – quy tắc bắt buộc
 
