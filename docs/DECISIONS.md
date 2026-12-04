@@ -84,3 +84,11 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** trang là CV online, người đọc chính là nhà tuyển dụng nên tiếng Anh phù hợp nhất ở lần xem đầu tiên. Người đã chọn tiếng Việt thì lần sau vẫn giữ nhờ localStorage.
 - **Thay cho:** quy ước cũ "mặc định `vi`" trong `.claude/rules/frontend.md` (đã sửa). `apps/web/index.html` (`lang="vi"`) sửa ở task 4 (`feat/p1-i18n-setup`).
 - **Đã loại:** mặc định `vi`; tự nhận theo ngôn ngữ trình duyệt (cùng một nhà tuyển dụng có thể thấy ngôn ngữ khác nhau tuỳ máy, khó đoán).
+
+## 2026-12-05 · Tự đọc localStorage thay vì `i18next-browser-languagedetector`
+
+- **Quyết định:** `apps/web/src/i18n/languages.ts` tự đọc ngôn ngữ đã lưu (khoá `quandev.language`), kiểm tra bằng `isLanguage()`, không có thì dùng `en`. Chỉ lưu khi người dùng tự bấm chọn (`changeLanguage()` trong `src/i18n`), không lưu giá trị mặc định.
+- **Lý do:** quy ước chỉ có một nguồn (localStorage > `en`, xem mục "Ngôn ngữ mặc định là tiếng Anh"). Detector mặc định đọc thêm query, cookie, sessionStorage, ngôn ngữ trình duyệt, nên phải cấu hình tắt bớt; tự viết khoảng 15 dòng dễ đọc, dễ test, loại được giá trị rác (`fr`, `en-US`) và chịu được trình duyệt chặn storage (`try/catch`). Không lưu mặc định để người chưa từng chọn vẫn theo mặc định nếu sau này đổi.
+- **Kèm theo:** khoá dịch có kiểu (`CustomTypeOptions`, file gốc `en.json`); `<html lang>` cập nhật qua sự kiện `languageChanged` của i18next (đăng ký trước `init`), không dùng `useEffect` trong component.
+- **Đã loại:** `i18next-browser-languagedetector` với `order: ['localStorage']` (thêm một dependency cho một dòng `getItem`).
+- **Xem lại khi:** cần nhận ngôn ngữ từ URL (`?lang=vi`, `/vi/...`) cho SEO.

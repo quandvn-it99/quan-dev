@@ -33,11 +33,15 @@ src/
 - Props khai báo bằng `type`, destructure trong tham số.
 - Style bằng Tailwind. Gộp class bằng helper `cn()` (clsx + tailwind-merge) trong `lib/cn.ts`.
 - Màu và font lấy từ design token trong `@theme` của `src/styles/index.css` (`bg-background`, `text-accent-teal`, `font-mono`); không viết mã hex hay tên font trong component. Cần màu mới thì thêm token ở đó.
+  - Ngoại lệ duy nhất: màu cờ quốc gia trong `components/ui/FlagIcon.tsx` (là hình ảnh, không phải màu giao diện).
 - Class Tailwind viết đủ tên (`'bg-accent-teal'`), không ghép chuỗi (`` `bg-${color}` ``) vì Tailwind quét source sẽ không thấy.
 - CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
 - Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
 - Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
+  - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
+  - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
+  - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage + cập nhật `<html lang>`), không gọi thẳng `i18n.changeLanguage`.
 - Ngôn ngữ chọn được lưu localStorage. Thứ tự ưu tiên khi tải trang: **localStorage > mặc định `en`** (không tự nhận theo ngôn ngữ trình duyệt). Tiếng Việt chọn bằng nút cờ. Lý do: `docs/DECISIONS.md`.
 
 ## Accessibility và hiệu năng

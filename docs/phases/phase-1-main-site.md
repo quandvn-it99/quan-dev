@@ -29,10 +29,10 @@ Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFB
 | @fontsource/be-vietnam-pro, @fontsource-variable/jetbrains-mono | font tự host |
 | motion | animation |
 | lucide-react | icon |
-| i18next, react-i18next, i18next-browser-languagedetector | VI/EN |
+| i18next, react-i18next | VI/EN (tự đọc localStorage, không dùng languagedetector – xem DECISIONS) |
 | clsx, tailwind-merge | gộp class (`cn()`) |
 | eslint, prettier, prettier-plugin-tailwindcss | chất lượng code |
-| vitest, @testing-library/react, @testing-library/jest-dom, jsdom | unit test |
+| vitest, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event, jsdom | unit test |
 | @playwright/test, @axe-core/playwright | e2e + accessibility |
 
 ## Cấu trúc

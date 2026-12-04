@@ -37,6 +37,8 @@ export default defineConfig([
       'no-console': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/ban-ts-comment': 'error',
+      // Props and data shapes use `type` (see .claude/rules/frontend.md).
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       'no-restricted-syntax': [
         'error',
         {
@@ -44,6 +46,14 @@ export default defineConfig([
           message: 'Use named exports (see .claude/rules/naming.md).',
         },
       ],
+    },
+  },
+
+  {
+    // Module augmentation (e.g. src/i18n/i18next.d.ts) only works with `interface`.
+    files: ['**/*.d.ts'],
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': 'off',
     },
   },
 
