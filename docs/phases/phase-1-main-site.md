@@ -15,6 +15,11 @@ Trang profile song ngữ VI/EN dùng làm CV online, nhìn chuyên nghiệp, nha
 
 Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFBAb
 
+- Đọc mã nguồn: công cụ claude-artifacts `read_file`, slug `e993573f-6da3-4aa6-9028-81b3c4ff14b4`,
+  path `project/Main.dc.html` (HTML + CSS của mọi section; text VI/EN trong object `T` ở cuối file)
+- Khác biệt đã chốt so với bản thiết kế: nút ngôn ngữ ghi `VI` (thiết kế ghi `VN`), vùng bấm 44px (thiết kế 40px),
+  link luyện tiếng Anh là `learn.xxx.com` (thiết kế ghi `english.[TÊN-MIỀN]`)
+
 - Nền tối `#0B0F14`, chữ `#E6E8EB`, phụ `#A9B1BA`
 - Màu nhấn: teal `#5EEAD4`, tím `#A5B4FC`, cam `#F5B971`, xanh lá `#86EFAC`
 - Font: Be Vietnam Pro (chữ), JetBrains Mono (nhãn, code)

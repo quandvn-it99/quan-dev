@@ -10,20 +10,18 @@
 
 ## Đã xong
 
-- Bộ khung Claude Code: CLAUDE.md, `.claude/` (rules, skills, agent, settings), docs
-- Bản thiết kế giao diện trên Claude (hero, kỹ năng, kinh nghiệm, dự án, chứng chỉ, liên hệ, đổi ngôn ngữ VI/EN)
-- Task 1: monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier, Vitest) – PR #1
-- Task 2: CI GitHub Actions – PR #2. Job `Web – lint, typecheck, test, build` (`format:check` → lint → typecheck → test → build); job `e2e` để comment, bật ở task 14
-- Repo `quan-dev` **public**; ruleset `protect-main` cho `main`: bắt buộc PR (0 approval, chỉ squash), bắt buộc check CI ở trên, cấm xoá/force push
-- Task 3: Tailwind v4 + font + design token + `cn()` – PR #5 (đã merge, `af1959c`)
-  - `@tailwindcss/vite`; token màu/font trong `@theme` ở `apps/web/src/styles/index.css`
-    (`background`, `foreground`, `muted`, `accent-teal/violet/amber/green`, `font-sans`, `font-mono`)
-  - Font tự host bằng `@fontsource` (Be Vietnam Pro 400–700, JetBrains Mono Variable) – lý do trong DECISIONS
-  - `apps/web/src/lib/cn.ts` (clsx + tailwind-merge) có test
-  - `prettier-plugin-tailwindcss` sắp xếp class, kể cả trong `cn(...)`
-  - Trang xem thử tạm `features/design-preview` đang là nội dung duy nhất của `App`
-- Wrap-up task 3 – PR #6 (đã merge, `10b91de`): cập nhật HANDOFF/ROADMAP; `/git-commit` luôn tạo PR bằng `--body-file`
-  (+ `--attach` cho ảnh); rule frontend thêm quy ước design token, tên class Tailwind đầy đủ, import CSS trước `App`
+- Khung Claude Code (CLAUDE.md, `.claude/`, docs); bản thiết kế giao diện trên Claude
+- Task 1–3 (PR #1, #2, #5): monorepo pnpm + `apps/web`; CI `Web – lint, typecheck, test, build`
+  (job `e2e` để comment, bật ở task 14); repo public + ruleset `protect-main`; Tailwind v4, design token,
+  font tự host, `cn()`. Trang tạm `features/design-preview` vẫn là nội dung chính của `App`
+- Task 4: i18n VI/EN – PR #8 (đã merge, `88705ff`)
+  - `src/i18n/`: i18next + react-i18next, mặc định `en`, tự đọc localStorage (khoá `quandev.language`),
+    không dùng languagedetector; đổi ngôn ngữ qua `changeLanguage()` (lưu + cập nhật `<html lang>`)
+  - Khoá dịch có kiểu (`i18next.d.ts`, gốc `en.json`); `locales.test.ts` kiểm tra hai file cùng bộ khoá
+  - `components/ui/FlagIcon.tsx`, `LanguageSwitcher.tsx` (EN/VI, `aria-pressed`, endonym `aria-label`, `lang` từng nút),
+    đặt tạm trong `<header>` của `App.tsx`
+  - ESLint bắt `type` thay `interface` (trừ `.d.ts`); Vitest `restoreMocks: true`; thêm `@testing-library/user-event`
+  - `.claude/launch.json` có thêm `web-preview` (`vite preview`, cổng 4173)
 
 ## Đang dở
 
@@ -31,17 +29,23 @@ _Không có_
 
 ## Lưu ý cho task sau
 
-- Task 6 (hero, `feat/p1-hero-section`): **xoá thư mục `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />` khỏi `App.tsx`. Hero phải có `<h1>` (trang preview chưa có).
-- **Không deploy** khi `design-preview` còn tồn tại.
-- Task 5 (header): thay thẻ `<header>` tạm trong `App.tsx` bằng `<Header />` và đưa `LanguageSwitcher` vào menu.
-  Tính lại chiều cao: `<main>` đang `min-h-dvh` cộng header nên trang luôn có thanh cuộn → lớp ngoài `flex min-h-dvh flex-col`, `main` dùng `flex-1`.
-- Phase 2 (`apps/learn`): `.prettierrc.json` đang trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides` cho `apps/learn/**`.
+- Task 5 (header, `feat/p1-header-footer`):
+  - Thay `<header>` tạm trong `App.tsx` bằng `<Header />`, đưa `LanguageSwitcher` vào menu
+  - Tính lại chiều cao: `<main>` đang `min-h-dvh` cộng header nên trang luôn có thanh cuộn
+    → lớp ngoài `flex min-h-dvh flex-col`, `main` dùng `flex-1`
+  - Link "Luyện tiếng Anh" trỏ `learn.xxx.com` theo CLAUDE.md (bản thiết kế ghi `english.[TÊN-MIỀN]` – bỏ qua)
+- Text cho các section có sẵn song ngữ trong bản thiết kế (object `T` của `project/Main.dc.html`, xem
+  `docs/phases/phase-1-main-site.md`) – dùng làm nguồn cho `en.json`/`vi.json`, giữ nguyên placeholder `[...]`
+- Task 6 (hero, `feat/p1-hero-section`): **xoá `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />`
+  khỏi `App.tsx`. Hero phải có `<h1>`. **Không deploy** khi `design-preview` còn tồn tại.
+- Kiểm tra trên trình duyệt: nếu phiên khác đang chạy Vite dev ở 5173, build rồi dùng cấu hình `web-preview`
+- Phase 2 (`apps/learn`): `.prettierrc.json` đang trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`
 
 ## Việc tiếp theo
 
-1. Task 4: i18n VI/EN + `LanguageSwitcher` có cờ, lưu localStorage, **ngôn ngữ mặc định `en`** (`feat/p1-i18n-setup`)
-2. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`)
-3. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
+1. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`) – xem lưu ý ở trên
+2. Task 6: hero section (`feat/p1-hero-section`)
+3. Task 7: kỹ năng + dải công nghệ chạy ngang (`feat/p1-skills-and-marquee`)
 
 ## Còn treo / cần người dùng cung cấp
 

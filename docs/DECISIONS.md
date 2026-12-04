@@ -93,6 +93,23 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Đã loại:** `i18next-browser-languagedetector` với `order: ['localStorage']` (thêm một dependency cho một dòng `getItem`).
 - **Xem lại khi:** cần nhận ngôn ngữ từ URL (`?lang=vi`, `/vi/...`) cho SEO.
 
+## 2026-12-05 · ESLint bắt `type` thay cho `interface`
+
+- **Quyết định:** `@typescript-eslint/consistent-type-definitions: ['error', 'type']` trong `apps/web/eslint.config.js`; tắt luật này cho `**/*.d.ts`.
+- **Lý do:** bộ `stylisticTypeChecked` mặc định đòi `interface`, ngược với rule dự án "Props khai báo bằng `type`" (lộ ra khi `FlagIcon` là component đầu tiên có props). Để lint bắt đúng quy ước thay vì mỗi người tự nhớ. `.d.ts` được miễn vì bổ sung kiểu cho thư viện (`declare module 'i18next'`) chỉ làm được bằng `interface`.
+- **Đã loại:** đổi rule dự án sang `interface`; dùng `// eslint-disable` từng chỗ.
+
+## 2026-12-05 · Nút đổi ngôn ngữ: mã `VI`, tên ngôn ngữ không dịch, `lang` từng nút
+
+- **Quyết định:** chữ hiển thị `EN` / `VI` (bản thiết kế ghi `VN`); `aria-label` là tên ngôn ngữ viết bằng chính ngôn ngữ đó (`English`, `Tiếng Việt`), không đi qua i18n; mỗi nút có `lang` theo ngôn ngữ của nó; cờ là SVG inline, màu cờ viết hex trong `FlagIcon.tsx`.
+- **Lý do:** `VI` là mã ngôn ngữ, khớp `lang="vi"`; quốc gia đã thể hiện bằng cờ. Tên ngôn ngữ giữ nguyên để người không đọc được ngôn ngữ hiện tại vẫn tìm ra ngôn ngữ của mình. `lang` giúp trình đọc màn hình đọc đúng giọng (WCAG 3.1.2). Màu cờ là hình ảnh, không phải design token. Emoji cờ không hiển thị trên Windows.
+- **Đã loại:** `VN` theo bản thiết kế; dịch tên ngôn ngữ ("Vietnamese" khi trang tiếng Anh); emoji cờ; thêm token màu cờ vào `@theme`.
+
+## 2026-12-05 · `@testing-library/user-event` cho test tương tác, Vitest `restoreMocks`
+
+- **Lý do:** `user-event` mô phỏng chuỗi sự kiện thật (pointer, focus, keyboard) như người dùng, đúng cách Testing Library khuyên; `fireEvent` chỉ bắn một sự kiện. `restoreMocks: true` khôi phục `vi.spyOn` sau mỗi test kể cả khi `expect` lỗi giữa chừng, tránh mock rò sang test khác.
+- **Đã loại:** `fireEvent`; gọi `mockRestore()` thủ công cuối test.
+
 ## 2026-12-05 · Bỏ "ask" cho các lệnh git/gh mà `/git-commit` và `/git-merge` dùng
 
 - **Quyết định:** trong `.claude/settings.json`, bỏ khỏi `"ask"`: `git add`, `git commit`, `git push`, `git checkout main`, `gh pr create`, `gh pr edit`, `gh pr merge`. Giữ `"ask"` cho `git merge`, `git rebase`, `git reset`, `dotnet ef database update` (hai skill không dùng). `allowed-tools` của hai skill phủ đủ mọi lệnh chúng chạy (thêm `pnpm format:check` cho `/git-commit`, `git log *` cho `/git-merge`). Hai skill yêu cầu chạy từng lệnh riêng, không ghép `&&`, `;`, `|`, `$(...)`, để lệnh khớp đúng mẫu quyền. Người dùng tự sửa `settings.json` và `allowed-tools` (Claude không tự nới quyền của chính mình).
