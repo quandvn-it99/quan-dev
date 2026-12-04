@@ -26,6 +26,7 @@ Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFB
 |---|---|
 | vite, react, react-dom, typescript | nền tảng |
 | tailwindcss v4 + @tailwindcss/vite | giao diện |
+| @fontsource/be-vietnam-pro, @fontsource-variable/jetbrains-mono | font tự host |
 | motion | animation |
 | lucide-react | icon |
 | i18next, react-i18next, i18next-browser-languagedetector | VI/EN |

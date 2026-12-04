@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* Fonts are self-hosted via @fontsource (see docs/DECISIONS.md). */
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Design tokens: each variable becomes Tailwind utilities, e.g. --color-accent-teal -> bg-accent-teal. */
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: #0b0f14;
+  --color-foreground: #e6e8eb;
+  --color-muted: #a9b1ba;
+
+  --color-accent-teal: #5eead4;
+  --color-accent-violet: #a5b4fc;
+  --color-accent-amber: #f5b971;
+  --color-accent-green: #86efac;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
