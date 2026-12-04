@@ -6,7 +6,8 @@ Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong
 
 Chi tiết: `docs/phases/phase-1-main-site.md`
 
-- [ ] Khởi tạo monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier)
+- [x] Khởi tạo monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier)
+- [ ] GitHub Actions CI chạy trên mọi PR + branch protection cho `main` (job e2e bật ở task Playwright)
 - [ ] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu
 - [ ] i18n VI/EN (react-i18next), nút đổi ngôn ngữ cờ 🇺🇸 EN / 🇻🇳 VN, lưu localStorage
 - [ ] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com)
@@ -22,8 +23,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml`
 - [ ] File CV PDF cho nút "Tải CV"
 - [ ] Vitest + Testing Library cho component chính
-- [ ] Playwright e2e + axe accessibility
-- [ ] GitHub Actions CI chạy trên mọi PR
+- [ ] Playwright e2e + axe accessibility (bật job e2e trong CI)
 - [ ] Lighthouse ≥ 90 cả 4 mục
 - [ ] Deploy xxx.com
 
