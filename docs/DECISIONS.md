@@ -92,3 +92,37 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Kèm theo:** khoá dịch có kiểu (`CustomTypeOptions`, file gốc `en.json`); `<html lang>` cập nhật qua sự kiện `languageChanged` của i18next (đăng ký trước `init`), không dùng `useEffect` trong component.
 - **Đã loại:** `i18next-browser-languagedetector` với `order: ['localStorage']` (thêm một dependency cho một dòng `getItem`).
 - **Xem lại khi:** cần nhận ngôn ngữ từ URL (`?lang=vi`, `/vi/...`) cho SEO.
+
+## 2026-12-05 · ESLint bắt `type` thay cho `interface`
+
+- **Quyết định:** `@typescript-eslint/consistent-type-definitions: ['error', 'type']` trong `apps/web/eslint.config.js`; tắt luật này cho `**/*.d.ts`.
+- **Lý do:** bộ `stylisticTypeChecked` mặc định đòi `interface`, ngược với rule dự án "Props khai báo bằng `type`" (lộ ra khi `FlagIcon` là component đầu tiên có props). Để lint bắt đúng quy ước thay vì mỗi người tự nhớ. `.d.ts` được miễn vì bổ sung kiểu cho thư viện (`declare module 'i18next'`) chỉ làm được bằng `interface`.
+- **Đã loại:** đổi rule dự án sang `interface`; dùng `// eslint-disable` từng chỗ.
+
+## 2026-12-05 · Nút đổi ngôn ngữ: mã `VI`, tên ngôn ngữ không dịch, `lang` từng nút
+
+- **Quyết định:** chữ hiển thị `EN` / `VI` (bản thiết kế ghi `VN`); `aria-label` là tên ngôn ngữ viết bằng chính ngôn ngữ đó (`English`, `Tiếng Việt`), không đi qua i18n; mỗi nút có `lang` theo ngôn ngữ của nó; cờ là SVG inline, màu cờ viết hex trong `FlagIcon.tsx`.
+- **Lý do:** `VI` là mã ngôn ngữ, khớp `lang="vi"`; quốc gia đã thể hiện bằng cờ. Tên ngôn ngữ giữ nguyên để người không đọc được ngôn ngữ hiện tại vẫn tìm ra ngôn ngữ của mình. `lang` giúp trình đọc màn hình đọc đúng giọng (WCAG 3.1.2). Màu cờ là hình ảnh, không phải design token. Emoji cờ không hiển thị trên Windows.
+- **Đã loại:** `VN` theo bản thiết kế; dịch tên ngôn ngữ ("Vietnamese" khi trang tiếng Anh); emoji cờ; thêm token màu cờ vào `@theme`.
+
+## 2026-12-05 · `@testing-library/user-event` cho test tương tác, Vitest `restoreMocks`
+
+- **Quyết định:** test tương tác dùng `user-event` (`const user = userEvent.setup()`); bật `restoreMocks: true` trong `test` của `apps/web/vite.config.ts`.
+- **Lý do:** `user-event` mô phỏng chuỗi sự kiện thật (pointer, focus, keyboard) như người dùng, đúng cách Testing Library khuyên; `fireEvent` chỉ bắn một sự kiện. `restoreMocks: true` khôi phục `vi.spyOn` sau mỗi test kể cả khi `expect` lỗi giữa chừng, tránh mock rò sang test khác.
+- **Đã loại:** `fireEvent`; gọi `mockRestore()` thủ công cuối test.
+
+## 2026-12-05 · Bỏ "ask" cho các lệnh git/gh mà `/git-commit` và `/git-merge` dùng
+
+- **Quyết định:** trong `.claude/settings.json`, bỏ khỏi `"ask"`: `git add`, `git commit`, `git push`, `git checkout main`, `gh pr create`, `gh pr edit`, `gh pr merge`. Giữ `"ask"` cho `git merge`, `git rebase`, `git reset`, `dotnet ef database update` (hai skill không dùng). `allowed-tools` của hai skill phủ đủ mọi lệnh chúng chạy (thêm `pnpm format:check` cho `/git-commit`, `git log *` cho `/git-merge`). Hai skill yêu cầu chạy từng lệnh riêng, không ghép `&&`, `;`, `|`, `$(...)`, để lệnh khớp đúng mẫu quyền. Người dùng tự sửa `settings.json` và `allowed-tools` (Claude không tự nới quyền của chính mình).
+- **Lý do:** việc gọi `/git-commit` hay `/git-merge` đã là lời đồng ý của người dùng; hỏi lại từng lệnh bên trong (5–10 lần mỗi skill) chỉ làm chậm mà không thêm an toàn.
+- **Lớp bảo vệ còn lại:**
+  - `"deny"` (mỗi mẫu có cả dạng trần lẫn dạng có đuôi ` *`):
+    - force push mọi dạng: `git push --force *`, `git push --force-with-lease *`, `git push -f *`, và cờ đặt ở cuối `git push * --force`, `git push * --force *`, `git push * -f`
+    - push lên `main`: `git push origin main`, `git push -u origin main`, `git push origin HEAD:main` (mỗi lệnh kèm biến thể ` *`)
+    - đọc `.env`, `.env.*` ở mọi thư mục
+  - `"allow"` toàn cục chỉ còn `git branch --show-current`; `git branch -D` chỉ chạy được trong `/git-merge` (qua `allowed-tools`), không thể xoá nhánh tuỳ ý ngoài skill
+  - Ruleset `protect-main` trên GitHub: `main` chỉ nhận PR squash, CI bắt buộc xanh, cấm force push và xoá – chặn cả những cách push mà mẫu deny không bắt được
+  - Hai skill có `disable-model-invocation: true`: Claude không tự gọi được, chỉ chạy khi người dùng gõ lệnh
+  - CLAUDE.md và `.claude/rules/git.md`: không commit/push/merge khi người dùng chưa gọi skill; không force push, không rewrite history
+  - Ngoài lúc chạy skill, `git add/commit/push` và `gh pr *` không nằm trong `"allow"` nên vẫn phải hỏi theo mặc định
+- **Đã loại:** giữ `"ask"` (hỏi lặp lại dù người dùng đã gọi skill); chuyển các lệnh này vào `"allow"` toàn cục (Claude chạy được cả ngoài skill).

@@ -30,7 +30,8 @@ src/
 
 - Function component + hooks. Không class component.
 - TypeScript `strict`. Không `any`; dữ liệu không rõ kiểu dùng `unknown` rồi thu hẹp.
-- Props khai báo bằng `type`, destructure trong tham số.
+- Props khai báo bằng `type`, destructure trong tham số. ESLint (`consistent-type-definitions`) bắt lỗi nếu dùng `interface`; `interface` chỉ dùng trong `.d.ts` để bổ sung kiểu cho thư viện (module augmentation).
+- `@ts-expect-error` chỉ dùng khi cố ý kiểm tra một lỗi kiểu (ví dụ test khoá dịch sai) và luôn kèm mô tả: `// @ts-expect-error -- <lý do>` (luật `ban-ts-comment`). Không dùng `@ts-ignore`.
 - Style bằng Tailwind. Gộp class bằng helper `cn()` (clsx + tailwind-merge) trong `lib/cn.ts`.
 - Màu và font lấy từ design token trong `@theme` của `src/styles/index.css` (`bg-background`, `text-accent-teal`, `font-mono`); không viết mã hex hay tên font trong component. Cần màu mới thì thêm token ở đó.
   - Ngoại lệ duy nhất: màu cờ quốc gia trong `components/ui/FlagIcon.tsx` (là hình ảnh, không phải màu giao diện).

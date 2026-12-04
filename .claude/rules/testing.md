@@ -3,6 +3,9 @@
 - Tính năng mới có test đi kèm trong cùng nhánh.
 - Frontend unit/component: Vitest + React Testing Library, file đặt cạnh component (`X.test.tsx`).
   - Test hành vi người dùng thấy (`getByRole`, `getByText`), không test chi tiết cài đặt.
+  - Tương tác (click, gõ phím) dùng `@testing-library/user-event` (`const user = userEvent.setup()`), không dùng `fireEvent`.
+  - Mock tự được khôi phục sau mỗi test (`restoreMocks: true` trong `vite.config.ts`), không cần gọi `mockRestore()`.
+  - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
   - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
