@@ -27,7 +27,9 @@ Làm lần lượt, dừng lại và báo nếu bước nào lỗi. Quy tắc ch
 
 ## 3. Kiểm tra chất lượng
 
-Chạy cho từng phần có thay đổi:
+- `pnpm format:check` (một lần cho cả repo, luôn chạy – đây là bước đầu tiên của CI)
+
+Rồi chạy cho từng phần có thay đổi:
 - `apps/<app>`: `pnpm --filter <app> lint`, `typecheck`, `test`
 - `backend/`: `dotnet build backend` và `dotnet test backend`
 

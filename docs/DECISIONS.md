@@ -107,6 +107,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 
 ## 2026-12-05 · `@testing-library/user-event` cho test tương tác, Vitest `restoreMocks`
 
+- **Quyết định:** test tương tác dùng `user-event` (`const user = userEvent.setup()`); bật `restoreMocks: true` trong `test` của `apps/web/vite.config.ts`.
 - **Lý do:** `user-event` mô phỏng chuỗi sự kiện thật (pointer, focus, keyboard) như người dùng, đúng cách Testing Library khuyên; `fireEvent` chỉ bắn một sự kiện. `restoreMocks: true` khôi phục `vi.spyOn` sau mỗi test kể cả khi `expect` lỗi giữa chừng, tránh mock rò sang test khác.
 - **Đã loại:** `fireEvent`; gọi `mockRestore()` thủ công cuối test.
 
@@ -115,7 +116,11 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Quyết định:** trong `.claude/settings.json`, bỏ khỏi `"ask"`: `git add`, `git commit`, `git push`, `git checkout main`, `gh pr create`, `gh pr edit`, `gh pr merge`. Giữ `"ask"` cho `git merge`, `git rebase`, `git reset`, `dotnet ef database update` (hai skill không dùng). `allowed-tools` của hai skill phủ đủ mọi lệnh chúng chạy (thêm `pnpm format:check` cho `/git-commit`, `git log *` cho `/git-merge`). Hai skill yêu cầu chạy từng lệnh riêng, không ghép `&&`, `;`, `|`, `$(...)`, để lệnh khớp đúng mẫu quyền. Người dùng tự sửa `settings.json` và `allowed-tools` (Claude không tự nới quyền của chính mình).
 - **Lý do:** việc gọi `/git-commit` hay `/git-merge` đã là lời đồng ý của người dùng; hỏi lại từng lệnh bên trong (5–10 lần mỗi skill) chỉ làm chậm mà không thêm an toàn.
 - **Lớp bảo vệ còn lại:**
-  - `"deny"` giữ nguyên và bổ sung: cấm `git push --force`/`-f`, push lên `main` (`git push origin main`, `git push origin main *`, `git push -u origin main*`, `git push origin HEAD:main *`), đọc `.env`
+  - `"deny"` (mỗi mẫu có cả dạng trần lẫn dạng có đuôi ` *`):
+    - force push mọi dạng: `git push --force *`, `git push --force-with-lease *`, `git push -f *`, và cờ đặt ở cuối `git push * --force`, `git push * --force *`, `git push * -f`
+    - push lên `main`: `git push origin main`, `git push -u origin main`, `git push origin HEAD:main` (mỗi lệnh kèm biến thể ` *`)
+    - đọc `.env`, `.env.*` ở mọi thư mục
+  - `"allow"` toàn cục chỉ còn `git branch --show-current`; `git branch -D` chỉ chạy được trong `/git-merge` (qua `allowed-tools`), không thể xoá nhánh tuỳ ý ngoài skill
   - Ruleset `protect-main` trên GitHub: `main` chỉ nhận PR squash, CI bắt buộc xanh, cấm force push và xoá – chặn cả những cách push mà mẫu deny không bắt được
   - Hai skill có `disable-model-invocation: true`: Claude không tự gọi được, chỉ chạy khi người dùng gõ lệnh
   - CLAUDE.md và `.claude/rules/git.md`: không commit/push/merge khi người dùng chưa gọi skill; không force push, không rewrite history
