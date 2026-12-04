@@ -22,6 +22,11 @@ Viết lại toàn bộ theo mẫu sẵn trong file (giữ ngắn, tối đa ~60
 - Việc tiếp theo (3–5 việc, theo thứ tự)
 - Vấn đề / câu hỏi còn treo
 
+**Viết theo trạng thái SAU KHI PR chứa chính các thay đổi wrap-up này được merge** (người đọc HANDOFF là phiên sau, đọc trên `main`):
+- Không ghi nhánh docs/wrap-up đang dùng để lưu tài liệu vào "Nhánh đang làm"; không ghi PR của nó vào "PR đang mở".
+- Không đặt việc commit/merge nhánh đó vào "Đang dở" hay "Việc tiếp theo".
+- Nếu wrap-up nằm chung nhánh với một tính năng còn dở (chưa xong, chưa merge), vẫn ghi tính năng đó như bình thường.
+
 ## 3. Cập nhật `docs/ROADMAP.md`
 
 Tick `- [x]` các task đã xong (đã merge hoặc đã code xong trên nhánh, ghi rõ).
