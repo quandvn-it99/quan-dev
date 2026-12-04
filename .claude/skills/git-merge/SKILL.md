@@ -2,12 +2,14 @@
 name: git-merge
 description: Merge Pull Request của nhánh hiện tại vào main, sau đó checkout main, xoá nhánh đã merge và pull code mới nhất. Chỉ chạy khi người dùng gọi /git-merge.
 disable-model-invocation: true
-allowed-tools: Bash(git status *) Bash(git branch *) Bash(git switch main) Bash(git checkout main) Bash(git pull *) Bash(git fetch *) Bash(git push origin --delete *) Bash(gh pr view *) Bash(gh pr checks *) Bash(gh pr review *) Bash(gh pr merge *)
+allowed-tools: Bash(git status *) Bash(git branch *) Bash(git switch main) Bash(git checkout main) Bash(git pull *) Bash(git fetch *) Bash(git push origin --delete *) Bash(gh pr view *) Bash(gh pr checks *) Bash(gh pr review *) Bash(gh pr merge *) Bash(git log *)
 ---
 
 # /git-merge
 
 Làm lần lượt, dừng lại và báo nếu bước nào lỗi.
+
+**Chạy mỗi lệnh git/gh/pnpm trong một lần gọi riêng**, không ghép bằng `&&`, `;`, `|` hay `$(...)` và không `cd` trước lệnh, để lệnh khớp đúng mẫu quyền trong `allowed-tools` / `.claude/settings.json`. Lệnh ghép không khớp mẫu sẽ bị hỏi lại hoặc bị chặn.
 
 ## 1. Kiểm tra
 

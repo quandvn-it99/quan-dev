@@ -3,7 +3,7 @@ name: git-commit
 description: Commit thay đổi hiện tại, push nhánh và tạo Pull Request vào main với tiêu đề "#<số PR> - <tóm tắt>". Chỉ chạy khi người dùng gọi /git-commit.
 argument-hint: "[ghi chú thêm cho commit, tuỳ chọn]"
 disable-model-invocation: true
-allowed-tools: Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git branch *) Bash(git switch -c *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr view *) Bash(gh pr create *) Bash(gh pr edit *) Bash(pnpm --filter *) Bash(dotnet build *) Bash(dotnet test *)
+allowed-tools: Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git branch *) Bash(git switch -c *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr view *) Bash(gh pr create *) Bash(gh pr edit *) Bash(pnpm --filter *) Bash(dotnet build *) Bash(dotnet test *) Bash(pnpm format:check)
 ---
 
 # /git-commit
@@ -11,6 +11,8 @@ allowed-tools: Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git bran
 Ghi chú của người dùng (có thể trống): $ARGUMENTS
 
 Làm lần lượt, dừng lại và báo nếu bước nào lỗi. Quy tắc chi tiết: `.claude/rules/git.md`.
+
+**Chạy mỗi lệnh git/gh/pnpm trong một lần gọi riêng**, không ghép bằng `&&`, `;`, `|` hay `$(...)` và không `cd` trước lệnh, để lệnh khớp đúng mẫu quyền trong `allowed-tools` / `.claude/settings.json`. Lệnh ghép không khớp mẫu sẽ bị hỏi lại hoặc bị chặn.
 
 ## 1. Kiểm tra nhánh
 

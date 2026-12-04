@@ -16,16 +16,9 @@
       "Bash(dotnet format *)"
     ],
     "ask": [
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git push *)",
       "Bash(git merge *)",
       "Bash(git rebase *)",
       "Bash(git reset *)",
-      "Bash(git checkout main *)",
-      "Bash(gh pr create *)",
-      "Bash(gh pr edit *)",
-      "Bash(gh pr merge *)",
       "Bash(dotnet ef database update *)"
     ],
     "deny": [
@@ -36,7 +29,9 @@
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./**/.env)",
-      "Read(./**/.env.*)"
+      "Read(./**/.env.*)",
+      "Bash(git push -u origin main*)",
+      "Bash(git push origin main)"
     ]
   }
 }

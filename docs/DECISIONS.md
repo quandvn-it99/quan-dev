@@ -92,3 +92,15 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Kèm theo:** khoá dịch có kiểu (`CustomTypeOptions`, file gốc `en.json`); `<html lang>` cập nhật qua sự kiện `languageChanged` của i18next (đăng ký trước `init`), không dùng `useEffect` trong component.
 - **Đã loại:** `i18next-browser-languagedetector` với `order: ['localStorage']` (thêm một dependency cho một dòng `getItem`).
 - **Xem lại khi:** cần nhận ngôn ngữ từ URL (`?lang=vi`, `/vi/...`) cho SEO.
+
+## 2026-12-05 · Bỏ "ask" cho các lệnh git/gh mà `/git-commit` và `/git-merge` dùng
+
+- **Quyết định:** trong `.claude/settings.json`, bỏ khỏi `"ask"`: `git add`, `git commit`, `git push`, `git checkout main`, `gh pr create`, `gh pr edit`, `gh pr merge`. Giữ `"ask"` cho `git merge`, `git rebase`, `git reset`, `dotnet ef database update` (hai skill không dùng). `allowed-tools` của hai skill phủ đủ mọi lệnh chúng chạy (thêm `pnpm format:check` cho `/git-commit`, `git log *` cho `/git-merge`). Hai skill yêu cầu chạy từng lệnh riêng, không ghép `&&`, `;`, `|`, `$(...)`, để lệnh khớp đúng mẫu quyền. Người dùng tự sửa `settings.json` và `allowed-tools` (Claude không tự nới quyền của chính mình).
+- **Lý do:** việc gọi `/git-commit` hay `/git-merge` đã là lời đồng ý của người dùng; hỏi lại từng lệnh bên trong (5–10 lần mỗi skill) chỉ làm chậm mà không thêm an toàn.
+- **Lớp bảo vệ còn lại:**
+  - `"deny"` giữ nguyên và bổ sung: cấm `git push --force`/`-f`, push lên `main` (`git push origin main`, `git push origin main *`, `git push -u origin main*`, `git push origin HEAD:main *`), đọc `.env`
+  - Ruleset `protect-main` trên GitHub: `main` chỉ nhận PR squash, CI bắt buộc xanh, cấm force push và xoá – chặn cả những cách push mà mẫu deny không bắt được
+  - Hai skill có `disable-model-invocation: true`: Claude không tự gọi được, chỉ chạy khi người dùng gõ lệnh
+  - CLAUDE.md và `.claude/rules/git.md`: không commit/push/merge khi người dùng chưa gọi skill; không force push, không rewrite history
+  - Ngoài lúc chạy skill, `git add/commit/push` và `gh pr *` không nằm trong `"allow"` nên vẫn phải hỏi theo mặc định
+- **Đã loại:** giữ `"ask"` (hỏi lặp lại dù người dùng đã gọi skill); chuyển các lệnh này vào `"allow"` toàn cục (Claude chạy được cả ngoài skill).
