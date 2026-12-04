@@ -38,7 +38,7 @@ src/
 - Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
 - Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
-- Ngôn ngữ chọn được lưu localStorage, mặc định `vi`.
+- Ngôn ngữ chọn được lưu localStorage. Thứ tự ưu tiên khi tải trang: **localStorage > mặc định `en`** (không tự nhận theo ngôn ngữ trình duyệt). Tiếng Việt chọn bằng nút cờ. Lý do: `docs/DECISIONS.md`.
 
 ## Accessibility và hiệu năng
 

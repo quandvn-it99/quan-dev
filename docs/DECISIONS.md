@@ -77,3 +77,10 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 
 - **Lý do:** `typecheck` và `build` (`tsc -b && vite build`) đều chạy `tsc -b`; nhờ cache `.tsbuildinfo` nên tốn thêm rất ít, và giữ `build` tự kiểm tra kiểu khi chạy riêng.
 - **Đã loại (tạm):** đổi `build` thành chỉ `vite build`.
+
+## 2026-12-05 · Ngôn ngữ mặc định là tiếng Anh (`en`)
+
+- **Quyết định:** trang tải lần đầu hiển thị tiếng Anh; tiếng Việt chọn bằng nút cờ. Thứ tự ưu tiên: ngôn ngữ đã lưu trong localStorage > mặc định `en`.
+- **Lý do:** trang là CV online, người đọc chính là nhà tuyển dụng nên tiếng Anh phù hợp nhất ở lần xem đầu tiên. Người đã chọn tiếng Việt thì lần sau vẫn giữ nhờ localStorage.
+- **Thay cho:** quy ước cũ "mặc định `vi`" trong `.claude/rules/frontend.md` (đã sửa). `apps/web/index.html` (`lang="vi"`) sửa ở task 4 (`feat/p1-i18n-setup`).
+- **Đã loại:** mặc định `vi`; tự nhận theo ngôn ngữ trình duyệt (cùng một nhà tuyển dụng có thể thấy ngôn ngữ khác nhau tuỳ máy, khó đoán).
