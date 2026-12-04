@@ -35,7 +35,7 @@ Lỗi → dừng, báo lỗi ngắn gọn bằng tiếng Việt, không commit.
 
 - `git add -A`
 - Nếu thay đổi gồm nhiều việc không liên quan, tách thành nhiều commit (add theo đường dẫn).
-- Message: Conventional Commits tiếng Anh, `<type>(<scope>): <làm gì>`, ≤ 72 ký tự, nêu rõ làm gì. Thêm thân commit gạch đầu dòng nếu cần giải thích vì sao.
+- Message: Conventional Commits tiếng Anh, `<type>(<scope>): <làm gì>` hoặc `<type>: <làm gì>` (scope tuỳ chọn, bỏ khi trùng type – xem `.claude/rules/git.md`), ≤ 72 ký tự, nêu rõ làm gì. Thêm thân commit gạch đầu dòng nếu cần giải thích vì sao.
 
 ## 5. Push
 
