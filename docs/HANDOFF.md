@@ -33,6 +33,8 @@ _Không có_
 
 - Task 6 (hero, `feat/p1-hero-section`): **xoá thư mục `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />` khỏi `App.tsx`. Hero phải có `<h1>` (trang preview chưa có).
 - **Không deploy** khi `design-preview` còn tồn tại.
+- Task 5 (header): thay thẻ `<header>` tạm trong `App.tsx` bằng `<Header />` và đưa `LanguageSwitcher` vào menu.
+  Tính lại chiều cao: `<main>` đang `min-h-dvh` cộng header nên trang luôn có thanh cuộn → lớp ngoài `flex min-h-dvh flex-col`, `main` dùng `flex-1`.
 - Phase 2 (`apps/learn`): `.prettierrc.json` đang trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides` cho `apps/learn/**`.
 
 ## Việc tiếp theo

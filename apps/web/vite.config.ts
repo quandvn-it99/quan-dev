@@ -9,5 +9,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     globals: false,
+    // Undo vi.spyOn / vi.fn mocks after every test, even when an assertion fails mid-test.
+    restoreMocks: true,
   },
 });

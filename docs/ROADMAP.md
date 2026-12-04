@@ -10,7 +10,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] GitHub Actions CI chạy trên mọi PR (PR #2; job e2e bật ở task Playwright)
 - [x] Branch protection cho `main`: bắt buộc CI xanh, không bắt buộc approve (ruleset `protect-main`, repo public)
 - [x] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu (PR #5; font tự host bằng `@fontsource`)
-- [ ] i18n VI/EN (react-i18next), nút đổi ngôn ngữ cờ 🇺🇸 EN / 🇻🇳 VN, lưu localStorage
+- [ ] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en`
 - [ ] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com)
 - [ ] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA
 - [ ] Dải công nghệ chạy ngang
