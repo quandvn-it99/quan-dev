@@ -58,6 +58,14 @@ src/
     `--animate-*` + `@keyframes` trong `@theme` của `src/styles/index.css`, dùng trong component **chỉ** với tiền tố
     `motion-safe:` (`motion-safe:animate-fade-up`); hover dịch chuyển cũng vậy (`motion-safe:hover:-translate-y-0.5`).
   - Theo cuộn hoặc theo tương tác cần JS (xuất hiện khi cuộn, kéo, chuyển trạng thái): Motion, kiểm tra `useReducedMotion`.
+- Hiệu ứng nền / quầng sáng lớn: dùng `radial-gradient` (`bg-radial-[closest-side] from-<token> to-transparent`), không
+  dùng `filter: blur` lớn (nặng trên điện thoại khi đang chuyển động).
+- Phần tử cố ý tràn ra ngoài (quầng sáng, thẻ trôi): `overflow-x-clip` đặt trên phần tử **rộng hết màn hình**, không đặt
+  trên khung `max-w` (sẽ cắt giữa màn hình). Phần chứa chữ chỉ lồi ra tối đa 16px (bằng lề nhỏ nhất `px-4`).
+- `key` trong danh sách phải duy nhất và ổn định: không dùng giá trị có thể trùng (class, nhãn); danh sách tĩnh không
+  đổi thứ tự thì dùng `index`.
+- Khung xương (loading): cùng class kích thước với nội dung thật (hằng số dùng chung), đo ở 375px và 1440px với **cả EN
+  và VI**; giả định nào về dữ liệu (số nút, có huy hiệu…) thì ghi comment trong file khung xương.
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
@@ -75,6 +83,8 @@ src/
 
 - Dùng thẻ đúng nghĩa: `<button>`, `<a href>`, `<nav>`, `<section>`, một `<h1>` mỗi trang.
 - Nút chỉ có icon phải có `aria-label`. Vùng bấm tối thiểu 44×44px.
+- Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
+  không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
 - Độ tương phản chữ ≥ 4.5:1.
 - Mục tiêu Lighthouse ≥ 90 cho cả 4 mục (Performance, Accessibility, Best Practices, SEO).
 - Mobile-first: thiết kế từ 375px trở lên.

@@ -13,8 +13,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en` (PR #8)
 - [x] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px)
 - [x] Lớp dữ liệu nội dung CV: `profile.<lang>.json` + `getProfile` + `ProfileProvider`/`useProfile`, dữ liệu thật, không số điện thoại (PR #12)
-- [ ] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA
-- [ ] Nền toàn trang: 3 đốm sáng trôi chậm + lưới chấm (làm cùng hero ở task 6, kéo từ task 12 lên)
+- [x] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA (PR #14; nút "Tải CV" ẩn tới khi có file PDF)
+- [x] Nền toàn trang: 3 đốm sáng trôi chậm + lưới chấm (PR #14, kéo từ task 12 lên)
 - [ ] Dải công nghệ chạy ngang
 - [ ] Kỹ năng
 - [ ] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ

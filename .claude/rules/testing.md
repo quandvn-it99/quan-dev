@@ -15,5 +15,14 @@
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
   - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
   - chạy trên Chromium desktop và một kích thước điện thoại
+- Kiểm tra trên trình duyệt (pane của Claude, cấu hình `web-preview` sau khi build):
+  - Kích thước: 375, 1024, 1280, 1440px; đổi giao diện chữ thì xem **cả EN và VI**. Kiểm tra không có thanh cuộn ngang
+    (`scrollWidth > clientWidth`).
+  - Pane có thể chạy chậm animation: ảnh chụp ngay sau khi tải có thể trống hoặc chữ còn mờ → chụp lại vài lần.
+    Khi đo bằng `getBoundingClientRect`, chờ `document.getAnimations()` xong hoặc đo phần tử không có animation
+    (fade-up còn lệch 32px làm sai số đo).
+  - `html` có `scroll-smooth`: `scrollTo` chưa tới đích ngay → tạm đặt `style.scrollBehavior = 'auto'` khi đo.
+  - Xem trạng thái đang tải: tạm thêm độ trễ vào `getProfile`, build, đo, rồi hoàn tác và kiểm tra `git diff` sạch.
+  - Giảm chuyển động: kiểm tra trong CSS đã build mọi `animation:` nằm trong `@media (prefers-reduced-motion:no-preference)`.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
 - Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.
