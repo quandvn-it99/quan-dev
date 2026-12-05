@@ -126,3 +126,27 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - CLAUDE.md và `.claude/rules/git.md`: không commit/push/merge khi người dùng chưa gọi skill; không force push, không rewrite history
   - Ngoài lúc chạy skill, `git add/commit/push` và `gh pr *` không nằm trong `"allow"` nên vẫn phải hỏi theo mặc định
 - **Đã loại:** giữ `"ask"` (hỏi lặp lại dù người dùng đã gọi skill); chuyển các lệnh này vào `"allow"` toàn cục (Claude chạy được cả ngoài skill).
+
+## 2026-12-05 · URL trang learn qua biến môi trường `VITE_LEARN_URL`, kiểm tra cả lúc build
+
+- **Quyết định:** địa chỉ `learn.xxx.com` không viết trong code. `apps/web/.env.example` (commit) ghi giá trị mẫu; máy local dùng `.env.local` (gitignore); CI đặt `env: VITE_LEARN_URL` ở job `web`; test dùng `test.env` trong `vite.config.ts` (`https://learn.example.test`). `src/lib/parseLearnUrl.ts` (hàm thuần, không dùng `import.meta.env`) kiểm tra URL tuyệt đối `http(s)`, được gọi ở hai nơi: `vite.config.ts` lúc `vite build` (qua `loadEnv`, sai/thiếu thì build dừng) và `src/lib/config.ts` lúc tải trang (bắt cả trường hợp `vite dev`).
+- **Lý do:** biến `VITE_*` được Vite chép thẳng vào bundle lúc build, khác `appsettings.json` đọc lúc chạy; nếu chỉ kiểm tra lúc tải trang thì nơi deploy quên đặt biến vẫn build thành công và trang trắng (`/review` phát hiện). Kiểm tra lúc build giống `ValidateOnStart()` bên ASP.NET. URL không phải secret nhưng repo giữ quy tắc chặt cho `.env*` (gitignore, Claude không đọc/ghi), nên không commit `.env.development`/`.env.production`.
+- **Kèm theo:** `vite.config.ts` import `./src/lib/parseLearnUrl.ts` có đuôi file (`allowImportingTsExtensions` trong `tsconfig.node.json`) vì cách nạp cấu hình `native` sắp thành mặc định của Vite không hỗ trợ import thiếu đuôi.
+- **Đã loại:** commit `.env.development`/`.env.production` như `appsettings.{Env}.json` (phải nới quy tắc `.env*` trong `.gitignore` và CLAUDE.md); hằng số trong code; giá trị dự phòng khi thiếu biến (che lỗi cấu hình).
+
+## 2026-12-05 · Header: hamburger dưới 1024px, menu mobile render có điều kiện, `scroll-padding` trên `html`
+
+- **Quyết định:**
+  - Breakpoint `lg` (1024px) thay vì 768px như yêu cầu ban đầu: menu đầy đủ (logo, 4 link, Practice English, Liên hệ, nút ngôn ngữ) cần ~1000px, tiếng Việt dài hơn; giữa 768–1024px sẽ phải xuống 2 hàng. Đã kiểm tra 1024px tiếng Việt vẫn một hàng.
+  - Panel mobile `{isMenuOpen && …}` đặt `absolute top-full` (đè lên trang, không đẩy nội dung nên cuộn tới anchor không lệch), nền đặc `bg-background`; `aria-controls` chỉ gắn khi panel tồn tại. Desktop và mobile dùng chung component nội bộ `NavLinks`.
+  - Cuộn: `scroll-padding-top` 96px + `motion-safe:scroll-smooth` trên `html`, áp cho mọi anchor thay vì `scroll-mt` từng section.
+  - Icon dùng `lucide-react` (có sẵn trong danh sách công nghệ, tree-shake).
+  - Link mở tab mới: `rel="noopener noreferrer"` và chữ `sr-only` "(opens in a new tab)" có dấu cách trước (thiếu dấu cách thì tên truy cập dính thành "Practice English(opens…)").
+  - Logo `<quan.dev />` không dịch (ngoại lệ trong `frontend.md`), bọc trong một `<span>` để trình đọc màn hình không tách "quan .dev".
+- **Đã loại:** hamburger dưới 768px cho xuống 2 hàng ở tablet; panel ẩn bằng class CSS (jsdom không chạy Tailwind nên khó test, và panel vẫn nằm trong cây accessibility nếu quên `hidden`); đóng menu khi bấm ra ngoài (để sau).
+
+## 2026-12-05 · Khung section tạm trong `App.tsx`; footer "Built with React, TypeScript & Tailwind CSS"
+
+- **Quyết định:** `PLACEHOLDER_SECTIONS` tạo `<section id>` + `<h2>` cho skills, experience, projects, certifications, contact để menu có chỗ cuộn tới và kiểm tra được ngay ở task 5; task 7–11 thay từng khung. Footer ghi công nghệ thật của Phase 1, không ghi "ASP.NET Core + React" như bản thiết kế.
+- **Lý do:** yêu cầu "bấm menu cuộn tới section, không bị header che" phải kiểm tra được trên trình duyệt trước khi có section thật. ASP.NET chỉ có từ Phase 3, ghi sớm là sai sự thật trên CV.
+- **Đã loại:** link menu trỏ tới id chưa tồn tại (không kiểm tra được cuộn); làm section thật sớm (lấn sang task khác).
