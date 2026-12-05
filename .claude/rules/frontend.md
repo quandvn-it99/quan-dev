@@ -57,6 +57,10 @@ src/
 - Màu và font lấy từ design token trong `@theme` của `src/styles/index.css` (`bg-background`, `text-accent-teal`, `font-mono`); không viết mã hex hay tên font trong component. Cần màu mới thì thêm token ở đó.
   - Ngoại lệ duy nhất: màu cờ quốc gia trong `components/ui/FlagIcon.tsx` (là hình ảnh, không phải màu giao diện).
 - Class Tailwind viết đủ tên (`'bg-accent-teal'`), không ghép chuỗi (`` `bg-${color}` ``) vì Tailwind quét source sẽ không thấy.
+- Cỡ chữ / khoảng cách: dùng thang có sẵn khi gần bản thiết kế (22px → `text-xl`, 17px → `text-lg`); giá trị tuỳ ý
+  (`text-[22px]`) chỉ khi lệch rõ. Kiểm tra lại padding ở 375px – thẻ lồng trong vùng có lề trái (timeline) cần padding
+  nhỏ hơn trên điện thoại (`p-6 sm:p-8`).
+- HTML đúng cấu trúc: `<ul>`/`<ol>` chỉ chứa `<li>`; phần trang trí (đường dọc timeline) đặt ở phần tử bọc ngoài.
 - CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
 - Animation (lý do: `docs/DECISIONS.md`), luôn tôn trọng `prefers-reduced-motion`:
   - Lặp vô hạn hoặc chạy một lần lúc tải trang (chữ xuất hiện, con trỏ nhấp nháy, viền xoay, thẻ trôi): CSS. Khai báo

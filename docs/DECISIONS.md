@@ -157,9 +157,9 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Chữ giao diện (nhãn, nút, tiêu đề section, "Hiện tại") ở i18n. Dữ liệu nội dung CV (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ) ở `apps/web/src/content/data/profile.en.json` / `profile.vi.json`, mỗi file là đúng response mà Phase 3 sẽ trả cho `GET /api/profile?lang=<en|vi>`.
   - `content/profileTypes.ts`: kiểu DTO (`ProfileResponse`, `ExperienceItem`…). `content/profileApi.ts`: `async getProfile(language)` – nơi duy nhất biết nguồn dữ liệu; hiện `import()` động từng file (mỗi ngôn ngữ một chunk, bất đồng bộ như gọi mạng), Phase 3 thay thân hàm bằng `fetch`. `Record<Language, () => Promise<ProfileResponse>>` bắt lỗi kiểu nếu file JSON lệch DTO.
   - `app/ProfileProvider.tsx` (đặt trong `App`, bọc cả trang) giữ trạng thái: union `loading | error | success`, tải lại khi đổi ngôn ngữ, bỏ qua response cũ (cờ `isCurrent` trong cleanup), giữ nội dung ngôn ngữ cũ trong lúc tải ngôn ngữ mới để không nháy trạng thái loading. Section đọc bằng `useProfile()` (`hooks/useProfile.ts`, đọc React Context): **một lần tải cho cả trang**, mọi section dùng chung một kết quả. Ban đầu `useProfile` tự tải trong từng component (mỗi section một lần gọi, sau Phase 3 là nhiều request trùng) → đổi sang Context theo `/review`.
-  - Ngày lưu dạng dữ liệu (`"YYYY-MM"`, `endDate: null` = hiện tại), định dạng bằng `lib/formatPeriod.ts` (`MM/YYYY`, đúng bản thiết kế), chữ "Hiện tại" qua `t('period.present')`. Dữ liệu chưa có là placeholder `"[...]"`; không bịa: chỉ điền giá trị người dùng đã cung cấp hoặc xác nhận (ví dụ địa điểm freelance "Đà Nẵng" do người dùng xác nhận ngày 2026-12-05).
+  - Ngày lưu dạng dữ liệu (`"YYYY-MM"`, `endDate: null` = hiện tại), định dạng `MM/YYYY` (đúng bản thiết kế; ban đầu bằng `lib/formatPeriod.ts`, từ task 8 bằng `formatContentDate` + `DateRange`, xem mục bên dưới), chữ "Hiện tại" qua `t('period.present')`. Dữ liệu chưa có là placeholder `"[...]"`; không bịa: chỉ điền giá trị người dùng đã cung cấp hoặc xác nhận (ví dụ địa điểm freelance "Đà Nẵng" do người dùng xác nhận ngày 2026-12-05).
   - ESLint chặn đọc thẳng `content/data/*`: `no-restricted-imports` cho import tĩnh (trừ test của `content/`), `no-restricted-syntax` (selector `ImportExpression`) cho `import()` động tới `content/data/` và mọi `import()` dùng template literal (không kiểm tra được đường dẫn) – cả hai chỉ được phép trong `profileApi.ts`.
-  - Hàm ngày dùng chung `lib/parseYearMonth.ts` (định dạng `YYYY-MM`) cho `formatPeriod`, `getExperienceDuration` và test dữ liệu.
+  - Hàm ngày dùng chung `lib/parseYearMonth.ts` (định dạng `YYYY-MM`) cho `formatContentDate` (trước là `formatPeriod`), `getExperienceDuration` và test dữ liệu.
 - **Lý do:** Phase 3 sẽ có API trả nội dung; nếu chữ CV nằm trong i18n hoặc component import JSON trực tiếp thì khi đó phải sửa mọi component. Tách ra từ trước khi làm hero nên mọi section sau (task 6–11) viết theo `useProfile()` ngay từ đầu. Tương tự bên .NET: `profileApi.ts` ≈ repository (`IProfileRepository.GetAsync(lang)`), `profileTypes.ts` ≈ DTO `ProfileResponse`, `ProfileProvider` + `useProfile` ≈ service đăng ký **Scoped** trong DI (một instance cho một "phạm vi" – ở đây là cây component dưới provider, bên ASP.NET là một request – mọi nơi inject đều nhận chung instance đó). i18n chỉ còn chữ giao diện cố định.
 - **Đã loại:**
   - Để chữ CV trong `en.json`/`vi.json` (lẫn hai loại dữ liệu, Phase 3 phải chuyển hết);
@@ -252,3 +252,36 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Class `animation-play-state` không có variant bị shorthand `animation:` của `motion-safe:animate-marquee` (sinh sau trong CSS) đặt lại thành `running`; thêm variant để quy tắc dừng đứng sau.
   - 4 bản chỉ phủ ~2200px → hở ~360px ở màn 2560px. Ở 1024px, 4 cột làm thẻ hẹp ~180px, mô tả dài 5 dòng.
 - **Đã loại:** `gap` trên track (lệch nửa gap mỗi vòng); toàn bộ dải `aria-hidden` như bản thiết kế (mất thông tin cho trình đọc màn hình); cuộn ngang khi giảm chuyển động (vùng cuộn phải nhận focus bằng bàn phím); hiệu ứng xuất hiện khi cuộn ngay ở task 7 (để task 12, Motion, theo quyết định animation ở trên); CSS `animation-timeline: view()` như bản thiết kế.
+
+## 2026-12-05 · Ngày tháng: `<time dateTime>` qua `DateRange` + `formatContentDate`; bỏ `formatPeriod`
+
+- **Quyết định:**
+  - `lib/formatContentDate.ts` trả `{ text, dateTime }`: `"2024-03"` → `03/2024` + `dateTime="2024-03"`; năm `"2018"` →
+    `2018` + `dateTime="2018"`; giá trị khác (placeholder `"[YYYY-MM]"`, tháng sai) → hiện nguyên văn, `dateTime: null`.
+  - `components/ui/DateRange.tsx` (`start`, `end | null`, `presentLabel`) hiện "01/2022 — Present", mỗi ngày là
+    `<time dateTime>`; "Hiện tại" và placeholder là chữ thường. Mọi khoảng thời gian (kinh nghiệm, học vấn, sau này chứng
+    chỉ) dùng component này.
+  - Xoá `lib/formatPeriod.ts` (chưa nơi nào dùng ngoài test).
+- **Lý do:** `formatPeriod('2018', …)` ra "2018" chỉ nhờ nhánh dự phòng "không đọc được thì trả nguyên văn", không phải
+  hỗ trợ năm thật (người dùng chỉ ra khi duyệt plan). `<time dateTime>` cho máy (trình đọc màn hình, công cụ tìm kiếm)
+  biết đó là ngày tháng; placeholder không phải ngày hợp lệ nên không bọc `<time>`.
+- **Đã loại:** giữ `formatPeriod` và chỉ thêm test năm (dựa vào hành vi ngẫu nhiên); hàm riêng `formatYearRange` cho học
+  vấn (hai hàm cho cùng một việc); trả chuỗi rồi bọc `<time>` ở từng section (lặp code, dễ quên `dateTime`).
+
+## 2026-12-05 · Kinh nghiệm: timeline `<ol>`, class thẻ dùng chung, khung xương gần đúng dưới màn hình đầu
+
+- **Quyết định:**
+  - Timeline là `<ol>` (thứ tự có nghĩa) nằm trong `div` `relative pl-9` chứa đường dọc `aria-hidden` – `<ol>` chỉ được
+    chứa `<li>`. Mỗi `<li>` là thẻ `relative`, chấm `absolute -left-9`; tâm chấm và tâm đường trùng ở 9px (đã đo ở
+    375/1024/1280/1440px). Màu chấm xoay vòng `TIMELINE_ACCENTS` (class viết đủ tên).
+  - Học vấn / Ngôn ngữ: nhãn là `<h3>` (mono, viết hoa bằng CSS), tên trường là `<p>`, ngôn ngữ là `<ul>`.
+  - `CARD_CLASS`, `CARD_HOVER_CLASS`, `SKELETON_BONE_CLASS` chuyển vào `components/ui/` (hằng class, không làm
+    `Card.tsx`): `<li>` / `<div>` của từng section tự là thẻ, thêm padding/layout/`relative` ở feature.
+  - Cỡ chữ theo thang Tailwind khi gần bản thiết kế (22px → `text-xl`, 17px → `text-lg`, 13–14px → `text-sm`).
+  - Section dưới màn hình đầu (từ `#experience`) dùng khung xương gần đúng: cùng khung, không đo số dòng từng độ rộng.
+- **Lý do:** class dùng chung giữ mọi thẻ trên trang giống nhau mà không thêm component bọc ngoài làm lệch cấu trúc danh
+  sách. Giá trị tuỳ ý chỉ đáng giữ khi lệch rõ so với thiết kế. Khi người dùng cuộn tới `#experience` thì profile gần
+  như luôn đã tải xong, và xô lệch ngoài viewport hầu như không tính vào CLS; đo từng dòng như hero/skills tốn công mà
+  không đổi kết quả.
+- **Đã loại:** `Card.tsx` component; thêm `relative` vào `CARD_CLASS` chung; giữ `text-[22px]`, `text-[17px]`; đường dọc
+  là phần tử con trực tiếp của `<ol>` (HTML sai); `p-8` ở 375px (chỉ còn ~240px cho chữ).

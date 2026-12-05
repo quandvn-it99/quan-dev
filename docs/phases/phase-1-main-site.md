@@ -80,7 +80,7 @@ e2e/
      `getProfile`, `ProfileProvider` + `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
 6. `feat/p1-hero-section`
 7. `feat/p1-skills-and-marquee` (PR #16, xong)
-8. `feat/p1-experience-timeline`
+8. `feat/p1-experience-timeline` (PR #19, xong)
 9. `feat/p1-projects-section`
 10. `feat/p1-certifications-section`
 11. `feat/p1-contact-section`

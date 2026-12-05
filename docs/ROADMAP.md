@@ -17,7 +17,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Nền toàn trang: 3 đốm sáng trôi chậm + lưới chấm (PR #14, kéo từ task 12 lên)
 - [x] Dải công nghệ chạy ngang (PR #16; nút tạm dừng WCAG 2.2.2, đứng yên khi giảm chuyển động)
 - [x] Kỹ năng (PR #16; component `Section` dùng chung cho các section sau)
-- [ ] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ
+- [x] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ (PR #19; ngày là `<time dateTime>`)
 - [ ] Dự án
 - [ ] Chứng chỉ Claude Certified
 - [ ] Liên hệ + footer (footer xong ở PR #10, còn section Liên hệ)
