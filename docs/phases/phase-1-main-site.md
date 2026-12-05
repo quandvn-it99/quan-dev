@@ -55,14 +55,14 @@ apps/web/
   index.html
   public/            favicon, og-image, robots.txt, sitemap.xml, cv.pdf
   src/
-    app/App.tsx
+    app/                 App.tsx, ProfileProvider.tsx
     components/layout/   Header.tsx, Footer.tsx, Section.tsx
     components/ui/       Button.tsx, Badge.tsx, Card.tsx, LanguageSwitcher.tsx, FlagIcon.tsx
     features/            hero/, tech-marquee/, skills/, experience/, projects/, certifications/, contact/
     i18n/                index.ts, locales/vi.json, locales/en.json
     content/             profileTypes.ts, profileApi.ts, navigation.ts, data/profile.en.json, data/profile.vi.json
     hooks/               useProfile.ts
-    lib/cn.ts
+    lib/                 cn.ts, parseYearMonth.ts, formatPeriod.ts, getExperienceDuration.ts, formatExperienceDuration.ts
     styles/index.css
 e2e/
   home.spec.ts, language-switch.spec.ts, accessibility.spec.ts
@@ -75,8 +75,8 @@ e2e/
 3. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
 4. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
 5. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
-   - Thêm trước task 6: `feat/p1-profile-content` – lớp dữ liệu nội dung (`profile.<lang>.json`, `getProfile`,
-     `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
+   - Thêm trước task 6: `feat/p1-profile-content` (PR #12, xong) – lớp dữ liệu nội dung (`profile.<lang>.json`,
+     `getProfile`, `ProfileProvider` + `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
 6. `feat/p1-hero-section`
 7. `feat/p1-skills-and-marquee`
 8. `feat/p1-experience-timeline`
