@@ -63,6 +63,9 @@ src/
   (`text-[22px]`) chỉ khi lệch rõ. Kiểm tra lại padding ở 375px – thẻ lồng trong vùng có lề trái (timeline) cần padding
   nhỏ hơn trên điện thoại (`p-6 sm:p-8`).
 - HTML đúng cấu trúc: `<ul>`/`<ol>` chỉ chứa `<li>`; phần trang trí (đường dọc timeline) đặt ở phần tử bọc ngoài.
+  - `<ul>`/`<ol>` không có dấu đầu dòng (mặc định sau preflight Tailwind, trừ `list-disc`/`list-decimal`) phải có
+    `role="list"`: Safari + VoiceOver bỏ vai trò danh sách khi `list-style: none`. Khung xương `aria-hidden` thì không
+    cần. `App.test.tsx` kiểm tra mọi danh sách trên trang.
 - CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
 - Animation (lý do: `docs/DECISIONS.md`), luôn tôn trọng `prefers-reduced-motion`:
   - Lặp vô hạn hoặc chạy một lần lúc tải trang (chữ xuất hiện, con trỏ nhấp nháy, viền xoay, thẻ trôi): CSS. Khai báo
@@ -107,6 +110,7 @@ src/
 
 - Dùng thẻ đúng nghĩa: `<button>`, `<a href>`, `<nav>`, `<section>`, một `<h1>` mỗi trang.
 - Nút chỉ có icon phải có `aria-label`. Vùng bấm tối thiểu 44×44px.
+- Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
 - Độ tương phản chữ ≥ 4.5:1.

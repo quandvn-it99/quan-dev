@@ -1,6 +1,7 @@
 import { Pause, Play } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
 import { SKELETON_BONE_CLASS } from '../../components/ui/skeletonClasses';
 import { useProfile } from '../../hooks/useProfile';
 import { cn } from '../../lib/cn';
@@ -15,9 +16,6 @@ import { MARQUEE_STRIP_CLASS } from './skillClasses';
  *   2560px screen. Fewer or shorter techs (content from the API in Phase 3+) need more copies.
  */
 const COPY_COUNT = 6;
-
-const FOCUS_RING_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal';
 
 /**
  * Full-width strip of tech names scrolling sideways, between the hero and the skills section.
@@ -90,6 +88,7 @@ function TechStrip({ techStack }: TechStripProps) {
             <ul
               // Static list of copies that never reorders: the index is a stable, unique key.
               key={copyIndex}
+              role="list"
               aria-label={isCopy ? undefined : t('skills.techStackLabel')}
               aria-hidden={isCopy ? 'true' : undefined}
               className={cn(

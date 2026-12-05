@@ -26,7 +26,7 @@ export function ExperienceTimeline({ jobs }: ExperienceTimelineProps) {
   return (
     <div className={TIMELINE_WRAPPER_CLASS}>
       <span aria-hidden="true" className={TIMELINE_LINE_CLASS} />
-      <ol className={TIMELINE_LIST_CLASS}>
+      <ol role="list" className={TIMELINE_LIST_CLASS}>
         {jobs.map((job, index) => {
           const accent = TIMELINE_ACCENTS[index % TIMELINE_ACCENTS.length] ?? TIMELINE_ACCENTS[0];
 

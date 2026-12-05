@@ -23,7 +23,7 @@ export function BackgroundCards({ education, languages }: BackgroundCardsProps) 
       <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
         <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.educationLabel')}</h3>
         {/* A list even with one school today: it is a list of schools. */}
-        <ul className="flex flex-col gap-4">
+        <ul role="list" className="flex flex-col gap-4">
           {education.map((school) => (
             <li key={school.id} className="flex flex-col gap-1">
               <p className="text-xl font-bold">{school.school}</p>
@@ -43,7 +43,7 @@ export function BackgroundCards({ education, languages }: BackgroundCardsProps) 
       <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
         <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.languagesLabel')}</h3>
         {/* Names are already in the page language ("Vietnamese" / "Tiếng Việt"), so no lang attribute. */}
-        <ul className="flex flex-col gap-1.5 text-lg">
+        <ul role="list" className="flex flex-col gap-1.5 text-lg">
           {languages.map((language) => (
             <li key={language.code}>
               <span className="font-semibold">{language.name}</span> · {language.level}

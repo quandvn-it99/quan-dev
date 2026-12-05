@@ -19,6 +19,8 @@
     `projectClasses.ts` (`PROJECT_BANNERS` xoay vòng theo vị trí, `PROJECT_IMAGE_WIDTH/HEIGHT` 1280×720)
   - Lưới 1 → 2 cột từ `lg` (3 dự án: thẻ thứ 3 nằm một mình); token mới `glow-orange/cyan/pink/green`
   - `profileData.test.ts`: `url` phải `https:`, `imageUrl` phải `/images/projects/<id>.webp`
+- Refactor a11y (`refactor/p1-shared-a11y`): `FOCUS_RING_CLASS` dùng chung ở `components/ui/focusClasses.ts` (5 file);
+  `role="list"` cho mọi danh sách không dấu đầu dòng, `App.test.tsx` kiểm tra cả trang
 
 ## Đang dở
 
@@ -31,7 +33,7 @@ _Không có_
 - **Section mới (task 10–11):** `<Section sectionId title>`, nội dung qua `useProfile()`, chữ qua `t()`, đủ 3 trạng thái
   (lỗi: `<p>` + `t('section.loadError')`, không vùng live). Thẻ dùng `CARD_CLASS` + `CARD_HOVER_CLASS`, khung xương
   `SKELETON_BONE_CLASS` (gần đúng). Ngày dùng `<DateRange>`. Thêm id vào `BUILT_SECTION_IDS` (`App.tsx`). Mẫu gần nhất:
-  `features/projects/`.
+  `features/projects/`. Danh sách không dấu đầu dòng: `role="list"`; link/nút: `FOCUS_RING_CLASS`.
 - **Task 10:** chứng chỉ `earnedDate: null` = đang ôn (nhãn `t()` "In progress" / "Đang ôn thi", viền nét đứt trong
   thiết kế); màu mỗi thẻ trong thiết kế (cam, teal, tím, xám) → mảng xoay vòng như `PROJECT_BANNERS`.
 - **Task 11:** `#contact` không có trong `NAV_ITEMS` nên cố ý không có eyebrow; nếu thiết kế có "05 — …" thì xem lại.
@@ -54,13 +56,8 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Nhánh nhỏ `refactor/p1-shared-a11y` từ `main` mới:
-   - gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở `Header.tsx`, `HeroSection.tsx`,
-     `TechMarquee.tsx`, `LanguageSwitcher.tsx`, `ProjectCard.tsx`) về một hằng dùng chung
-   - thêm `role="list"` cho các `<ul>`/`<ol>` đã bỏ dấu đầu dòng (preflight Tailwind đặt `list-style: none`, Safari +
-     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, học vấn/ngôn ngữ, lưới dự án
-2. Task 10: chứng chỉ (`feat/p1-certifications-section`) – plan trước, chờ người dùng duyệt
-3. Task 11: liên hệ (`feat/p1-contact-section`)
+1. Task 10: chứng chỉ (`feat/p1-certifications-section`) – plan trước, chờ người dùng duyệt
+2. Task 11: liên hệ (`feat/p1-contact-section`)
 
 ## Còn treo / cần người dùng cung cấp
 

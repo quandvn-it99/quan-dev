@@ -1,6 +1,7 @@
 import { ArrowRight, Download, RotateCw } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
 import { SECTION_ID } from '../../content/navigation';
 import type { ProfileResponse } from '../../content/profileTypes';
 import { useProfile } from '../../hooks/useProfile';
@@ -18,9 +19,6 @@ import {
   HERO_TITLE_ID,
 } from './heroClasses';
 import { HeroSkeleton } from './HeroSkeleton';
-
-const FOCUS_RING_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal';
 
 // Lifts on hover only when motion is allowed.
 const BUTTON_BASE_CLASS = cn(
@@ -142,6 +140,7 @@ function HeroDetails({ profile }: HeroDetailsProps) {
         </div>
 
         <ul
+          role="list"
           style={delayStyle(0.65)}
           className={cn(
             'flex flex-wrap items-center gap-x-7 font-mono text-sm text-muted',

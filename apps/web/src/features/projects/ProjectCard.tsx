@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
+import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
 import type { ProjectItem } from '../../content/profileTypes';
 import { cn } from '../../lib/cn';
 import {
@@ -14,9 +15,6 @@ import {
   PROJECT_NAME_CLASS,
   PROJECT_TECH_CLASS,
 } from './projectClasses';
-
-const FOCUS_RING_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal';
 
 type ProjectCardProps = {
   project: ProjectItem;
