@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Section } from '../../components/layout/Section';
+import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
 import { SECTION_ID } from '../../content/navigation';
 import type { SkillGroup } from '../../content/profileTypes';
 import { useProfile } from '../../hooks/useProfile';
@@ -14,10 +15,6 @@ import {
   SKILL_TITLE_CLASS,
 } from './skillClasses';
 import { SkillsSkeleton } from './SkillsSkeleton';
-
-// Lifts on hover only when motion is allowed; the border and glow change in every case.
-const SKILL_CARD_HOVER_CLASS =
-  'transition-[border-color,box-shadow] hover:border-accent-teal/60 hover:shadow-xl hover:shadow-accent-teal/20 motion-safe:transition-[translate,border-color,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-2';
 
 /**
  * Skills section: one card per skill group of the profile. Loading and error are announced by the hero for
@@ -46,7 +43,7 @@ function SkillList({ skills }: SkillListProps) {
   return (
     <ul className={SKILL_GRID_CLASS}>
       {skills.map((skill) => (
-        <li key={skill.id} className={cn(SKILL_CARD_CLASS, SKILL_CARD_HOVER_CLASS)}>
+        <li key={skill.id} className={cn(SKILL_CARD_CLASS, CARD_HOVER_CLASS)}>
           <SkillIcon skillId={skill.id} />
           <h3 className={SKILL_TITLE_CLASS}>{skill.title}</h3>
           <p className={SKILL_DESCRIPTION_CLASS}>{skill.description}</p>

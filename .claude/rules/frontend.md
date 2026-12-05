@@ -39,7 +39,8 @@ src/
 - Component lấy nội dung **chỉ qua `useProfile()`** (xử lý `status`: `loading` / `error` / `success`). `useProfile()` đọc Context do `app/ProfileProvider.tsx` cung cấp (bọc toàn trang trong `App.tsx`): cả trang tải profile **một lần** mỗi ngôn ngữ, mọi section dùng chung; gọi ngoài provider thì báo lỗi. Không gọi `getProfile` trong section.
 - Không import JSON trong `content/data/`: ESLint chặn cả import tĩnh (`no-restricted-imports`) lẫn `import()` động (`no-restricted-syntax`); chỉ `content/profileApi.ts` được `import()` và test trong `content/` được import tĩnh. Chỉ `profileApi.ts` biết dữ liệu đến từ đâu.
 - Quy ước dữ liệu:
-  - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `lib/formatPeriod.ts`; chữ như "Hiện tại" truyền từ `t('period.present')`.
+  - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `components/ui/DateRange.tsx` (mỗi ngày là
+    `<time dateTime>`, định dạng qua `lib/formatContentDate.ts`); chữ như "Hiện tại" truyền từ `t('period.present')`.
   - `null` chỉ mang nghĩa nghiệp vụ, ghi trong comment của field (`endDate: null` = hiện tại, `earnedDate: null` = đang ôn, `imageUrl: null` = không có ảnh).
   - Chưa có dữ liệu → chuỗi placeholder `"[...]"` (ngày: `"[YYYY-MM]"`), hiển thị nguyên văn; hết placeholder trước khi deploy.
   - Không bịa dữ liệu CV (ngày, địa điểm, thành tích): không biết thì dùng placeholder hoặc hỏi.
@@ -75,6 +76,11 @@ src/
   đổi thứ tự thì dùng `index`.
 - Khung xương (loading): cùng class kích thước với nội dung thật (hằng số dùng chung), đo ở 375px và 1440px với **cả EN
   và VI**; giả định nào về dữ liệu (số nút, có huy hiệu…) thì ghi comment trong file khung xương.
+  - Ngoại lệ: section bắt đầu dưới màn hình đầu (từ `#experience` trở xuống) dùng khung xương **gần đúng** – cùng khung
+    (class thẻ, padding, gap) nhưng số dòng không đo từng độ rộng. Lúc người dùng cuộn tới thì dữ liệu gần như luôn đã
+    có, và xô lệch ngoài viewport hầu như không tính vào CLS. Ghi rõ "gần đúng" trong comment của file khung xương.
+- Thẻ và khối khung xương dùng chung từ `components/ui/` (`CARD_CLASS`, `CARD_HOVER_CLASS`, `SKELETON_BONE_CLASS`);
+  class riêng của thẻ (padding, layout, `relative`) thêm ở feature, không sửa hằng dùng chung.
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).

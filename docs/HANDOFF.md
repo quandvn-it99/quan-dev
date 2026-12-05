@@ -51,8 +51,11 @@ _Không có_
 
 1. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`), dùng `Section`
 2. Task 9: dự án (`feat/p1-projects-section`)
-3. Nhánh nhỏ `refactor/p1-shared-focus-ring`: gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở
-   `Header.tsx`, `HeroSection.tsx`, `TechMarquee.tsx`, `LanguageSwitcher.tsx`) về một hằng dùng chung
+3. Sau task 9, nhánh nhỏ `refactor/p1-shared-a11y`:
+   - gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở `Header.tsx`, `HeroSection.tsx`,
+     `TechMarquee.tsx`, `LanguageSwitcher.tsx`) về một hằng dùng chung
+   - thêm `role="list"` cho các `<ul>`/`<ol>` đã bỏ dấu đầu dòng (preflight Tailwind đặt `list-style: none`, Safari +
+     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, danh sách học vấn/ngôn ngữ, dự án…
 
 ## Còn treo / cần người dùng cung cấp
 

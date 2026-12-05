@@ -1,8 +1,8 @@
+import { CARD_CLASS } from '../../components/ui/cardClasses';
+import { cn } from '../../lib/cn';
+
 // Class names shared by the loaded skills content and its loading skeleton. Both use the same sizes, so the
 // layout does not jump when the profile arrives.
-
-/** A grey block standing in for content that has not arrived yet. Pulses only without reduced motion. */
-export const SKELETON_BONE_CLASS = 'rounded-lg bg-foreground/8 motion-safe:animate-pulse';
 
 // --- Skill cards ---
 
@@ -12,9 +12,7 @@ export const SKELETON_BONE_CLASS = 'rounded-lg bg-foreground/8 motion-safe:anima
  */
 export const SKILL_GRID_CLASS = 'grid gap-5 sm:grid-cols-2 xl:grid-cols-4';
 
-// No backdrop-blur: blurring the moving background glows behind 4 cards is heavy on phones.
-export const SKILL_CARD_CLASS =
-  'flex flex-col gap-3.5 rounded-[20px] border border-foreground/8 bg-surface/70 p-7.5';
+export const SKILL_CARD_CLASS = cn(CARD_CLASS, 'flex flex-col gap-3.5 p-7.5');
 
 export const SKILL_ICON_BOX_CLASS = 'flex size-12 items-center justify-center rounded-[14px]';
 

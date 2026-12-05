@@ -36,6 +36,11 @@
     "techStackLabel": "Tech stack",
     "pauseMarquee": "Pause the tech strip"
   },
+  "experience": {
+    "title": "My career path",
+    "educationLabel": "Education",
+    "languagesLabel": "Languages"
+  },
   "period": {
     "present": "Present"
   },

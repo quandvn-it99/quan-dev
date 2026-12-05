@@ -1,0 +1,56 @@
+import { useTranslation } from 'react-i18next';
+import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
+import { DateRange } from '../../components/ui/DateRange';
+import type { EducationItem, SpokenLanguage } from '../../content/profileTypes';
+import { cn } from '../../lib/cn';
+import {
+  BACKGROUND_CARD_CLASS,
+  BACKGROUND_GRID_CLASS,
+  BACKGROUND_LABEL_CLASS,
+} from './experienceClasses';
+
+type BackgroundCardsProps = {
+  education: EducationItem[];
+  languages: SpokenLanguage[];
+};
+
+/** Education and spoken languages, in two cards under the timeline. */
+export function BackgroundCards({ education, languages }: BackgroundCardsProps) {
+  const { t } = useTranslation();
+
+  return (
+    <div className={BACKGROUND_GRID_CLASS}>
+      <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+        <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.educationLabel')}</h3>
+        {/* A list even with one school today: it is a list of schools. */}
+        <ul className="flex flex-col gap-4">
+          {education.map((school) => (
+            <li key={school.id} className="flex flex-col gap-1">
+              <p className="text-xl font-bold">{school.school}</p>
+              <p className="text-muted">
+                {school.major} ·{' '}
+                <DateRange
+                  start={school.startYear}
+                  end={school.endYear}
+                  presentLabel={t('period.present')}
+                />
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+        <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.languagesLabel')}</h3>
+        {/* Names are already in the page language ("Vietnamese" / "Tiếng Việt"), so no lang attribute. */}
+        <ul className="flex flex-col gap-1.5 text-lg">
+          {languages.map((language) => (
+            <li key={language.code}>
+              <span className="font-semibold">{language.name}</span> · {language.level}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}

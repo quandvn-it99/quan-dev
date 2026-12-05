@@ -36,6 +36,11 @@
     "techStackLabel": "Công nghệ sử dụng",
     "pauseMarquee": "Tạm dừng dải công nghệ"
   },
+  "experience": {
+    "title": "Hành trình làm nghề",
+    "educationLabel": "Học vấn",
+    "languagesLabel": "Ngôn ngữ"
+  },
   "period": {
     "present": "Hiện tại"
   },

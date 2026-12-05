@@ -57,12 +57,13 @@ apps/web/
   src/
     app/                 App.tsx, ProfileProvider.tsx
     components/layout/   Header.tsx, Footer.tsx, Section.tsx
-    components/ui/       Button.tsx, Badge.tsx, Card.tsx, LanguageSwitcher.tsx, FlagIcon.tsx
+    components/ui/       Button.tsx, Badge.tsx, LanguageSwitcher.tsx, FlagIcon.tsx, DateRange.tsx,
+                         cardClasses.ts, skeletonClasses.ts (thẻ là hằng class, không có Card.tsx)
     features/            hero/, skills/ (gồm TechMarquee), experience/, projects/, certifications/, contact/
     i18n/                index.ts, locales/vi.json, locales/en.json
     content/             profileTypes.ts, profileApi.ts, navigation.ts, data/profile.en.json, data/profile.vi.json
     hooks/               useProfile.ts
-    lib/                 cn.ts, parseYearMonth.ts, formatPeriod.ts, getExperienceDuration.ts, formatExperienceDuration.ts
+    lib/                 cn.ts, parseYearMonth.ts, formatContentDate.ts, getExperienceDuration.ts, formatExperienceDuration.ts
     styles/index.css
 e2e/
   home.spec.ts, language-switch.spec.ts, accessibility.spec.ts
