@@ -325,3 +325,27 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Đã loại:** `eslint-plugin-jsx-a11y` (thêm thư viện, và không biết class nào bỏ dấu đầu dòng); thêm assert `role`
   trong test từng section (dễ quên ở section mới); mẹo CSS `li::before { content: "\200B" }` (khó hiểu, không rõ ý định);
   thêm `role` cả cho khung xương `aria-hidden` (vô ích).
+
+## 2026-12-05 · Chứng chỉ: thẻ chưa đạt khác thẻ đã đạt không chỉ bằng màu, `credentialUrl`, lưới `xl:4`, không `<ul>` rỗng
+
+- **Quyết định:**
+  - Mỗi chứng chỉ là một `<li>`: icon lucide + mã thi (mono, không dịch), `<h3>` tên, rồi "Earned · 11/2026" /
+    "Đạt được · 11/2026" (ngày trong `<time dateTime>` qua `ContentDateText`). Thứ tự theo dữ liệu.
+  - `earnedDate: null`: viền nét đứt, icon `Hourglass` thay `BadgeCheck`, nhãn "In progress" / **"Đang chuẩn bị"**
+    (người dùng chốt, thay "Đang ôn thi" trong tài liệu cũ), màu xám. Không làm mờ cả thẻ bằng `opacity`.
+  - Màu thẻ đã đạt (`CERTIFICATION_ACCENTS`: amber → teal → violet) xoay theo **vị trí**, kể cả vị trí của thẻ chưa đạt;
+    thẻ chưa đạt luôn xám. Type `CertificationAccent` cho prop.
+  - Thêm `CertificationItem.credentialUrl: string | null` (hiện đều `null`): khi có thì link "Verify <code>" mở thẻ mới;
+    `profileData.test.ts` kiểm tra `https:` và giá trị giống nhau ở EN/VI.
+  - Lưới 1 → `sm:2` → `xl:4`, giống lưới kỹ năng.
+  - `certifications.length > 0` mới render `<ul>`, không thêm dòng báo trống. Các section cũ làm ở `fix/p1-empty-lists`.
+  - `ContentDateText` tách khỏi `DateRange` ra `components/ui/`; `fullText` (matcher test) chuyển sang
+    `src/test/textMatchers.ts`.
+  - Không dùng logo Anthropic/Claude (thương hiệu của người khác), chỉ icon lucide.
+- **Lý do:** WCAG 1.4.1 – trạng thái không được chỉ dựa vào màu, nên dùng thêm nét đứt, icon và chữ; `opacity` làm chữ mờ
+  dễ dưới 4.5:1. `credentialUrl` thêm từ bây giờ để DTO của API Phase 3 không phải đổi shape, cách làm giống
+  `ProjectItem.url`. Ở 1024px thẻ 4 cột chỉ còn ~180–220px (lý do lưới kỹ năng đã chuyển sang `xl`). `<ul>` rỗng bị
+  trình đọc màn hình đọc là "danh sách, 0 mục" (`/review`). Hàm dùng chung một chỗ thay vì chép lại ở từng file.
+- **Đã loại:** `lg:grid-cols-4`; làm mờ thẻ chưa đạt; dòng "chưa có chứng chỉ" khi mảng rỗng; `<Trans>` cho thứ tự
+  "nhãn · ngày" (cả hai ngôn ngữ đang đúng); đặt `<h3>` trước mã thi trong DOM (cùng một `<li>`, chấp nhận); chỉ đếm thẻ
+  đã đạt khi xoay màu (comment đã ghi rõ theo vị trí).
