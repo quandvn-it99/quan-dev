@@ -307,3 +307,21 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   đầu; 3 cột từ `xl` (thẻ hẹp ~390px); field màu trong `profile.<lang>.json`; `bannerClass: string`.
 - **Xem lại khi:** nhiều dự án (> 4–6) → `isFeatured` + `sortOrder` trong API, trang chính chỉ hiện dự án nổi bật hoặc
   nút "Xem thêm" (ROADMAP Phase 4).
+
+## 2026-12-05 · `FOCUS_RING_CLASS` dùng chung; `role="list"` cho danh sách không dấu đầu dòng, test kiểm tra cả trang
+
+- **Quyết định:**
+  - `components/ui/focusClasses.ts` chứa `FOCUS_RING_CLASS` (`focus-visible:outline-2 outline-offset-2
+    outline-accent-teal`); mọi link/nút import hằng này thay vì tự viết chuỗi (trước đó lặp ở 5 file).
+  - Mọi `<ul>`/`<ol>` không có dấu đầu dòng có `role="list"` (header, hero, dải tech, kỹ năng, timeline, học vấn, ngôn
+    ngữ, dự án). Không cần: danh sách `list-disc`/`list-decimal`, khung xương `aria-hidden`.
+  - `App.test.tsx` render cả trang, chờ section dự án tải xong, kiểm tra mọi danh sách còn lại có `role="list"`; có chặn
+    dưới ≥ 8 danh sách để test không xanh giả. Đã thử bỏ `role` ở lưới kỹ năng: test đỏ, chỉ đúng phần tử đó.
+- **Lý do:** Tailwind preflight đặt `list-style: none`; Safari + VoiceOver khi đó không đọc phần tử là danh sách (mất
+  "danh sách, 4 mục"). Một test toàn trang bắt cả section sau này (task 10–11) quên `role`, thay vì nhớ thêm assert ở
+  từng file test. Một hằng focus ring giống một hằng số dùng chung trong C#: đổi kiểu focus chỉ sửa một chỗ.
+- **Giới hạn đã biết:** jsdom không có CSS của Tailwind nên test chỉ đọc `className`; danh sách đổi dấu đầu dòng theo
+  breakpoint (`list-disc md:list-none`) phải tự thêm `role="list"` (ghi trong comment của test, theo `/review`).
+- **Đã loại:** `eslint-plugin-jsx-a11y` (thêm thư viện, và không biết class nào bỏ dấu đầu dòng); thêm assert `role`
+  trong test từng section (dễ quên ở section mới); mẹo CSS `li::before { content: "\200B" }` (khó hiểu, không rõ ý định);
+  thêm `role` cả cho khung xương `aria-hidden` (vô ích).
