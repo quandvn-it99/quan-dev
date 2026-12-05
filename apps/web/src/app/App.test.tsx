@@ -59,8 +59,8 @@ describe('App', () => {
         list.closest('[aria-hidden="true"]') === null,
     );
     // Guards the test itself: header, hero, tech strip, skills, timeline, education, languages, projects,
-    // certifications.
-    expect(checkedLists.length).toBeGreaterThanOrEqual(9);
+    // certifications, contact links.
+    expect(checkedLists.length).toBeGreaterThanOrEqual(10);
 
     const listsWithoutRole = checkedLists
       .filter((list) => list.getAttribute('role') !== 'list')

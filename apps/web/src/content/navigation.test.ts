@@ -11,8 +11,15 @@ describe('getSectionEyebrow', () => {
     ]);
   });
 
-  it('returns null for sections that are not in the menu', () => {
+  it('numbers contact after the menu sections, although it is not a menu item', () => {
+    expect(NAV_ITEMS.map((item) => item.sectionId)).not.toContain(SECTION_ID.contact);
+    expect(getSectionEyebrow(SECTION_ID.contact)).toEqual({
+      sectionNumber: '05',
+      labelKey: 'nav.contact',
+    });
+  });
+
+  it('returns null for the hero', () => {
     expect(getSectionEyebrow(SECTION_ID.top)).toBeNull();
-    expect(getSectionEyebrow(SECTION_ID.contact)).toBeNull();
   });
 });

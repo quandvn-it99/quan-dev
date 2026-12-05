@@ -52,6 +52,14 @@
     "inProgress": "In progress",
     "verify": "Verify {{code}}"
   },
+  "contact": {
+    "title": "Need a website or an app?",
+    "titleHighlight": "Let’s talk.",
+    "subtitle": "Have a project in mind or a role to discuss? Email is the quickest way to reach me.",
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Couldn’t copy. Please select the email above."
+  },
   "period": {
     "present": "Present"
   },
