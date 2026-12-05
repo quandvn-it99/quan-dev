@@ -50,4 +50,6 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] Xác thực + phân quyền admin
 - [ ] Admin API
 - [ ] `apps/admin`: quản lý nội dung Phase 2 / dữ liệu Phase 3
+- [ ] Dự án trên trang chính: khi nhiều dự án (> 4–6) thì thêm `isFeatured` + `sortOrder` vào API Phase 3 (admin
+  quản lý); trang chính chỉ hiện dự án nổi bật, hoặc thêm nút "Xem thêm"
 - [ ] Deploy

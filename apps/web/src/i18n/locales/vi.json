@@ -41,6 +41,11 @@
     "educationLabel": "Học vấn",
     "languagesLabel": "Ngôn ngữ"
   },
+  "projects": {
+    "title": "Những thứ tôi đang xây",
+    "screenshotAlt": "Ảnh chụp màn hình {{name}}",
+    "visitProject": "Xem {{name}}"
+  },
   "period": {
     "present": "Hiện tại"
   },

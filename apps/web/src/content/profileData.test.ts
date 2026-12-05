@@ -150,6 +150,23 @@ describe('profile content files', () => {
     }
   });
 
+  it.each(Object.entries(PROFILES))(
+    'has valid project links and screenshot paths in %s',
+    (_language, profile) => {
+      for (const project of profile.projects) {
+        if (project.url !== null) {
+          expect(new URL(project.url).protocol, `${project.id} url`).toBe('https:');
+        }
+        // Screenshots follow one convention (see ProjectItem.imageUrl): 1280×720 WebP named after the project id.
+        if (project.imageUrl !== null) {
+          expect(project.imageUrl, `${project.id} imageUrl`).toBe(
+            `/images/projects/${project.id}.webp`,
+          );
+        }
+      }
+    },
+  );
+
   it.each(Object.entries(PROFILES))('uses unique ids in %s', (_language, profile) => {
     for (const items of [
       profile.skills,

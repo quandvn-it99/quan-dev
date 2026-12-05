@@ -45,6 +45,8 @@ _Không có_
   - `getExperienceDuration` tính cả khoảng nghỉ; thêm công việc cũ đã kết thúc thì gộp các khoảng thời gian.
 - Phase 3 (`getProfile` gọi API): lệch `lang` lúc đổi ngôn ngữ (thêm `language`/`isStale`); `error` chỉ thoát khi đổi
   ngôn ngữ (`retry()` tăng `reloadKey`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`.
+  API trả mảng rỗng (`projects`, `experience`, `skills`…) thì section không render `<ul>`/`<ol>` rỗng: ẩn lưới hoặc
+  hiện một dòng thông báo qua `t()`.
 - Kiểm tra trình duyệt: cách đo trong `.claude/rules/testing.md`. Playwright MCP chưa có Chrome, chưa cài Playwright.
 - Phase 2 (`apps/learn`): `.prettierrc.json` trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`.
 
@@ -53,7 +55,7 @@ _Không có_
 1. Task 9: dự án (`feat/p1-projects-section`) từ `main` mới – plan trước, chờ người dùng duyệt
 2. Sau task 9, nhánh nhỏ `refactor/p1-shared-a11y`:
    - gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở `Header.tsx`, `HeroSection.tsx`,
-     `TechMarquee.tsx`, `LanguageSwitcher.tsx`) về một hằng dùng chung
+     `TechMarquee.tsx`, `LanguageSwitcher.tsx`, `ProjectCard.tsx`) về một hằng dùng chung
    - thêm `role="list"` cho các `<ul>`/`<ol>` đã bỏ dấu đầu dòng (preflight Tailwind đặt `list-style: none`, Safari +
      VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, học vấn/ngôn ngữ, dự án…
 3. Task 10: chứng chỉ (`feat/p1-certifications-section`)
@@ -62,5 +64,7 @@ _Không có_
 
 - Tên miền thật (đang dùng `xxx.com`), nơi deploy (hosting)
 - Thành tích nổi bật ở FPT (placeholder `[KEY ACHIEVEMENT]` / `[THÀNH TÍCH NỔI BẬT]` trong `profile.<lang>.json`)
-- File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero), ảnh chụp màn hình các dự án
+- File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero)
+- Ảnh chụp màn hình các dự án: **1280×720 (16:9) WebP**, đặt `apps/web/public/images/projects/<id>.webp`, điền
+  `imageUrl: "/images/projects/<id>.webp"` ở cả hai file `profile.<lang>.json` (thẻ cắt ảnh theo khung cao 220px)
 - **Không đưa số điện thoại lên web/repo** (repo public).
