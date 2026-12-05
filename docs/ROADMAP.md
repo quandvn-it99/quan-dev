@@ -11,14 +11,14 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Branch protection cho `main`: bắt buộc CI xanh, không bắt buộc approve (ruleset `protect-main`, repo public)
 - [x] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu (PR #5; font tự host bằng `@fontsource`)
 - [x] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en` (PR #8)
-- [ ] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com)
+- [x] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px)
 - [ ] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA
 - [ ] Dải công nghệ chạy ngang
 - [ ] Kỹ năng
 - [ ] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ
 - [ ] Dự án
 - [ ] Chứng chỉ Claude Certified
-- [ ] Liên hệ + footer
+- [ ] Liên hệ + footer (footer xong ở PR #10, còn section Liên hệ)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion
 - [ ] Responsive (375px → 1440px)
 - [ ] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml`

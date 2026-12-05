@@ -5,57 +5,50 @@
 
 **Cập nhật:** 2026-12-05
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** `feat/p1-header-footer` (task 5, chưa commit)
+**Nhánh đang làm:** _chưa có_
 **PR đang mở:** _không_
 
 ## Đã xong
 
-- Khung Claude Code (CLAUDE.md, `.claude/`, docs); bản thiết kế giao diện trên Claude
-- Task 1–3 (PR #1, #2, #5): monorepo pnpm + `apps/web`; CI `Web – lint, typecheck, test, build`
-  (job `e2e` để comment, bật ở task 14); repo public + ruleset `protect-main`; Tailwind v4, design token,
-  font tự host, `cn()`. Trang tạm `features/design-preview` vẫn là nội dung chính của `App`
-- Task 4: i18n VI/EN – PR #8 (đã merge, `88705ff`)
-  - `src/i18n/`: i18next + react-i18next, mặc định `en`, tự đọc localStorage (khoá `quandev.language`),
-    không dùng languagedetector; đổi ngôn ngữ qua `changeLanguage()` (lưu + cập nhật `<html lang>`)
-  - Khoá dịch có kiểu (`i18next.d.ts`, gốc `en.json`); `locales.test.ts` kiểm tra hai file cùng bộ khoá
-  - `components/ui/FlagIcon.tsx`, `LanguageSwitcher.tsx` (EN/VI, `aria-pressed`, endonym `aria-label`, `lang` từng nút),
-    đặt tạm trong `<header>` của `App.tsx`
-  - ESLint bắt `type` thay `interface` (trừ `.d.ts`); Vitest `restoreMocks: true`; thêm `@testing-library/user-event`
-  - `.claude/launch.json` có thêm `web-preview` (`vite preview`, cổng 4173)
+- Task 1–3 (PR #1, #2, #5): monorepo pnpm + `apps/web`, CI `Web – lint, typecheck, test, build` (job `e2e` để comment),
+  repo public + ruleset `protect-main`, Tailwind v4 + design token, font tự host, `cn()`
+- Task 4 (PR #8): i18n VI/EN, mặc định `en`, localStorage `quandev.language`, `LanguageSwitcher` có cờ
+- Task 5 (PR #10, `767ee8f`): header + footer
+  - `components/layout/Header.tsx`: dính, nền mờ; menu hamburger dưới `lg` (1024px) – `useState`, đóng khi bấm
+    link/logo hoặc Escape (`useEffect` + cleanup, `useRef` trả focus); link Practice English mở tab mới
+  - `components/layout/Footer.tsx`: © năm hiện tại + tên, dòng "Built with" (en/vi)
+  - URL learn từ `VITE_LEARN_URL`: `lib/parseLearnUrl.ts` dùng chung cho `vite.config.ts` (build hỏng nếu thiếu/sai)
+    và `lib/config.ts` (lỗi khi tải trang); `test.env` trong `vite.config.ts`; CI đặt `env:` ở job `web`
+  - `content/navigation.ts`: id section dùng chung; `html` có `scroll-pt-24` + `motion-safe:scroll-smooth`
+  - Sửa thanh cuộn thừa: `min-h-dvh` ở lớp bọc ngoài, `main` dùng `flex-1`; thêm `lucide-react`
 
 ## Đang dở
 
-- Task 5 (`feat/p1-header-footer`): code + test xong, đã kiểm tra trình duyệt 1440/1024/375px; chờ `/git-commit`
-  - `components/layout/Header.tsx` (dính, nền mờ, menu hamburger dưới `lg` = 1024px, Escape đóng + trả focus),
-    `Footer.tsx`; `content/navigation.ts` (id section dùng chung); `lib/config.ts` (`LEARN_URL` từ `VITE_LEARN_URL`)
-  - Thêm `lucide-react`; `html` có `scroll-pt-24` + `motion-safe:scroll-smooth`; CI đặt `VITE_LEARN_URL` ở job `web`
-  - `apps/web/.env.example` do người dùng tạo (quy tắc deny `.env*` chặn Claude đọc/ghi), đã kiểm tra chỉ có `VITE_LEARN_URL`
-  - Đã sửa theo `/review`: `vite build` hỏng nếu thiếu `VITE_LEARN_URL` (`lib/parseLearnUrl.ts` dùng chung cho build và trang)
+_Không có_
 
 ## Lưu ý cho task sau
 
-- **Người dùng cần tự tạo `apps/web/.env.local`** từ `.env.example`:
-  `Copy-Item apps/web/.env.example apps/web/.env.local`. Thiếu biến `VITE_LEARN_URL` thì `vite build` dừng với lỗi,
-  còn dev báo lỗi khi tải trang (`lib/config.ts`). Test dùng giá trị riêng trong `vite.config.ts` (`test.env`), CI đặt
-  trong `ci.yml`; nơi deploy (chưa chọn) cũng phải đặt biến này lúc build.
-- Menu mobile chưa đóng khi bấm ra ngoài (review gợi ý, để sau).
-- **Khung section tạm trong `App.tsx`** (`PLACEHOLDER_SECTIONS`: skills, experience, projects, certifications, contact)
-  chỉ để menu có chỗ cuộn tới. Mỗi task thay khung tương ứng bằng section thật, dùng id từ `content/navigation.ts`:
-  task 7 → `skills`, task 8 → `experience`, task 9 → `projects`, task 10 → `certifications`, task 11 → `contact`.
-  Xoá `PLACEHOLDER_SECTIONS` khi khung cuối cùng được thay.
-- Header cao 82px (desktop) / 73px (mobile); `scroll-padding-top` 96px. Đổi chiều cao header thì xem lại giá trị này.
-- Text cho các section có sẵn song ngữ trong bản thiết kế (object `T` của `project/Main.dc.html`, xem
-  `docs/phases/phase-1-main-site.md`) – dùng làm nguồn cho `en.json`/`vi.json`, giữ nguyên placeholder `[...]`
-- Task 6 (hero, `feat/p1-hero-section`): **xoá `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />`
-  khỏi `App.tsx`. Hero phải có `<h1>`. **Không deploy** khi `design-preview` còn tồn tại.
-- Kiểm tra trên trình duyệt: nếu phiên khác đang chạy Vite dev ở 5173, build rồi dùng cấu hình `web-preview`
+- **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`), thiếu thì dev và
+  build báo lỗi `VITE_LEARN_URL`. Claude không đọc/ghi được file `.env*` (kể cả `.env.example`) → biến mới thì đưa nội
+  dung để người dùng tự thêm. Kiểm tra bằng `web-preview` khi chưa có `.env.local`:
+  `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`. Nơi deploy cũng phải đặt biến này lúc build.
+- **Khung section tạm** `PLACEHOLDER_SECTIONS` trong `App.tsx`: mỗi task thay khung tương ứng bằng section thật, dùng
+  id từ `content/navigation.ts` – task 7 `skills`, 8 `experience`, 9 `projects`, 10 `certifications`, 11 `contact`.
+  Xoá `PLACEHOLDER_SECTIONS` khi thay khung cuối.
+- Header cao 82px (desktop) / 73px (mobile), `scroll-padding-top` 96px – đổi chiều cao header thì xem lại.
+- Menu mobile chưa đóng khi bấm ra ngoài (gợi ý từ `/review`, để sau).
+- Task 6 (hero): **xoá `apps/web/src/features/design-preview/`** và `<DesignPreview />` trong `App.tsx`; hero phải có
+  `<h1>` (trang hiện chưa có h1). **Không deploy** khi `design-preview` còn tồn tại.
+- Text các section lấy từ object `T` của bản thiết kế (`project/Main.dc.html`, xem `docs/phases/phase-1-main-site.md`),
+  giữ nguyên placeholder `[...]`
+- Kiểm tra trình duyệt: nếu phiên khác đang chạy Vite dev ở 5173, build rồi dùng cấu hình `web-preview`
 - Phase 2 (`apps/learn`): `.prettierrc.json` đang trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`
 
 ## Việc tiếp theo
 
-1. Task 5: `/git-commit` (`feat/p1-header-footer`)
-2. Task 6: hero section (`feat/p1-hero-section`)
-3. Task 7: kỹ năng + dải công nghệ chạy ngang (`feat/p1-skills-and-marquee`)
+1. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
+2. Task 7: kỹ năng + dải công nghệ chạy ngang (`feat/p1-skills-and-marquee`)
+3. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`)
 
 ## Còn treo / cần người dùng cung cấp
 

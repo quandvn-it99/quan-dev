@@ -50,6 +50,7 @@ Chi tiết cấu trúc bên trong và quy tắc đặt tên: `.claude/rules/`.
 
 ```bash
 pnpm install                 # cài toàn bộ
+Copy-Item apps/web/.env.example apps/web/.env.local  # lần đầu: biến VITE_* (người dùng tự chạy)
 pnpm --filter web dev        # chạy trang chính
 pnpm --filter web build      # build
 pnpm --filter web preview    # xem bản build ở cổng 4173 (cấu hình `web-preview` trong .claude/launch.json)
