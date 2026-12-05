@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-05
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** _chưa có_
+**Nhánh đang làm:** `feat/p1-header-footer` (task 5, chưa commit)
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -25,15 +25,25 @@
 
 ## Đang dở
 
-_Không có_
+- Task 5 (`feat/p1-header-footer`): code + test xong, đã kiểm tra trình duyệt 1440/1024/375px; chờ `/git-commit`
+  - `components/layout/Header.tsx` (dính, nền mờ, menu hamburger dưới `lg` = 1024px, Escape đóng + trả focus),
+    `Footer.tsx`; `content/navigation.ts` (id section dùng chung); `lib/config.ts` (`LEARN_URL` từ `VITE_LEARN_URL`)
+  - Thêm `lucide-react`; `html` có `scroll-pt-24` + `motion-safe:scroll-smooth`; CI đặt `VITE_LEARN_URL` ở job `web`
+  - `apps/web/.env.example` do người dùng tạo (quy tắc deny `.env*` chặn Claude đọc/ghi), đã kiểm tra chỉ có `VITE_LEARN_URL`
+  - Đã sửa theo `/review`: `vite build` hỏng nếu thiếu `VITE_LEARN_URL` (`lib/parseLearnUrl.ts` dùng chung cho build và trang)
 
 ## Lưu ý cho task sau
 
-- Task 5 (header, `feat/p1-header-footer`):
-  - Thay `<header>` tạm trong `App.tsx` bằng `<Header />`, đưa `LanguageSwitcher` vào menu
-  - Tính lại chiều cao: `<main>` đang `min-h-dvh` cộng header nên trang luôn có thanh cuộn
-    → lớp ngoài `flex min-h-dvh flex-col`, `main` dùng `flex-1`
-  - Link "Luyện tiếng Anh" trỏ `learn.xxx.com` theo CLAUDE.md (bản thiết kế ghi `english.[TÊN-MIỀN]` – bỏ qua)
+- **Người dùng cần tự tạo `apps/web/.env.local`** từ `.env.example`:
+  `Copy-Item apps/web/.env.example apps/web/.env.local`. Thiếu biến `VITE_LEARN_URL` thì `vite build` dừng với lỗi,
+  còn dev báo lỗi khi tải trang (`lib/config.ts`). Test dùng giá trị riêng trong `vite.config.ts` (`test.env`), CI đặt
+  trong `ci.yml`; nơi deploy (chưa chọn) cũng phải đặt biến này lúc build.
+- Menu mobile chưa đóng khi bấm ra ngoài (review gợi ý, để sau).
+- **Khung section tạm trong `App.tsx`** (`PLACEHOLDER_SECTIONS`: skills, experience, projects, certifications, contact)
+  chỉ để menu có chỗ cuộn tới. Mỗi task thay khung tương ứng bằng section thật, dùng id từ `content/navigation.ts`:
+  task 7 → `skills`, task 8 → `experience`, task 9 → `projects`, task 10 → `certifications`, task 11 → `contact`.
+  Xoá `PLACEHOLDER_SECTIONS` khi khung cuối cùng được thay.
+- Header cao 82px (desktop) / 73px (mobile); `scroll-padding-top` 96px. Đổi chiều cao header thì xem lại giá trị này.
 - Text cho các section có sẵn song ngữ trong bản thiết kế (object `T` của `project/Main.dc.html`, xem
   `docs/phases/phase-1-main-site.md`) – dùng làm nguồn cho `en.json`/`vi.json`, giữ nguyên placeholder `[...]`
 - Task 6 (hero, `feat/p1-hero-section`): **xoá `apps/web/src/features/design-preview/`** và bỏ `<DesignPreview />`
@@ -43,7 +53,7 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 5: header dính + menu + link learn.xxx.com (`feat/p1-header-footer`) – xem lưu ý ở trên
+1. Task 5: `/git-commit` (`feat/p1-header-footer`)
 2. Task 6: hero section (`feat/p1-hero-section`)
 3. Task 7: kỹ năng + dải công nghệ chạy ngang (`feat/p1-skills-and-marquee`)
 

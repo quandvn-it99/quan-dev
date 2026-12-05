@@ -41,8 +41,10 @@ src/
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
 - Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
+  - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
   - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage + cập nhật `<html lang>`), không gọi thẳng `i18n.changeLanguage`.
+- Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu) và lúc tải trang (`config.ts`). Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).
 - Ngôn ngữ chọn được lưu localStorage. Thứ tự ưu tiên khi tải trang: **localStorage > mặc định `en`** (không tự nhận theo ngôn ngữ trình duyệt). Tiếng Việt chọn bằng nút cờ. Lý do: `docs/DECISIONS.md`.
 
 ## Accessibility và hiệu năng

@@ -1,5 +1,20 @@
 {
   "languageSwitcher": {
     "label": "Ngôn ngữ"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "menu": "Menu",
+    "skills": "Kỹ năng",
+    "experience": "Kinh nghiệm",
+    "projects": "Dự án",
+    "certifications": "Chứng chỉ",
+    "practiceEnglish": "Luyện tiếng Anh",
+    "contact": "Liên hệ",
+    "opensInNewTab": "(mở trong thẻ mới)"
+  },
+  "footer": {
+    "copyright": "© {{year}} Đào Văn Nhật Quân",
+    "builtWith": "Xây dựng bằng React, TypeScript và Tailwind CSS"
   }
 }
