@@ -47,12 +47,14 @@ export function ExperienceTimeline({ jobs }: ExperienceTimelineProps) {
                 {job.organization}
                 {job.location !== null && ` · ${job.location}`}
               </p>
-              <ul className={JOB_HIGHLIGHTS_CLASS}>
-                {/* Static list that never reorders: the index is a stable, unique key. */}
-                {job.highlights.map((highlight, highlightIndex) => (
-                  <li key={highlightIndex}>{highlight}</li>
-                ))}
-              </ul>
+              {job.highlights.length > 0 && (
+                <ul className={JOB_HIGHLIGHTS_CLASS}>
+                  {/* Static list that never reorders: the index is a stable, unique key. */}
+                  {job.highlights.map((highlight, highlightIndex) => (
+                    <li key={highlightIndex}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}

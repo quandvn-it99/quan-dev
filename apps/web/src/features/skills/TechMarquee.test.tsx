@@ -82,6 +82,17 @@ describe('TechMarquee', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
+  it('renders nothing when the profile has no tech', async () => {
+    const profile = await getProfile('en');
+
+    const { container } = renderMarquee({
+      status: 'success',
+      profile: { ...profile, techStack: [] },
+    });
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('renders nothing when the profile could not be loaded', () => {
     const { container } = renderMarquee({ status: 'error', error: new Error('boom') });
 

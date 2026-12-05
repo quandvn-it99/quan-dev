@@ -30,7 +30,10 @@ export function SkillsSection() {
       {profileState.status === 'error' && (
         <p className="text-lg text-muted">{t('section.loadError')}</p>
       )}
-      {profileState.status === 'success' && <SkillList skills={profileState.profile.skills} />}
+      {/* No empty <ul> when there is no skill group: the section then shows only its heading. */}
+      {profileState.status === 'success' && profileState.profile.skills.length > 0 && (
+        <SkillList skills={profileState.profile.skills} />
+      )}
     </Section>
   );
 }

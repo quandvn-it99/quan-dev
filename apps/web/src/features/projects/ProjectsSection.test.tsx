@@ -112,6 +112,42 @@ describe('ProjectsSection', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('renders no empty tech line for a project without tech', async () => {
+    const profile = await getProfile('en');
+    // Guards the test itself: every project lists some tech; the first one (found below by its name) loses it,
+    // the others keep it.
+    expect(profile.projects.map((project) => [project.id, project.techStack.length > 0])).toEqual([
+      ['om-mani', true],
+      ['htien-media', true],
+      ['grocery-pos', true],
+    ]);
+    const [, ...otherProjects] = profile.projects;
+
+    renderProjects({ status: 'success', profile: withFirstProject(profile, { techStack: [] }) });
+
+    const emptyParagraphs = Array.from(getProjectCard('Om Mani').querySelectorAll('p')).filter(
+      (paragraph) => paragraph.textContent.trim() === '',
+    );
+    expect(emptyParagraphs).toHaveLength(0);
+    for (const project of otherProjects) {
+      expect(
+        within(getProjectCard(project.name)).getByText(project.techStack.join(' · ')),
+      ).toBeVisible();
+    }
+  });
+
+  it('renders no empty list when there is no project', async () => {
+    const profile = await getProfile('en');
+
+    renderProjects({ status: 'success', profile: { ...profile, projects: [] } });
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What I’m building' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+  });
+
   it('shows the heading and placeholder cards hidden from screen readers while loading', () => {
     renderProjects({ status: 'loading' });
 

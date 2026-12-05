@@ -61,7 +61,10 @@ export function ProjectCard({ project, bannerClass }: ProjectCardProps) {
           </p>
         </div>
         <p className={PROJECT_DESCRIPTION_CLASS}>{project.description}</p>
-        <p className={PROJECT_TECH_CLASS}>{project.techStack.join(' · ')}</p>
+        {/* No empty line when the project lists no tech (same idea as no empty <ul>). */}
+        {project.techStack.length > 0 && (
+          <p className={PROJECT_TECH_CLASS}>{project.techStack.join(' · ')}</p>
+        )}
         {project.url !== null && (
           <a
             href={project.url}

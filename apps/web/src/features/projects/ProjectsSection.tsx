@@ -20,7 +20,8 @@ export function ProjectsSection() {
       {profileState.status === 'error' && (
         <p className="text-lg text-muted">{t('section.loadError')}</p>
       )}
-      {profileState.status === 'success' && (
+      {/* No empty <ul> when there is no project: the section then shows only its heading. */}
+      {profileState.status === 'success' && profileState.profile.projects.length > 0 && (
         <ul role="list" className={PROJECT_GRID_CLASS}>
           {profileState.profile.projects.map((project, index) => (
             <ProjectCard

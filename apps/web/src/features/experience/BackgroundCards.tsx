@@ -14,43 +14,54 @@ type BackgroundCardsProps = {
   languages: SpokenLanguage[];
 };
 
-/** Education and spoken languages, in two cards under the timeline. */
+/**
+ * Education and spoken languages, in two cards under the timeline. A card with an empty list is not shown
+ * (no heading over an empty <ul>), and nothing at all when both are empty.
+ */
 export function BackgroundCards({ education, languages }: BackgroundCardsProps) {
   const { t } = useTranslation();
 
+  if (education.length === 0 && languages.length === 0) {
+    return null;
+  }
+
   return (
     <div className={BACKGROUND_GRID_CLASS}>
-      <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
-        <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.educationLabel')}</h3>
-        {/* A list even with one school today: it is a list of schools. */}
-        <ul role="list" className="flex flex-col gap-4">
-          {education.map((school) => (
-            <li key={school.id} className="flex flex-col gap-1">
-              <p className="text-xl font-bold">{school.school}</p>
-              <p className="text-muted">
-                {school.major} ·{' '}
-                <DateRange
-                  start={school.startYear}
-                  end={school.endYear}
-                  presentLabel={t('period.present')}
-                />
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {education.length > 0 && (
+        <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+          <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.educationLabel')}</h3>
+          {/* A list even with one school today: it is a list of schools. */}
+          <ul role="list" className="flex flex-col gap-4">
+            {education.map((school) => (
+              <li key={school.id} className="flex flex-col gap-1">
+                <p className="text-xl font-bold">{school.school}</p>
+                <p className="text-muted">
+                  {school.major} ·{' '}
+                  <DateRange
+                    start={school.startYear}
+                    end={school.endYear}
+                    presentLabel={t('period.present')}
+                  />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
-        <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.languagesLabel')}</h3>
-        {/* Names are already in the page language ("Vietnamese" / "Tiếng Việt"), so no lang attribute. */}
-        <ul role="list" className="flex flex-col gap-1.5 text-lg">
-          {languages.map((language) => (
-            <li key={language.code}>
-              <span className="font-semibold">{language.name}</span> · {language.level}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {languages.length > 0 && (
+        <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+          <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.languagesLabel')}</h3>
+          {/* Names are already in the page language ("Vietnamese" / "Tiếng Việt"), so no lang attribute. */}
+          <ul role="list" className="flex flex-col gap-1.5 text-lg">
+            {languages.map((language) => (
+              <li key={language.code}>
+                <span className="font-semibold">{language.name}</span> · {language.level}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

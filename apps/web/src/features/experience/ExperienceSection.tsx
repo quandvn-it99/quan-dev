@@ -23,7 +23,10 @@ export function ExperienceSection() {
       )}
       {profileState.status === 'success' && (
         <div className={EXPERIENCE_STACK_CLASS}>
-          <ExperienceTimeline jobs={profileState.profile.experience} />
+          {/* No empty <ol> (nor a timeline line without dots) when there is no job. */}
+          {profileState.profile.experience.length > 0 && (
+            <ExperienceTimeline jobs={profileState.profile.experience} />
+          )}
           <BackgroundCards
             education={profileState.profile.education}
             languages={profileState.profile.languages}

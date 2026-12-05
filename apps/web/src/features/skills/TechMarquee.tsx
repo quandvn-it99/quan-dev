@@ -26,7 +26,7 @@ const COPY_COUNT = 6;
  *   also stops while the pointer is over the moving names (not over the button).
  * - Loading: an empty strip with the height of the moving strip (one line). With reduced motion the still
  *   list wraps (about 5 lines at 375px), so the strip grows once the profile arrives. Error: nothing (the
- *   skills section shows the message).
+ *   skills section shows the message). No tech in the profile: nothing either.
  */
 export function TechMarquee() {
   const profileState = useProfile();
@@ -42,6 +42,11 @@ export function TechMarquee() {
         <span className={cn(SKELETON_BONE_CLASS, 'w-full max-w-3xl')}>&nbsp;</span>
       </div>
     );
+  }
+
+  // No tech: no strip at all (an empty moving strip with a pause button would be noise).
+  if (profileState.profile.techStack.length === 0) {
+    return null;
   }
 
   return <TechStrip techStack={profileState.profile.techStack} />;
