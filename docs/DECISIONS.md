@@ -182,3 +182,34 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Quyết định:** `apps/web/vite.config.ts` đặt `restoreMocks: true` và `clearMocks: true` (mục `test`). Test không tự gọi `mockRestore()` / `mockClear()`; giá trị `mock…Once()` phải được chính test đó dùng hết.
 - **Lý do:** từ Vitest 3, `restoreMocks` chỉ trả hàm gốc cho `vi.spyOn`, không xoá lịch sử gọi của `vi.fn()` (kể cả `vi.fn` tạo trong `vi.mock`, sống suốt cả file test). `clearMocks` xoá lịch sử gọi để `toHaveBeenCalledTimes` đếm lại từ 0 mỗi test. Vitest 5 đã bật `clearMocks` mặc định, nhưng ghi rõ để không phụ thuộc mặc định và người đọc không phải đoán. Giống C#: xUnit tạo class test mới (và `Mock<T>` mới) cho mỗi test.
 - **Đã loại:** `beforeEach(() => vi.mocked(fn).mockClear())` trong từng file (dễ quên); `mockReset: true` (đưa implementation về hàm truyền cho `vi.fn()` – chưa cần vì chưa test nào đổi implementation kéo dài qua nhiều test; xem lại nếu có).
+
+## 2026-12-05 · Animation: CSS + `motion-safe:` cho animation lặp/lúc tải, Motion cho cuộn/tương tác
+
+- **Quyết định:**
+  - Animation lặp vô hạn hoặc chạy một lần lúc tải trang (hero: chữ xuất hiện dần, con trỏ nhấp nháy, chấm xanh, viền avatar xoay, thẻ trôi, chữ gradient chạy) viết bằng CSS: `--animate-*` + `@keyframes` trong `@theme` (`apps/web/src/styles/index.css`), Tailwind sinh class `animate-*`. Component chỉ dùng class đó sau tiền tố `motion-safe:`, nên khi người dùng bật giảm chuyển động thì không có animation nào (nội dung hiện ngay ở trạng thái cuối).
+  - Animation theo cuộn hoặc theo tương tác cần JS (task 12: xuất hiện khi cuộn) dùng Motion, kiểm tra `useReducedMotion`.
+  - Ghi vào `.claude/rules/frontend.md` (trước đây ghi "Animation bằng Motion" cho mọi trường hợp).
+- **Lý do:** animation lặp không phụ thuộc state nên CSS là đủ. Trình duyệt chạy ngay khi CSS tới, không chờ JS (hero là phần hiển thị đầu tiên), và không kéo Motion vào chunk đầu trang. `motion-safe:` đặt điều kiện ngay trong class, không cần hook. Motion vẫn hợp với animation phụ thuộc vị trí cuộn hoặc state.
+- **Đã loại:** Motion cho mọi animation (hero phải chờ JS + thư viện, thêm code cho việc CSS làm được); tắt animation bằng một luật toàn cục `*{animation:none!important}` như bản thiết kế (che mất lỗi quên `motion-safe:`, và tắt cả animation cần thiết sau này).
+
+## 2026-12-05 · Hero: `cvUrl`, `floatingTags` trong dữ liệu; id section trong `SECTION_ID`
+
+- **Quyết định:**
+  - `HeroContent` thêm `cvUrl: string | null` (`null` = chưa có PDF → ẩn nút "Tải CV") và `floatingTags: string[]` (hai thẻ trôi quanh avatar, giống nhau ở mọi ngôn ngữ). Thẻ thứ ba "Claude Certified ×N" đếm `certifications` có `earnedDate`, không lưu.
+  - `content/navigation.ts` có `SECTION_ID` (object `as const`: `top`, `skills`, …, `contact`); `NAV_ITEMS` dựng từ đó, bỏ `CONTACT_SECTION_ID`. Hero mang `id="top"` (logo header trỏ tới, trước đây chưa có phần tử nào có id này).
+  - Avatar: `/images/avatar.webp` (`public/`), `width`/`height` 800, cắt tròn bằng `object-cover`, không lazy, `fetchPriority="high"`. `avatarUrl: null` → khung tròn chữ cái đầu của `displayName` (`lib/getInitials.ts`). Thẻ trôi `aria-hidden` (trang trí, nội dung có ở section kỹ năng/chứng chỉ).
+  - Trạng thái tải: khung xương cùng kích thước nội dung thật (class dùng chung trong `features/hero/heroClasses.ts`); `<h1>` có ngay từ đầu nên trang luôn có đúng một h1. Lỗi: `role="alert"` với chữ từ `t()` + nút tải lại trang.
+- **Lý do:** nhãn công nghệ là dữ liệu CV (Phase 3 trả từ API), không phải chữ giao diện; lấy hai mục đầu `techStack` sẽ ra "C#", "ASP.NET Core", khác bản thiết kế. Một object id dùng chung tránh `NAV_ITEMS.find()` trả `undefined`.
+- **Đã loại:** viết cứng nhãn thẻ trong component; nút "Tải CV" trỏ `#contact` như bản thiết kế (nhãn nói tải file nhưng không tải gì).
+
+## 2026-12-05 · Nền toàn trang bằng `radial-gradient`; cắt tràn ngang ở mép màn hình
+
+- **Quyết định:**
+  - `components/layout/PageBackground.tsx` (kéo từ task 12 lên task 6): 3 đốm sáng (teal trên trái, tím trên phải, cam giữa trang) + lưới chấm 28px. Mỗi đốm là một `div` với `bg-radial-[closest-side] from-glow-* to-transparent`, trôi bằng `motion-safe:animate-drift` (chỉ `transform`). Màu là token mới `--color-glow-teal/violet/amber` (tông đậm của bản thiết kế), lưới chấm là utility `bg-dot-grid` (`foreground` 7%).
+  - Nền nằm trong wrapper `relative isolate` của `App.tsx`, `absolute inset-0 -z-10 overflow-hidden`, `aria-hidden`, `pointer-events-none`: ở sau nội dung nhưng trên màu nền của `<html>`, và đốm tràn mép trang không tạo thanh cuộn ngang.
+  - Hero: `overflow-x-clip` chuyển từ khung `max-w-7xl` ra `<section>` rộng hết màn hình. Thẻ trôi bên phải lồi ra tối đa 16px (bằng lề nhỏ nhất `px-4`).
+- **Lý do:**
+  - `filter: blur(110–130px)` trên ba hình lớn đang chuyển động bắt trình duyệt tính lại vùng blur mỗi khung hình, nặng trên điện thoại; gradient chỉ cần dịch chuyển layer có sẵn (GPU). Nhìn gần giống vì blur của một hình tròn cũng là màu đậm ở giữa nhạt dần ra ngoài.
+  - Tương phản: chỗ đậm nhất của đốm teal (45% `#0e7c6f` trên `#0b0f14` ≈ `#0c403d`) vẫn cho chữ `muted` ≈ 5.3:1, đốm tím ≈ 6.6:1 (≥ 4.5:1).
+  - `overflow-x: clip` cắt theo hộp của chính phần tử: đặt trên khung `max-w` (1280px) thì ở màn 1440px mọi thứ bị cắt ở x≈1352, cách mép màn hình ~73px, thành đường cắt thẳng đứng. `clip` (khác `hidden`) không tạo vùng cuộn nên header `sticky` và phần tràn dọc không bị ảnh hưởng.
+- **Đã loại:** `filter: blur` như bản thiết kế; nền `fixed` (đốm đứng yên khi cuộn, khác bản thiết kế); `overflow-x-clip` trên `<main>` (che luôn lỗi tràn ngang ngoài ý muốn của các section sau).

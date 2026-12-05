@@ -30,8 +30,16 @@ export type HeroContent = {
   bio: string;
   location: string;
   isOpenToWork: boolean;
-  /** null = no photo yet; the UI shows its own placeholder. */
+  /** null = no photo yet; the UI shows the initials of displayName instead. */
   avatarUrl: string | null;
+  /** PDF of the CV; null = no file yet, so the hero hides its "Download CV" button. */
+  cvUrl: string | null;
+  /**
+   * Exactly 2 short tech labels floating around the avatar (e.g. "C# / .NET"), same in every language.
+   * The hero has 2 slots for them (the 3rd tag is the certification count); extra labels would be dropped
+   * silently, so profileData.test.ts checks the length.
+   */
+  floatingTags: string[];
 };
 
 export type SkillGroup = {

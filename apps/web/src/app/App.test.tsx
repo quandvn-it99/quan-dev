@@ -11,6 +11,22 @@ describe('App', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
+  it('has exactly one h1 while the profile loads and after it arrives', async () => {
+    render(<App />);
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    // The loaded hero shows the bio; the skeleton does not.
+    expect(await screen.findByText(/I build websites and apps/)).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('links the header logo to the hero', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: 'quan.dev' })).toHaveAttribute('href', '#top');
+    expect(document.getElementById('top')).toBeInstanceOf(HTMLElement);
+  });
+
   it('has a target section for every menu link', () => {
     render(<App />);
 

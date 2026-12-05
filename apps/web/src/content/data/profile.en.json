@@ -6,7 +6,9 @@
     "bio": "Software Engineer at FPT Software Central Region. I build websites and apps with ASP.NET Core, React and AI, and work alongside AI agents every day.",
     "location": "Da Nang, Vietnam",
     "isOpenToWork": true,
-    "avatarUrl": null
+    "avatarUrl": "/images/avatar.webp",
+    "cvUrl": null,
+    "floatingTags": ["C# / .NET", "React + TS"]
   },
   "techStack": [
     "C#",

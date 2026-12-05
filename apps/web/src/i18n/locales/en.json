@@ -13,6 +13,20 @@
     "contact": "Contact",
     "opensInNewTab": "(opens in a new tab)"
   },
+  "hero": {
+    "openToWork": "Open to new projects",
+    "greeting": "Hi, I’m",
+    "fallbackName": "Nhật Quân",
+    "viewProjects": "View projects",
+    "contact": "Contact me",
+    "downloadCv": "Download CV",
+    "experience": "{{duration}} of experience",
+    "avatarAlt": "Portrait of {{name}}",
+    "certifiedCount": "Claude Certified ×{{total}}",
+    "loading": "Loading profile…",
+    "loadError": "Sorry, the profile could not be loaded. Please reload the page.",
+    "reload": "Reload page"
+  },
   "period": {
     "present": "Present"
   },

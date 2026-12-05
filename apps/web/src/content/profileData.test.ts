@@ -73,6 +73,8 @@ function languageNeutralFields(profile: ProfileResponse) {
       earnedDate,
     })),
     avatarUrl: profile.hero.avatarUrl,
+    cvUrl: profile.hero.cvUrl,
+    floatingTags: profile.hero.floatingTags,
     isOpenToWork: profile.hero.isOpenToWork,
     contact: profile.contact,
   };
@@ -130,6 +132,14 @@ describe('profile content files', () => {
     expect('0905 123 456', 'the pattern itself').toMatch(PHONE_NUMBER);
     expect(JSON.stringify(profile)).not.toMatch(PHONE_NUMBER);
   });
+
+  it.each(Object.entries(PROFILES))(
+    'has exactly 2 floating tags for the hero in %s',
+    (_language, profile) => {
+      // The avatar has 2 slots for them (HeroAvatar.tsx); a 3rd label would never be shown.
+      expect(profile.hero.floatingTags).toHaveLength(2);
+    },
+  );
 
   it.each(Object.entries(PROFILES))('has valid contact links in %s', (_language, profile) => {
     const { email, ...links } = profile.contact;

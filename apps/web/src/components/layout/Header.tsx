@@ -1,7 +1,7 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CONTACT_SECTION_ID, NAV_ITEMS } from '../../content/navigation';
+import { NAV_ITEMS, SECTION_ID } from '../../content/navigation';
 import { cn } from '../../lib/cn';
 import { LEARN_URL } from '../../lib/config';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
@@ -52,7 +52,7 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 xl:px-8">
         {/* Brand mark, not translated (see .claude/rules/frontend.md). Accessible name: "quan.dev". */}
         <a
-          href="#top"
+          href={`#${SECTION_ID.top}`}
           onClick={handleNavigate}
           className={cn(
             'flex min-h-11 shrink-0 items-center rounded-md font-mono text-[17px] font-medium text-foreground',
@@ -159,7 +159,7 @@ function NavLinks({ layout, onNavigate }: NavLinksProps) {
       </li>
       <li className={cn(isColumn ? 'mt-2' : 'ml-1')}>
         <a
-          href={`#${CONTACT_SECTION_ID}`}
+          href={`#${SECTION_ID.contact}`}
           onClick={onNavigate}
           className={cn(
             'inline-flex min-h-11 items-center rounded-full bg-accent-teal px-5 text-[15px] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',

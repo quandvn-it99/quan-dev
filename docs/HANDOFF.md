@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-05
 **Phase:** 1 – Trang chính tĩnh (xxx.com)
-**Nhánh đang làm:** _chưa có_
+**Nhánh đang làm:** `feat/p1-hero-section` (chưa commit)
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -22,16 +22,27 @@
 
 ## Đang dở
 
-_Không có_
+- Task 6 hero (`feat/p1-hero-section`), code xong, chờ `/git-commit`: `features/hero/` (3 trạng thái, avatar viền xoay,
+  thẻ trôi), `SECTION_ID` trong `content/navigation.ts`, `cvUrl`/`floatingTags` trong dữ liệu, đã xoá `design-preview`.
+- Kéo từ task 12 lên, làm trong cùng nhánh: nền toàn trang `components/layout/PageBackground.tsx` (3 đốm sáng
+  `radial-gradient` trôi chậm + lưới chấm, token `--color-glow-*`, `motion-safe:animate-drift`).
 
 ## Lưu ý cho task sau
 
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
   được `.env*` → biến mới thì đưa dòng cần thêm để người dùng tự sửa. Build kiểm tra khi chưa có `.env.local`:
   `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`. Nơi deploy cũng phải đặt biến này lúc build.
-- **Task 6 (hero):** xoá `apps/web/src/features/design-preview/` và `<DesignPreview />` trong `App.tsx`; hero có `<h1>`
-  (trang chưa có h1). Thời gian kinh nghiệm = `formatExperienceDuration(getExperienceDuration(profile.experience), t)`.
-  **Không deploy** khi `design-preview` còn tồn tại.
+- **Animation:** lặp/lúc tải trang dùng CSS (`--animate-*` trong `@theme`) và chỉ gắn sau `motion-safe:`; theo cuộn dùng
+  Motion (task 12 chỉ còn animation khi cuộn, nền đốm sáng đã làm ở task 6). Phần tử cố ý tràn ngang (quầng sáng,
+  thẻ trôi) thì `overflow-x-clip` đặt trên phần tử rộng hết màn hình, không đặt trên khung `max-w`.
+- **Task 12 – đo LCP bằng Lighthouse:** `<h1>` và avatar bắt đầu ở `opacity: 0` (fade-up có delay), và ảnh chỉ bắt đầu
+  tải khi chunk `profile.<lang>.json` đã về (vì `avatarUrl` nằm trong dữ liệu). Nếu Performance < 90: thêm
+  `<link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">` vào `apps/web/index.html`, hoặc bỏ
+  fade-up trên khối avatar. Đo trước rồi mới sửa.
+- **Nhánh `style/` sau:** `Header.tsx` (nút CTA "Liên hệ" trong `NavLinks`) còn dùng kiểu cũ
+  `transition-transform hover:-translate-y-0.5 motion-reduce:…` → đổi sang
+  `motion-safe:transition-transform motion-safe:hover:-translate-y-0.5` theo quy tắc animation trong `frontend.md`.
+- **`SectionId`** (`content/navigation.ts`) chưa dùng: để task 7 dùng cho prop `id` của component `Section` dùng chung.
 - **Nội dung section qua `useProfile()`** (không lấy từ object `T` của bản thiết kế); chữ giao diện qua `t()`. Xử lý đủ
   `loading` / `error` / `success`; trạng thái `error` hiện chữ từ `t()`, không in `error.message`. Không hiển thị số
   điện thoại. Bio không ghi số chứng chỉ; cần thì đếm `certifications` có `earnedDate`.
@@ -53,7 +64,7 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 6: hero section (`feat/p1-hero-section`) – xem lưu ý ở trên
+1. `/git-commit` task 6 (hero + nền trang)
 2. Task 7: kỹ năng + dải công nghệ chạy ngang (`feat/p1-skills-and-marquee`)
 3. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`)
 
