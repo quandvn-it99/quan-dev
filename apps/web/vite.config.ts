@@ -18,8 +18,12 @@ export default defineConfig(({ command, mode }) => {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
       globals: false,
-      // Undo vi.spyOn / vi.fn mocks after every test, even when an assertion fails mid-test.
+      // Both run before every test (so they also clean up after a test that failed mid-way):
+      // - restoreMocks: puts back the original of every vi.spyOn (e.g. console.error). Does not touch vi.fn().
+      // - clearMocks: empties the call history (mock.calls, toHaveBeenCalledTimes) of every vi.fn / vi.spyOn,
+      //   but keeps implementations, including unused mock…Once() values. Default in Vitest 5, set here on purpose.
       restoreMocks: true,
+      clearMocks: true,
       // Test-only value so tests never depend on a developer's .env.local (see src/lib/config.ts).
       env: {
         VITE_LEARN_URL: 'https://learn.example.test',
