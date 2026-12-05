@@ -162,7 +162,7 @@ function NavLinks({ layout, onNavigate }: NavLinksProps) {
           href={`#${SECTION_ID.contact}`}
           onClick={onNavigate}
           className={cn(
-            'inline-flex min-h-11 items-center rounded-full bg-accent-teal px-5 text-[15px] font-semibold text-background transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+            'inline-flex min-h-11 items-center rounded-full bg-accent-teal px-5 text-[15px] font-semibold text-background motion-safe:transition-transform motion-safe:hover:-translate-y-0.5',
             FOCUS_RING_CLASS,
           )}
         >
