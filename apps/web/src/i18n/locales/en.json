@@ -13,6 +13,15 @@
     "contact": "Contact",
     "opensInNewTab": "(opens in a new tab)"
   },
+  "period": {
+    "present": "Present"
+  },
+  "experienceDuration": {
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months"
+  },
   "footer": {
     "copyright": "© {{year}} Đào Văn Nhật Quân",
     "builtWith": "Built with React, TypeScript & Tailwind CSS"

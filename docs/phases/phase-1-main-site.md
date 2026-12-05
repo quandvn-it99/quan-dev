@@ -19,6 +19,14 @@ Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFB
   path `project/Main.dc.html` (HTML + CSS của mọi section; text VI/EN trong object `T` ở cuối file)
 - Khác biệt đã chốt so với bản thiết kế: nút ngôn ngữ ghi `VI` (thiết kế ghi `VN`), vùng bấm 44px (thiết kế 40px),
   link luyện tiếng Anh là `learn.xxx.com` (thiết kế ghi `english.[TÊN-MIỀN]`)
+- Khác biệt về nội dung (2026-12-05):
+  - **Không hiển thị số điện thoại** (hero `{{t.phone}}` và mọi chỗ khác): web và repo đều public
+  - Bỏ dự án Chùa Online, mọi chỗ nhắc Unity/game (tech strip, kỹ năng "Khác", kinh nghiệm freelance);
+    dự án chỉ gồm web, app desktop, app mobile
+  - Thời gian kinh nghiệm (`// [X] năm kinh nghiệm`) hiển thị năm + tháng ("4 năm 11 tháng"), tính từ ngày bắt đầu
+    sớm nhất trong kinh nghiệm (`getExperienceDuration` + `formatExperienceDuration`), không lưu cứng
+  - Chức danh FPT là Software Engineer (thiết kế ghi Developer)
+  - Nội dung lấy từ `apps/web/src/content/data/profile.<lang>.json`, không lấy từ object `T` nữa
 
 - Nền tối `#0B0F14`, chữ `#E6E8EB`, phụ `#A9B1BA`
 - Màu nhấn: teal `#5EEAD4`, tím `#A5B4FC`, cam `#F5B971`, xanh lá `#86EFAC`
@@ -52,7 +60,8 @@ apps/web/
     components/ui/       Button.tsx, Badge.tsx, Card.tsx, LanguageSwitcher.tsx, FlagIcon.tsx
     features/            hero/, tech-marquee/, skills/, experience/, projects/, certifications/, contact/
     i18n/                index.ts, locales/vi.json, locales/en.json
-    content/             projects.ts, certifications.ts, experience.ts
+    content/             profileTypes.ts, profileApi.ts, navigation.ts, data/profile.en.json, data/profile.vi.json
+    hooks/               useProfile.ts
     lib/cn.ts
     styles/index.css
 e2e/
@@ -66,6 +75,8 @@ e2e/
 3. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
 4. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
 5. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
+   - Thêm trước task 6: `feat/p1-profile-content` – lớp dữ liệu nội dung (`profile.<lang>.json`, `getProfile`,
+     `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
 6. `feat/p1-hero-section`
 7. `feat/p1-skills-and-marquee`
 8. `feat/p1-experience-timeline`

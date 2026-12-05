@@ -10,7 +10,7 @@ paths:
 
 ```
 src/
-  app/            App.tsx, providers, router (nếu có)
+  app/            App.tsx, ProfileProvider.tsx (tải profile một lần), router (nếu có)
   components/
     ui/           nút, thẻ, badge… dùng lại được, không chứa nội dung cụ thể
     layout/       Header, Footer, Section
@@ -18,13 +18,29 @@ src/
     hero/         HeroSection.tsx, HeroSection.test.tsx, index.ts
     experience/
     projects/
-  i18n/           index.ts, locales/vi.json, locales/en.json
-  content/        dữ liệu tĩnh có cấu trúc (dự án, chứng chỉ…) – text hiển thị vẫn qua i18n
-  hooks/  lib/  styles/  assets/
+  i18n/           index.ts, locales/vi.json, locales/en.json – CHỮ GIAO DIỆN
+  content/        profileTypes.ts (DTO), profileApi.ts (getProfile), navigation.ts
+    data/         profile.en.json, profile.vi.json – DỮ LIỆU NỘI DUNG (giống response API Phase 3)
+  hooks/          useProfile.ts (ProfileContext + useProfile) …
+  lib/  styles/  assets/
 ```
 
 - `features/*` chỉ import từ `components/`, `hooks/`, `lib/`, `i18n/`, `content/` – không import chéo giữa các feature.
 - Mỗi thư mục feature có `index.ts` export ra ngoài.
+
+## Chữ giao diện và dữ liệu nội dung
+
+- **Chữ giao diện** (nhãn, nút, tiêu đề section, "Hiện tại", "Đang ôn thi", chữ thay ảnh): `i18n/locales/*.json`, đọc bằng `t()`.
+- **Dữ liệu nội dung** (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ): `content/data/profile.<lang>.json`, hình dạng = response `GET /api/profile?lang=` của Phase 3, kiểu trong `content/profileTypes.ts`.
+- Component lấy nội dung **chỉ qua `useProfile()`** (xử lý `status`: `loading` / `error` / `success`). `useProfile()` đọc Context do `app/ProfileProvider.tsx` cung cấp (bọc toàn trang trong `App.tsx`): cả trang tải profile **một lần** mỗi ngôn ngữ, mọi section dùng chung; gọi ngoài provider thì báo lỗi. Không gọi `getProfile` trong section.
+- Không import JSON trong `content/data/`: ESLint chặn cả import tĩnh (`no-restricted-imports`) lẫn `import()` động (`no-restricted-syntax`); chỉ `content/profileApi.ts` được `import()` và test trong `content/` được import tĩnh. Chỉ `profileApi.ts` biết dữ liệu đến từ đâu.
+- Quy ước dữ liệu:
+  - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `lib/formatPeriod.ts`; chữ như "Hiện tại" truyền từ `t('period.present')`.
+  - `null` chỉ mang nghĩa nghiệp vụ, ghi trong comment của field (`endDate: null` = hiện tại, `earnedDate: null` = đang ôn, `imageUrl: null` = không có ảnh).
+  - Chưa có dữ liệu → chuỗi placeholder `"[...]"` (ngày: `"[YYYY-MM]"`), hiển thị nguyên văn; hết placeholder trước khi deploy.
+  - Không bịa dữ liệu CV (ngày, địa điểm, thành tích): không biết thì dùng placeholder hoặc hỏi.
+  - Chỉ dùng string/number/boolean/null/mảng/object; không dùng union chuỗi (`'a' | 'b'`) vì import JSON suy ra `string`.
+- Thêm/đổi field: sửa `profileTypes.ts` và **cả hai** file JSON cùng lúc; `profileData.test.ts` kiểm tra cùng cấu trúc, giá trị không phụ thuộc ngôn ngữ (id, ngày, link, tech) giống nhau, ngày đúng định dạng.
 
 ## Code
 
@@ -39,7 +55,7 @@ src/
 - CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
 - Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
-- Mọi text hiển thị qua `t('...')`. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
+- Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
   - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.

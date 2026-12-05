@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "fullName": "Đào Văn Nhật Quân",
+    "displayName": "Nhật Quân",
+    "headline": "Software Engineer @ FPT Software",
+    "bio": "Software Engineer tại Công ty TNHH Phần mềm FPT Miền Trung. Tôi xây website và ứng dụng bằng ASP.NET Core, React và AI, làm việc cùng AI agent mỗi ngày.",
+    "location": "Đà Nẵng, Việt Nam",
+    "isOpenToWork": true,
+    "avatarUrl": null
+  },
+  "techStack": [
+    "C#",
+    "ASP.NET Core",
+    "React",
+    "TypeScript",
+    "SQL Server",
+    "Claude Code",
+    "Web API"
+  ],
+  "skills": [
+    {
+      "id": "backend",
+      "title": "Backend",
+      "description": "C#, ASP.NET Core, ASP.NET WebForms, Web API, SQL Server"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "description": "React, TypeScript, giao diện mobile-first, animation khi cuộn"
+    },
+    {
+      "id": "ai",
+      "title": "AI & Agent",
+      "description": "Claude API, Claude Code, skills, subagents, quy ước CLAUDE.md"
+    },
+    {
+      "id": "other",
+      "title": "Khác",
+      "description": "Ứng dụng Windows, hosting Plesk, Git"
+    }
+  ],
+  "experience": [
+    {
+      "id": "fpt-software",
+      "role": "Software Engineer",
+      "organization": "Công ty TNHH Phần mềm FPT Miền Trung",
+      "location": "Đà Nẵng",
+      "startDate": "2022-01",
+      "endDate": null,
+      "highlights": [
+        "Phát triển và bảo trì một ứng dụng ASP.NET WebForms và một ứng dụng ASP.NET Core.",
+        "Tham gia định hướng chuyển WebForms sang React + TypeScript với backend ASP.NET theo microservices.",
+        "Làm việc cùng AI coding agent (Devin), đảm bảo code tuân thủ quy ước đặt tên của dự án.",
+        "[THÀNH TÍCH NỔI BẬT]"
+      ]
+    },
+    {
+      "id": "freelance",
+      "role": "Lập trình viên tự do",
+      "organization": "Dự án cá nhân & khách hàng",
+      "location": "Đà Nẵng",
+      "startDate": "2024-01",
+      "endDate": null,
+      "highlights": [
+        "HTien Media cho nhiếp ảnh gia: website gồm landing page, trang quản trị dịch vụ, album, đặt lịch và email nhắc lịch, kèm app điện thoại để quản lý.",
+        "Phần mềm quản lý bán hàng cho cửa hàng tạp hoá, chạy trên Windows với dữ liệu cục bộ.",
+        "Ứng dụng Om Mani, phát triển cùng Claude Code."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "dtu",
+      "school": "Đại học Duy Tân (DTU)",
+      "major": "Công nghệ phần mềm",
+      "startYear": "2018",
+      "endYear": "2022"
+    }
+  ],
+  "languages": [
+    {
+      "code": "vi",
+      "name": "Tiếng Việt",
+      "level": "Bản ngữ"
+    },
+    {
+      "code": "en",
+      "name": "Tiếng Anh",
+      "level": "B2 (VSTEP)"
+    }
+  ],
+  "projects": [
+    {
+      "id": "om-mani",
+      "name": "Om Mani",
+      "category": "Ứng dụng AI",
+      "description": "Ứng dụng Phật giáo tích hợp AI, đang chuyển sang kiến trúc microservices.",
+      "techStack": ["React", "TypeScript", "ASP.NET 8"],
+      "url": null,
+      "imageUrl": null
+    },
+    {
+      "id": "htien-media",
+      "name": "HTien Media",
+      "category": "Freelance",
+      "description": "Landing page cho nhiếp ảnh gia cưới, pre-wedding, sự kiện, kèm trang quản trị đặt lịch và app điện thoại để quản lý.",
+      "techStack": ["ASP.NET Core 10", "React", "SQL Server", "Flutter"],
+      "url": null,
+      "imageUrl": null
+    },
+    {
+      "id": "grocery-pos",
+      "name": "Tạp hoá",
+      "category": "Desktop",
+      "description": "Phần mềm bán hàng cho cửa hàng tạp hoá, dữ liệu lưu ngay trên máy.",
+      "techStack": ["C#", "Windows", "Local DB"],
+      "url": null,
+      "imageUrl": null
+    }
+  ],
+  "certifications": [
+    {
+      "id": "ccar-p",
+      "code": "CCAR-P",
+      "name": "Architect – Professional",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccar-f",
+      "code": "CCAR-F",
+      "name": "Architect – Foundations",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccdv-f",
+      "code": "CCDV-F",
+      "name": "Developer – Foundations",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccao-f",
+      "code": "CCAO-F",
+      "name": "Associate – Foundations",
+      "earnedDate": null
+    }
+  ],
+  "contact": {
+    "email": "quandvn.it99@gmail.com",
+    "linkedInUrl": "https://www.linkedin.com/in/qu%C3%A2n-%C4%91%C3%A0o-v%C4%83n-nh%E1%BA%ADt-42538a284/",
+    "githubUrl": "https://github.com/quandvn-it99",
+    "facebookUrl": "https://www.facebook.com/nhatquan.win74/"
+  }
+}

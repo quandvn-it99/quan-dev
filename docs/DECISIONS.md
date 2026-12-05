@@ -150,3 +150,29 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Quyết định:** `PLACEHOLDER_SECTIONS` tạo `<section id>` + `<h2>` cho skills, experience, projects, certifications, contact để menu có chỗ cuộn tới và kiểm tra được ngay ở task 5; task 7–11 thay từng khung. Footer ghi công nghệ thật của Phase 1, không ghi "ASP.NET Core + React" như bản thiết kế.
 - **Lý do:** yêu cầu "bấm menu cuộn tới section, không bị header che" phải kiểm tra được trên trình duyệt trước khi có section thật. ASP.NET chỉ có từ Phase 3, ghi sớm là sai sự thật trên CV.
 - **Đã loại:** link menu trỏ tới id chưa tồn tại (không kiểm tra được cuộn); làm section thật sớm (lấn sang task khác).
+
+## 2026-12-05 · Tách dữ liệu nội dung khỏi chữ giao diện: `profile.<lang>.json` + `getProfile` + `useProfile`
+
+- **Quyết định:**
+  - Chữ giao diện (nhãn, nút, tiêu đề section, "Hiện tại") ở i18n. Dữ liệu nội dung CV (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ) ở `apps/web/src/content/data/profile.en.json` / `profile.vi.json`, mỗi file là đúng response mà Phase 3 sẽ trả cho `GET /api/profile?lang=<en|vi>`.
+  - `content/profileTypes.ts`: kiểu DTO (`ProfileResponse`, `ExperienceItem`…). `content/profileApi.ts`: `async getProfile(language)` – nơi duy nhất biết nguồn dữ liệu; hiện `import()` động từng file (mỗi ngôn ngữ một chunk, bất đồng bộ như gọi mạng), Phase 3 thay thân hàm bằng `fetch`. `Record<Language, () => Promise<ProfileResponse>>` bắt lỗi kiểu nếu file JSON lệch DTO.
+  - `app/ProfileProvider.tsx` (đặt trong `App`, bọc cả trang) giữ trạng thái: union `loading | error | success`, tải lại khi đổi ngôn ngữ, bỏ qua response cũ (cờ `isCurrent` trong cleanup), giữ nội dung ngôn ngữ cũ trong lúc tải ngôn ngữ mới để không nháy trạng thái loading. Section đọc bằng `useProfile()` (`hooks/useProfile.ts`, đọc React Context): **một lần tải cho cả trang**, mọi section dùng chung một kết quả. Ban đầu `useProfile` tự tải trong từng component (mỗi section một lần gọi, sau Phase 3 là nhiều request trùng) → đổi sang Context theo `/review`.
+  - Ngày lưu dạng dữ liệu (`"YYYY-MM"`, `endDate: null` = hiện tại), định dạng bằng `lib/formatPeriod.ts` (`MM/YYYY`, đúng bản thiết kế), chữ "Hiện tại" qua `t('period.present')`. Dữ liệu chưa có là placeholder `"[...]"`; không bịa: chỉ điền giá trị người dùng đã cung cấp hoặc xác nhận (ví dụ địa điểm freelance "Đà Nẵng" do người dùng xác nhận ngày 2026-12-05).
+  - ESLint chặn đọc thẳng `content/data/*`: `no-restricted-imports` cho import tĩnh (trừ test của `content/`), `no-restricted-syntax` (selector `ImportExpression`) cho `import()` động (trừ `profileApi.ts`).
+  - Hàm ngày dùng chung `lib/parseYearMonth.ts` (định dạng `YYYY-MM`) cho `formatPeriod`, `getExperienceDuration` và test dữ liệu.
+- **Lý do:** Phase 3 sẽ có API trả nội dung; nếu chữ CV nằm trong i18n hoặc component import JSON trực tiếp thì khi đó phải sửa mọi component. Tách ra từ trước khi làm hero nên mọi section sau (task 6–11) viết theo `useProfile()` ngay từ đầu. Tương tự bên .NET: `profileApi.ts` ≈ repository (`IProfileRepository.GetAsync(lang)`), `profileTypes.ts` ≈ DTO `ProfileResponse`, `ProfileProvider` + `useProfile` ≈ service đăng ký **Scoped** trong DI (một instance cho một "phạm vi" – ở đây là cây component dưới provider, bên ASP.NET là một request – mọi nơi inject đều nhận chung instance đó). i18n chỉ còn chữ giao diện cố định.
+- **Đã loại:**
+  - Để chữ CV trong `en.json`/`vi.json` (lẫn hai loại dữ liệu, Phase 3 phải chuyển hết);
+  - một file JSON chứa cả hai ngôn ngữ (`{ en, vi }`) – khác hình dạng API theo `?lang=`, tải dư một ngôn ngữ;
+  - file `.ts` (`projects.ts`, `experience.ts`…) như kế hoạch cũ trong `docs/phases/phase-1-main-site.md` – JSON giống response API hơn và không chứa logic;
+  - thư viện fetch/cache (TanStack Query) – chưa cần khi chỉ có một nguồn tĩnh, xem lại ở Phase 2–3;
+  - kiểm tra dữ liệu lúc chạy bằng thư viện schema (zod) – dữ liệu hiện nằm trong repo nên test + kiểu là đủ.
+- **Xem lại khi:** Phase 3 nối API thật → response từ mạng không được TypeScript đảm bảo, cân nhắc kiểm tra schema lúc chạy và cache (TanStack Query).
+
+## 2026-12-05 · Không đưa số điện thoại lên web và repo; thời gian kinh nghiệm tự tính (năm + tháng)
+
+- **Quyết định:**
+  - `ContactInfo` không có field số điện thoại; liên hệ gồm email, LinkedIn, GitHub, Facebook. Bỏ chỗ hiển thị số điện thoại của bản thiết kế. `profileData.test.ts` kiểm tra không có chuỗi giống số điện thoại Việt Nam (`+84…`, `0` + 9 chữ số) trong cả hai file nội dung.
+  - Thời gian kinh nghiệm không lưu trong dữ liệu: `lib/getExperienceDuration.ts` trả `{ years, months }` tính theo tháng lịch từ `startDate` sớm nhất của `experience` (hiện là FPT Software, `2022-01`) tới hôm nay; placeholder bị bỏ qua. `lib/formatExperienceDuration.ts` ghép chữ qua i18n (`experienceDuration.years` / `.months`, số nhiều `_one`/`_other`): "4 years 11 months" / "4 năm 11 tháng", bỏ phần bằng 0 ("5 years").
+- **Lý do:** repo public và trang là CV công khai, số điện thoại dễ bị thu thập để spam; email đủ cho nhà tuyển dụng liên hệ. Số năm viết cứng sẽ sai dần theo thời gian.
+- **Đã loại:** lưu số điện thoại trong `.env` rồi nhúng lúc build (vẫn lộ trong bundle công khai); field `yearsOfExperience` trong JSON; tính theo riêng mục có id `fpt-software` (thêm việc cũ hơn thì số năm sai).

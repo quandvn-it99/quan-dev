@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "fullName": "Đào Văn Nhật Quân",
+    "displayName": "Nhật Quân",
+    "headline": "Software Engineer @ FPT Software",
+    "bio": "Software Engineer at FPT Software Central Region. I build websites and apps with ASP.NET Core, React and AI, and work alongside AI agents every day.",
+    "location": "Da Nang, Vietnam",
+    "isOpenToWork": true,
+    "avatarUrl": null
+  },
+  "techStack": [
+    "C#",
+    "ASP.NET Core",
+    "React",
+    "TypeScript",
+    "SQL Server",
+    "Claude Code",
+    "Web API"
+  ],
+  "skills": [
+    {
+      "id": "backend",
+      "title": "Backend",
+      "description": "C#, ASP.NET Core, ASP.NET WebForms, Web API, SQL Server"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "description": "React, TypeScript, mobile-first UI, scroll animations"
+    },
+    {
+      "id": "ai",
+      "title": "AI & Agents",
+      "description": "Claude API, Claude Code, skills, subagents, CLAUDE.md conventions"
+    },
+    {
+      "id": "other",
+      "title": "Other",
+      "description": "Windows desktop apps, Plesk hosting, Git"
+    }
+  ],
+  "experience": [
+    {
+      "id": "fpt-software",
+      "role": "Software Engineer",
+      "organization": "FPT Software Central Region",
+      "location": "Da Nang",
+      "startDate": "2022-01",
+      "endDate": null,
+      "highlights": [
+        "Develop and maintain an ASP.NET WebForms application and an ASP.NET Core application.",
+        "Contribute to the plan to move WebForms to a React + TypeScript frontend with an ASP.NET microservices backend.",
+        "Work with an AI coding agent (Devin) while keeping code consistent with the project’s naming conventions.",
+        "[KEY ACHIEVEMENT]"
+      ]
+    },
+    {
+      "id": "freelance",
+      "role": "Freelance Developer",
+      "organization": "Personal & client projects",
+      "location": "Da Nang",
+      "startDate": "2024-01",
+      "endDate": null,
+      "highlights": [
+        "HTien Media for a photographer: website with landing page plus admin for services, albums, bookings and email reminders, and a mobile app to manage them.",
+        "Sales management app for a grocery store, running on Windows with a local database.",
+        "Om Mani app, built with Claude Code."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "dtu",
+      "school": "Duy Tan University (DTU)",
+      "major": "Software Engineering",
+      "startYear": "2018",
+      "endYear": "2022"
+    }
+  ],
+  "languages": [
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "level": "Native"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "level": "B2 (VSTEP)"
+    }
+  ],
+  "projects": [
+    {
+      "id": "om-mani",
+      "name": "Om Mani",
+      "category": "AI app",
+      "description": "A Buddhist app with built-in AI, now moving to a microservices architecture.",
+      "techStack": ["React", "TypeScript", "ASP.NET 8"],
+      "url": null,
+      "imageUrl": null
+    },
+    {
+      "id": "htien-media",
+      "name": "HTien Media",
+      "category": "Freelance",
+      "description": "Landing page for a wedding, pre-wedding and events photographer, with a booking admin panel and a mobile app to manage it.",
+      "techStack": ["ASP.NET Core 10", "React", "SQL Server", "Flutter"],
+      "url": null,
+      "imageUrl": null
+    },
+    {
+      "id": "grocery-pos",
+      "name": "Grocery POS",
+      "category": "Desktop",
+      "description": "Point-of-sale app for a grocery store, with data stored on the shop’s own PC.",
+      "techStack": ["C#", "Windows", "Local DB"],
+      "url": null,
+      "imageUrl": null
+    }
+  ],
+  "certifications": [
+    {
+      "id": "ccar-p",
+      "code": "CCAR-P",
+      "name": "Architect – Professional",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccar-f",
+      "code": "CCAR-F",
+      "name": "Architect – Foundations",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccdv-f",
+      "code": "CCDV-F",
+      "name": "Developer – Foundations",
+      "earnedDate": "2026-11"
+    },
+    {
+      "id": "ccao-f",
+      "code": "CCAO-F",
+      "name": "Associate – Foundations",
+      "earnedDate": null
+    }
+  ],
+  "contact": {
+    "email": "quandvn.it99@gmail.com",
+    "linkedInUrl": "https://www.linkedin.com/in/qu%C3%A2n-%C4%91%C3%A0o-v%C4%83n-nh%E1%BA%ADt-42538a284/",
+    "githubUrl": "https://github.com/quandvn-it99",
+    "facebookUrl": "https://www.facebook.com/nhatquan.win74/"
+  }
+}

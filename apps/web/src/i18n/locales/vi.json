@@ -13,6 +13,15 @@
     "contact": "Liên hệ",
     "opensInNewTab": "(mở trong thẻ mới)"
   },
+  "period": {
+    "present": "Hiện tại"
+  },
+  "experienceDuration": {
+    "years_one": "{{count}} năm",
+    "years_other": "{{count}} năm",
+    "months_one": "{{count}} tháng",
+    "months_other": "{{count}} tháng"
+  },
   "footer": {
     "copyright": "© {{year}} Đào Văn Nhật Quân",
     "builtWith": "Xây dựng bằng React, TypeScript và Tailwind CSS"
