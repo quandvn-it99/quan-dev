@@ -24,11 +24,16 @@
   /* Raised surfaces: avatar inner circle, floating tags, cards (later sections). */
   --color-surface: #161c23;
 
-  /* Deep tones for the page background glows (components/layout/PageBackground.tsx). Darker than the accents,
-     so the glows tint the background without lowering text contrast. */
+  /* Deep tones for the page background glows (components/layout/PageBackground.tsx) and the gradient banners
+     of the project cards (features/projects). Darker than the accents, so light text on them keeps its
+     contrast. */
   --color-glow-teal: #0e7c6f;
   --color-glow-violet: #4c3f9e;
   --color-glow-amber: #7a4a12;
+  --color-glow-orange: #c2410c;
+  --color-glow-cyan: #155e75;
+  --color-glow-pink: #9d174d;
+  --color-glow-green: #166534;
 
   /* Animations (see docs/DECISIONS.md: CSS for looping / page-load animations, Motion for scroll and
      interaction). Each --animate-* becomes a utility (animate-fade-up). Components always use it behind

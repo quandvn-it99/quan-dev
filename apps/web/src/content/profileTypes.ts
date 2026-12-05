@@ -87,7 +87,10 @@ export type ProjectItem = {
   techStack: string[];
   /** null = no public link (e.g. a desktop app for one shop). */
   url: string | null;
-  /** null = no screenshot; the UI shows its own placeholder. */
+  /**
+   * Screenshot, always 1280×720 (16:9) WebP at "/images/projects/<id>.webp" (the card sets width/height from
+   * that size and crops it to its banner). null = no screenshot; the UI shows its own placeholder.
+   */
   imageUrl: string | null;
 };
 

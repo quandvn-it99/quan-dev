@@ -41,6 +41,11 @@
     "educationLabel": "Education",
     "languagesLabel": "Languages"
   },
+  "projects": {
+    "title": "What I’m building",
+    "screenshotAlt": "Screenshot of {{name}}",
+    "visitProject": "Visit {{name}}"
+  },
   "period": {
     "present": "Present"
   },

@@ -6,14 +6,19 @@ import { Section } from '../components/layout/Section';
 import { NAV_ITEMS, SECTION_ID } from '../content/navigation';
 import { ExperienceSection } from '../features/experience';
 import { HeroSection } from '../features/hero';
+import { ProjectsSection } from '../features/projects';
 import { SkillsSection, TechMarquee } from '../features/skills';
 import { ProfileProvider } from './ProfileProvider';
 
 /** Sections that already have their real component. */
-const BUILT_SECTION_IDS: readonly string[] = [SECTION_ID.skills, SECTION_ID.experience];
+const BUILT_SECTION_IDS: readonly string[] = [
+  SECTION_ID.skills,
+  SECTION_ID.experience,
+  SECTION_ID.projects,
+];
 
 // Temporary placeholders so the menu has targets to scroll to.
-// Tasks 9–11 replace each one with the real section (projects, certifications, contact).
+// Tasks 10–11 replace each one with the real section (certifications, contact).
 const PLACEHOLDER_SECTIONS = [
   ...NAV_ITEMS.filter((item) => !BUILT_SECTION_IDS.includes(item.sectionId)),
   { sectionId: SECTION_ID.contact, labelKey: 'nav.contact' },
@@ -37,6 +42,7 @@ export function App() {
           <TechMarquee />
           <SkillsSection />
           <ExperienceSection />
+          <ProjectsSection />
           {PLACEHOLDER_SECTIONS.map((section) => (
             <Section
               key={section.sectionId}
