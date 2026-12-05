@@ -27,6 +27,15 @@
     "loadError": "Sorry, the profile could not be loaded. Please reload the page.",
     "reload": "Reload page"
   },
+  "section": {
+    "eyebrow": "{{sectionNumber}} — {{label}}",
+    "loadError": "This section could not be loaded. Please reload the page."
+  },
+  "skills": {
+    "title": "Tools I use every day",
+    "techStackLabel": "Tech stack",
+    "pauseMarquee": "Pause the tech strip"
+  },
   "period": {
     "present": "Present"
   },

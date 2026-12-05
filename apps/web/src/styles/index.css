@@ -41,6 +41,15 @@
   --animate-float: float 4s ease-in-out infinite;
   --animate-shine: shine 7s linear infinite;
   --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* The tech strip holds two identical halves; moving it by exactly one half (-50%) and starting over shows
+     the same picture, so the loop has no visible jump. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   /* Slow wander of a background glow; `alternate` plays it back and forth, so it never jumps back. */
   @keyframes drift {

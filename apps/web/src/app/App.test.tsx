@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
@@ -17,6 +17,16 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     // The loaded hero shows the bio; the skeleton does not.
     expect(await screen.findByText(/I build websites and apps/)).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('shows the tech strip and the 4 skill cards once the profile arrives', async () => {
+    render(<App />);
+
+    // The region and its h2 exist while loading too; the h3 cards only appear once the profile arrives.
+    const skills = screen.getByRole('region', { name: 'Tools I use every day' });
+    expect(await within(skills).findAllByRole('heading', { level: 3 })).toHaveLength(4);
+    expect(screen.getByRole('list', { name: 'Tech stack' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
