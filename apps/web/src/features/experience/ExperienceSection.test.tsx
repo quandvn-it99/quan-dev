@@ -153,6 +153,72 @@ describe('ExperienceSection', () => {
     );
   });
 
+  it('renders no empty timeline when there is no job', async () => {
+    const profile = await getProfile('en');
+    // Guards the test itself: education and languages stay, so their 2 lists are the only ones left.
+    expect([profile.education.length, profile.languages.length]).not.toContain(0);
+
+    renderExperience({ status: 'success', profile: { ...profile, experience: [] } });
+
+    expect(document.querySelector('ol')).toBeNull();
+    expect(screen.getAllByRole('list')).toHaveLength(2);
+    expect(
+      screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
+    ).toEqual(['Education', 'Languages']);
+  });
+
+  it('renders no empty highlight list for a job without highlights', async () => {
+    const profile = await getProfile('en');
+    // Guards the test itself: withJob changes the first job; both jobs are found below by their role.
+    expect(profile.experience.map((job) => job.role)).toEqual([
+      'Software Engineer',
+      'Freelance Developer',
+    ]);
+
+    renderExperience({ status: 'success', profile: withJob(profile, { highlights: [] }) });
+
+    expect(within(getJobCard('Software Engineer')).queryByRole('list')).not.toBeInTheDocument();
+    // The other job keeps its highlights.
+    expect(within(getJobCard('Freelance Developer')).getByRole('list')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['education', 'Education', 'Languages'],
+    ['languages', 'Languages', 'Education'],
+  ] as const)(
+    'hides the %s card when its list is empty',
+    async (field, hiddenLabel, shownLabel) => {
+      const profile = await getProfile('en');
+      // Guards the test itself: the other card keeps its list (so it is still shown), and there are jobs.
+      expect([profile.education.length, profile.languages.length]).not.toContain(0);
+      expect(profile.experience).not.toHaveLength(0);
+
+      renderExperience({ status: 'success', profile: { ...profile, [field]: [] } });
+
+      expect(
+        screen.queryByRole('heading', { level: 3, name: hiddenLabel }),
+      ).not.toBeInTheDocument();
+      expect(within(getBackgroundCard(shownLabel)).getByRole('list')).toBeInTheDocument();
+      // No list left over from the hidden card: the timeline, one highlight list per job that has highlights,
+      // and the list of the card still shown.
+      const jobsWithHighlights = profile.experience.filter((job) => job.highlights.length > 0);
+      expect(screen.getAllByRole('list')).toHaveLength(1 + jobsWithHighlights.length + 1);
+    },
+  );
+
+  it('renders only the heading when every list is empty', async () => {
+    const profile = await getProfile('en');
+
+    renderExperience({
+      status: 'success',
+      profile: { ...profile, experience: [], education: [], languages: [] },
+    });
+
+    expect(screen.getByRole('heading', { level: 2, name: 'My career path' })).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+  });
+
   it('shows the heading and placeholder cards hidden from screen readers while loading', () => {
     renderExperience({ status: 'loading' });
 

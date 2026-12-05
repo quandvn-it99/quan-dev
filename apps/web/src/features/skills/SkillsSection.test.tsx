@@ -56,6 +56,18 @@ describe('SkillsSection', () => {
     expect(screen.getByText('Qubits and coffee')).toBeInTheDocument();
   });
 
+  it('renders no empty list when there is no skill group', async () => {
+    const profile = await getProfile('en');
+
+    renderSkills({ status: 'success', profile: { ...profile, skills: [] } });
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Tools I use every day' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+  });
+
   it('shows the heading and placeholder cards hidden from screen readers while loading', () => {
     renderSkills({ status: 'loading' });
 
