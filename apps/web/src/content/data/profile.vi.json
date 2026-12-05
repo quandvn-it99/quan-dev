@@ -6,7 +6,9 @@
     "bio": "Software Engineer tại Công ty TNHH Phần mềm FPT Miền Trung. Tôi xây website và ứng dụng bằng ASP.NET Core, React và AI, làm việc cùng AI agent mỗi ngày.",
     "location": "Đà Nẵng, Việt Nam",
     "isOpenToWork": true,
-    "avatarUrl": null
+    "avatarUrl": "/images/avatar.webp",
+    "cvUrl": null,
+    "floatingTags": ["C# / .NET", "React + TS"]
   },
   "techStack": [
     "C#",

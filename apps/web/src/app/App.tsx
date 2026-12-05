@@ -1,15 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
-import { CONTACT_SECTION_ID, NAV_ITEMS } from '../content/navigation';
-import { DesignPreview } from '../features/design-preview';
+import { PageBackground } from '../components/layout/PageBackground';
+import { NAV_ITEMS, SECTION_ID } from '../content/navigation';
+import { HeroSection } from '../features/hero';
 import { ProfileProvider } from './ProfileProvider';
 
 // Temporary placeholders so the menu has targets to scroll to.
 // Tasks 7–11 replace each one with the real section (skills, experience, projects, certifications, contact).
 const PLACEHOLDER_SECTIONS = [
   ...NAV_ITEMS,
-  { sectionId: CONTACT_SECTION_ID, labelKey: 'nav.contact' },
+  { sectionId: SECTION_ID.contact, labelKey: 'nav.contact' },
 ] as const;
 
 export function App() {
@@ -19,13 +20,14 @@ export function App() {
     // One profile load for the whole page; every section reads it with useProfile().
     <ProfileProvider>
       {/* min-h-dvh on the wrapper (not on <main>) + flex-1 on <main>: the footer sits at the bottom
-          on short pages, and header + main + footer never add up to more than the screen for no reason. */}
-      <div className="flex min-h-dvh flex-col">
+          on short pages, and header + main + footer never add up to more than the screen for no reason.
+          relative + isolate: the background (-z-10) is placed against this wrapper and stays behind the
+          content, but above the page color of <html>. */}
+      <div className="relative isolate flex min-h-dvh flex-col">
+        <PageBackground />
         <Header />
         <main className="flex-1">
-          <div className="mx-auto max-w-4xl px-6 py-16">
-            <DesignPreview />
-          </div>
+          <HeroSection />
           {PLACEHOLDER_SECTIONS.map((section) => (
             <section
               key={section.sectionId}

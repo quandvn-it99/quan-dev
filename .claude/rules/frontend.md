@@ -53,11 +53,17 @@ src/
   - Ngoại lệ duy nhất: màu cờ quốc gia trong `components/ui/FlagIcon.tsx` (là hình ảnh, không phải màu giao diện).
 - Class Tailwind viết đủ tên (`'bg-accent-teal'`), không ghép chuỗi (`` `bg-${color}` ``) vì Tailwind quét source sẽ không thấy.
 - CSS toàn cục (`./styles/index.css`) import trong `main.tsx` **trước** `App`, để CSS riêng của component nằm sau style nền.
-- Animation bằng Motion; luôn tôn trọng `prefers-reduced-motion` (dùng `useReducedMotion`).
-- Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang. Ưu tiên `.webp`.
+- Animation (lý do: `docs/DECISIONS.md`), luôn tôn trọng `prefers-reduced-motion`:
+  - Lặp vô hạn hoặc chạy một lần lúc tải trang (chữ xuất hiện, con trỏ nhấp nháy, viền xoay, thẻ trôi): CSS. Khai báo
+    `--animate-*` + `@keyframes` trong `@theme` của `src/styles/index.css`, dùng trong component **chỉ** với tiền tố
+    `motion-safe:` (`motion-safe:animate-fade-up`); hover dịch chuyển cũng vậy (`motion-safe:hover:-translate-y-0.5`).
+  - Theo cuộn hoặc theo tương tác cần JS (xuất hiện khi cuộn, kéo, chuyển trạng thái): Motion, kiểm tra `useReducedMotion`.
+- Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
   - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
+  - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
+    không có profile để đọc `displayName`. Mọi trạng thái khác lấy tên qua `useProfile()`.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
   - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage + cập nhật `<html lang>`), không gọi thẳng `i18n.changeLanguage`.
 - Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu) và lúc tải trang (`config.ts`). Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).

@@ -13,6 +13,20 @@
     "contact": "Liên hệ",
     "opensInNewTab": "(mở trong thẻ mới)"
   },
+  "hero": {
+    "openToWork": "Sẵn sàng nhận dự án mới",
+    "greeting": "Xin chào, tôi là",
+    "fallbackName": "Nhật Quân",
+    "viewProjects": "Xem dự án",
+    "contact": "Liên hệ",
+    "downloadCv": "Tải CV",
+    "experience": "{{duration}} kinh nghiệm",
+    "avatarAlt": "Ảnh chân dung {{name}}",
+    "certifiedCount": "Claude Certified ×{{total}}",
+    "loading": "Đang tải hồ sơ…",
+    "loadError": "Xin lỗi, không tải được hồ sơ. Vui lòng tải lại trang.",
+    "reload": "Tải lại trang"
+  },
   "period": {
     "present": "Hiện tại"
   },

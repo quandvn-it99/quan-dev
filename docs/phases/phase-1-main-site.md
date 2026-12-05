@@ -84,6 +84,7 @@ e2e/
 10. `feat/p1-certifications-section`
 11. `feat/p1-contact-section`
 12. `feat/p1-scroll-animations`
+    - Chỉ animation khi cuộn (Motion). Nền đốm sáng + lưới chấm đã làm ở task 6 (`PageBackground.tsx`)
 13. `feat/p1-seo-meta`
     - Thêm `<meta name="description">` vào `apps/web/index.html` (nội dung theo ngôn ngữ, lấy từ i18n)
     - Thay `apps/web/public/favicon.svg`: chữ "Q" đang dùng `font-family="monospace"` nên mỗi máy hiển thị khác → đổi sang `<path>`
