@@ -26,5 +26,8 @@
   html {
     color-scheme: dark;
     @apply bg-background font-sans text-foreground antialiased;
+    /* In-page links (#skills…) stop 96px below the top so the sticky header (73px mobile, 82px desktop)
+       never covers the section. Smooth scrolling only when the visitor has not asked for reduced motion. */
+    @apply scroll-pt-24 motion-safe:scroll-smooth;
   }
 }

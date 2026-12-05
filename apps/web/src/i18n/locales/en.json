@@ -1,5 +1,20 @@
 {
   "languageSwitcher": {
     "label": "Language"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "practiceEnglish": "Practice English",
+    "contact": "Contact",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "footer": {
+    "copyright": "© {{year}} Đào Văn Nhật Quân",
+    "builtWith": "Built with React, TypeScript & Tailwind CSS"
   }
 }
