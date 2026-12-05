@@ -1,9 +1,10 @@
 import { Pause, Play } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SKELETON_BONE_CLASS } from '../../components/ui/skeletonClasses';
 import { useProfile } from '../../hooks/useProfile';
 import { cn } from '../../lib/cn';
-import { MARQUEE_STRIP_CLASS, SKELETON_BONE_CLASS } from './skillClasses';
+import { MARQUEE_STRIP_CLASS } from './skillClasses';
 
 /**
  * Copies of the list on the moving track: 1 read by screen readers + 5 aria-hidden.

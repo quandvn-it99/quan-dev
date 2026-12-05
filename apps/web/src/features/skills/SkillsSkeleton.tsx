@@ -1,6 +1,6 @@
+import { SKELETON_BONE_CLASS } from '../../components/ui/skeletonClasses';
 import { cn } from '../../lib/cn';
 import {
-  SKELETON_BONE_CLASS,
   SKILL_CARD_CLASS,
   SKILL_DESCRIPTION_CLASS,
   SKILL_GRID_CLASS,

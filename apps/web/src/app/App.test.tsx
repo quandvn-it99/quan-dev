@@ -30,6 +30,18 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
+  it('shows the experience timeline once the profile arrives', async () => {
+    render(<App />);
+
+    // The region and its h2 exist while loading too; the job cards only appear once the profile arrives.
+    const experience = screen.getByRole('region', { name: 'My career path' });
+    expect(
+      await within(experience).findByRole('heading', { level: 3, name: 'Software Engineer' }),
+    ).toBeInTheDocument();
+    expect(within(experience).getAllByRole('heading', { level: 3 })).toHaveLength(4);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
   it('links the header logo to the hero', () => {
     render(<App />);
 
