@@ -213,3 +213,17 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Tương phản: chỗ đậm nhất của đốm teal (45% `#0e7c6f` trên `#0b0f14` ≈ `#0c403d`) vẫn cho chữ `muted` ≈ 5.3:1, đốm tím ≈ 6.6:1 (≥ 4.5:1).
   - `overflow-x: clip` cắt theo hộp của chính phần tử: đặt trên khung `max-w` (1280px) thì ở màn 1440px mọi thứ bị cắt ở x≈1352, cách mép màn hình ~73px, thành đường cắt thẳng đứng. `clip` (khác `hidden`) không tạo vùng cuộn nên header `sticky` và phần tràn dọc không bị ảnh hưởng.
 - **Đã loại:** `filter: blur` như bản thiết kế; nền `fixed` (đốm đứng yên khi cuộn, khác bản thiết kế); `overflow-x-clip` trên `<main>` (che luôn lỗi tràn ngang ngoài ý muốn của các section sau).
+
+## 2026-12-05 · Hero sau `/review`: vùng `role="status"` cố định, `floatingTags` đúng 2, tên chuẩn hoá NFC
+
+- **Quyết định:**
+  - Thông báo "đang tải" cho trình đọc màn hình: một `<p role="status" className="sr-only">` luôn nằm trong `HeroSection`, chỉ đổi chữ (có chữ lúc `loading`, rỗng khi xong). Bỏ `aria-busy` trên section.
+  - `hero.floatingTags` phải có **đúng 2** nhãn (2 chỗ quanh avatar; chỗ thứ 3 là số chứng chỉ). Ghi trong comment của type, `profileData.test.ts` kiểm tra cho cả `en` và `vi`.
+  - `getInitials` gọi `.normalize('NFC')` trước khi lấy chữ cái đầu.
+  - Nút hero trên điện thoại `px-5` (từ `sm` là `px-7`) để "View projects" + "Contact me" nằm một hàng ở 375px, khớp khung xương.
+- **Lý do:**
+  - `aria-busy` có thể khiến trình đọc màn hình hoãn đọc mọi thay đổi trong vùng; vùng live xuất hiện cùng lúc với chữ thường không được đọc → vùng phải có sẵn, chỉ đổi nội dung.
+  - Nhãn thứ 3 trở đi sẽ bị UI bỏ mà không báo; Phase 3 khi API trả dữ liệu thì test/validation bắt lỗi thay vì mất chữ (giống `[Length(2, 2)]` trên DTO C#).
+  - Dạng NFD lưu "Ấ" thành "A" + dấu rời: lấy code point đầu sẽ ra "A".
+  - Bản EN ở 375px trước đây xuống 2 hàng (355px > 343px chỗ trống) trong khi khung xương 1 hàng → nhảy 68px khi dữ liệu về.
+- **Đã loại:** giữ `aria-busy` + `role="status"` trong khung xương; lấy `techStack[0..1]` làm nhãn trôi; dùng giá trị (`widthClass`) làm `key` cho danh sách có giá trị trùng.
