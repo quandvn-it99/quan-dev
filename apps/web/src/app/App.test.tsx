@@ -42,6 +42,29 @@ describe('App', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
+  it('keeps the list role on every list drawn without bullets', async () => {
+    render(<App />);
+    // Wait for the last loaded section, so every list of the page is there.
+    const projects = screen.getByRole('region', { name: 'What I’m building' });
+    expect(await within(projects).findAllByRole('heading', { level: 3 })).not.toHaveLength(0);
+
+    // Tailwind's preflight removes the bullets (list-style: none), and Safari + VoiceOver then stop announcing
+    // the element as a list, so lists without bullets need role="list" (see .claude/rules/frontend.md).
+    // Lists that keep bullets (list-disc / list-decimal) and lists hidden from screen readers are fine.
+    const checkedLists = Array.from(document.querySelectorAll('ul, ol')).filter(
+      (list) =>
+        !/\blist-(disc|decimal)\b/.test(list.className) &&
+        list.closest('[aria-hidden="true"]') === null,
+    );
+    // Guards the test itself: header, hero, tech strip, skills, timeline, education, languages, projects.
+    expect(checkedLists.length).toBeGreaterThanOrEqual(8);
+
+    const listsWithoutRole = checkedLists
+      .filter((list) => list.getAttribute('role') !== 'list')
+      .map((list) => list.outerHTML.slice(0, 80));
+    expect(listsWithoutRole).toEqual([]);
+  });
+
   it('links the header logo to the hero', () => {
     render(<App />);
 

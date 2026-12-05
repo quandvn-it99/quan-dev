@@ -4,12 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { NAV_ITEMS, SECTION_ID } from '../../content/navigation';
 import { cn } from '../../lib/cn';
 import { LEARN_URL } from '../../lib/config';
+import { FOCUS_RING_CLASS } from '../ui/focusClasses';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 
 const MOBILE_MENU_ID = 'mobile-menu';
-
-const FOCUS_RING_CLASS =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal';
 
 export function Header() {
   const { t } = useTranslation();
@@ -124,7 +122,10 @@ function NavLinks({ layout, onNavigate }: NavLinksProps) {
   const isColumn = layout === 'column';
 
   return (
-    <ul className={cn('flex', isColumn ? 'flex-col items-start gap-1' : 'items-center gap-1')}>
+    <ul
+      role="list"
+      className={cn('flex', isColumn ? 'flex-col items-start gap-1' : 'items-center gap-1')}
+    >
       {NAV_ITEMS.map((item) => (
         <li key={item.sectionId} className={cn(isColumn && 'self-stretch')}>
           <a

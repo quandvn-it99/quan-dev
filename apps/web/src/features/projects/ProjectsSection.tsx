@@ -21,7 +21,7 @@ export function ProjectsSection() {
         <p className="text-lg text-muted">{t('section.loadError')}</p>
       )}
       {profileState.status === 'success' && (
-        <ul className={PROJECT_GRID_CLASS}>
+        <ul role="list" className={PROJECT_GRID_CLASS}>
           {profileState.profile.projects.map((project, index) => (
             <ProjectCard
               key={project.id}

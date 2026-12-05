@@ -3,6 +3,7 @@ import { changeLanguage } from '../../i18n';
 import { LANGUAGE_NAMES, type Language } from '../../i18n/languages';
 import { cn } from '../../lib/cn';
 import { FlagIcon, type FlagCountry } from './FlagIcon';
+import { FOCUS_RING_CLASS } from './focusClasses';
 
 // Language codes and names are never translated (see .claude/rules/frontend.md).
 const LANGUAGE_OPTIONS = [
@@ -43,7 +44,7 @@ export function LanguageSwitcher() {
             }}
             className={cn(
               'flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[13px] font-semibold transition-colors',
-              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-teal',
+              FOCUS_RING_CLASS,
               isSelected ? 'bg-accent-teal text-background' : 'text-muted hover:text-foreground',
             )}
           >

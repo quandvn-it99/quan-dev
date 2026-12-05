@@ -41,7 +41,7 @@ type SkillListProps = {
 
 function SkillList({ skills }: SkillListProps) {
   return (
-    <ul className={SKILL_GRID_CLASS}>
+    <ul role="list" className={SKILL_GRID_CLASS}>
       {skills.map((skill) => (
         <li key={skill.id} className={cn(SKILL_CARD_CLASS, CARD_HOVER_CLASS)}>
           <SkillIcon skillId={skill.id} />
