@@ -6,11 +6,19 @@ import { cn } from '../../lib/cn';
 type SectionProps = {
   /** Anchor the menu links to; also builds the heading id (`${sectionId}-title`). */
   sectionId: SectionId;
-  /** Text of the <h2>, already translated by the caller. */
-  title: string;
+  /**
+   * Content of the <h2>, already translated by the caller. Usually plain text; a ReactNode lets a section
+   * style part of it (contact highlights "Let’s talk."). Keep it text only: it is the region's name.
+   */
+  title: ReactNode;
   /** Optional line under the heading, already translated. */
   subtitle?: string;
   className?: string;
+  /**
+   * Classes of an optional box around the heading and the content (contact: a gradient card, eyebrow inside).
+   * Without it there is no extra wrapper.
+   */
+  panelClassName?: string;
   children?: ReactNode;
 };
 
@@ -19,17 +27,20 @@ type SectionProps = {
  * spacing and the heading block. The <h2> names the section (aria-labelledby), so it is listed as a region
  * with that name. Loading and error states belong to each feature; the heading is always shown.
  */
-export function Section({ sectionId, title, subtitle, className, children }: SectionProps) {
+export function Section({
+  sectionId,
+  title,
+  subtitle,
+  className,
+  panelClassName,
+  children,
+}: SectionProps) {
   const { t } = useTranslation();
   const titleId = `${sectionId}-title`;
   const eyebrow = getSectionEyebrow(sectionId);
 
-  return (
-    <section
-      id={sectionId}
-      aria-labelledby={titleId}
-      className={cn('mx-auto max-w-7xl px-4 py-24 sm:px-6 xl:px-8', className)}
-    >
+  const body = (
+    <>
       <div className="flex flex-col gap-3">
         {/* Eyebrow ("01 — Skills") before the <h2>, not inside it: the section's name stays the title alone. */}
         {eyebrow !== null && (
@@ -46,6 +57,16 @@ export function Section({ sectionId, title, subtitle, className, children }: Sec
         {subtitle !== undefined && <p className="max-w-2xl text-lg text-muted">{subtitle}</p>}
       </div>
       <div className="mt-11">{children}</div>
+    </>
+  );
+
+  return (
+    <section
+      id={sectionId}
+      aria-labelledby={titleId}
+      className={cn('mx-auto max-w-7xl px-4 py-24 sm:px-6 xl:px-8', className)}
+    >
+      {panelClassName === undefined ? body : <div className={panelClassName}>{body}</div>}
     </section>
   );
 }

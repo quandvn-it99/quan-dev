@@ -23,23 +23,31 @@ export const NAV_ITEMS = [
 
 export type NavItem = (typeof NAV_ITEMS)[number];
 
+/**
+ * Sections that carry an eyebrow ("01 — Skills"), in page order: the menu, then contact. Contact is a
+ * call-to-action button in the header, not a menu item, but the design still labels it "05 — Contact".
+ */
+const NUMBERED_SECTIONS = [
+  ...NAV_ITEMS,
+  { sectionId: SECTION_ID.contact, labelKey: 'nav.contact' },
+] as const;
+
 export type SectionEyebrow = {
-  /** Two-digit position in the menu, e.g. '01'. */
+  /** Two-digit position in NUMBERED_SECTIONS, e.g. '01'. */
   sectionNumber: string;
-  /** i18n key of the menu label, e.g. 'nav.skills'. */
-  labelKey: NavItem['labelKey'];
+  /** i18n key of the section label, e.g. 'nav.skills'. */
+  labelKey: (typeof NUMBERED_SECTIONS)[number]['labelKey'];
 };
 
 /**
- * Parts of a section's eyebrow label ("01 — Skills"): its number in the menu order and its menu label.
- * Taken from NAV_ITEMS, so reordering the menu renumbers the sections by itself.
+ * Parts of a section's eyebrow label ("01 — Skills"): its number and its label.
+ * Taken from NUMBERED_SECTIONS (the menu order, then contact), so reordering the menu renumbers the sections
+ * by itself and contact stays last.
  *
- * Returns null for sections that are not in the menu (top, contact): they get no eyebrow on purpose.
- * Contact is a call-to-action button in the header, not a menu item; revisit in task 11 if its design needs a
- * "05 — …" label.
+ * Returns null for the hero (top): it has no eyebrow.
  */
 export function getSectionEyebrow(sectionId: SectionId): SectionEyebrow | null {
-  for (const [index, item] of NAV_ITEMS.entries()) {
+  for (const [index, item] of NUMBERED_SECTIONS.entries()) {
     if (item.sectionId === sectionId) {
       return { sectionNumber: String(index + 1).padStart(2, '0'), labelKey: item.labelKey };
     }

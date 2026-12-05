@@ -52,6 +52,14 @@
     "inProgress": "Đang chuẩn bị",
     "verify": "Xác minh {{code}}"
   },
+  "contact": {
+    "title": "Cần một website hay app?",
+    "titleHighlight": "Cùng nói chuyện.",
+    "subtitle": "Bạn có dự án cần làm hoặc vị trí muốn trao đổi? Gửi email là cách nhanh nhất để liên hệ với tôi.",
+    "copyEmail": "Sao chép email",
+    "copied": "Đã sao chép email",
+    "copyFailed": "Không sao chép được, hãy chọn email ở trên để chép."
+  },
   "period": {
     "present": "Hiện tại"
   },
