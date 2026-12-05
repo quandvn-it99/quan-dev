@@ -46,6 +46,12 @@
     "screenshotAlt": "Ảnh chụp màn hình {{name}}",
     "visitProject": "Xem {{name}}"
   },
+  "certifications": {
+    "title": "Không ngừng học hỏi",
+    "earned": "Đạt được",
+    "inProgress": "Đang chuẩn bị",
+    "verify": "Xác minh {{code}}"
+  },
   "period": {
     "present": "Hiện tại"
   },

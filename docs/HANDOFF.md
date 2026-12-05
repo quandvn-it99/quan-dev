@@ -35,8 +35,8 @@ _Không có_
   (lỗi: `<p>` + `t('section.loadError')`, không vùng live). Thẻ dùng `CARD_CLASS` + `CARD_HOVER_CLASS`, khung xương
   `SKELETON_BONE_CLASS` (gần đúng). Ngày dùng `<DateRange>`. Thêm id vào `BUILT_SECTION_IDS` (`App.tsx`). Mẫu gần nhất:
   `features/projects/`. Danh sách không dấu đầu dòng: `role="list"`; link/nút: `FOCUS_RING_CLASS`.
-- **Task 10:** chứng chỉ `earnedDate: null` = đang ôn (nhãn `t()` "In progress" / "Đang ôn thi", viền nét đứt trong
-  thiết kế); màu mỗi thẻ trong thiết kế (cam, teal, tím, xám) → mảng xoay vòng như `PROJECT_BANNERS`.
+- **Task 10:** chứng chỉ `earnedDate: null` = đang chuẩn bị (nhãn `t()` "In progress" / "Đang chuẩn bị", viền nét đứt
+  trong thiết kế); màu mỗi thẻ trong thiết kế (cam, teal, tím, xám) → mảng xoay vòng như `PROJECT_BANNERS`.
 - **Task 11:** `#contact` không có trong `NAV_ITEMS` nên cố ý không có eyebrow; nếu thiết kế có "05 — …" thì xem lại.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm (đo từng độ rộng); kinh nghiệm 2 công việc,
   4 dòng highlight; dự án 3 thẻ, 2 dòng mô tả (375px thấp hơn thẻ thật ~30–70px, chấp nhận). Đổi nội dung thì xem lại.
@@ -49,8 +49,9 @@ _Không có_
   - ESLint chưa chặn `import('../data/…')` từ thư mục con của `content/` (regex `NO_DYNAMIC_CONTENT_DATA_IMPORT`).
   - `getExperienceDuration` tính cả khoảng nghỉ; thêm công việc cũ đã kết thúc thì gộp các khoảng thời gian.
 - Phase 3 (`getProfile` gọi API): lệch `lang` lúc đổi ngôn ngữ (thêm `language`/`isStale`); `error` chỉ thoát khi đổi
-  ngôn ngữ (`retry()` tăng `reloadKey`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`. Mảng rỗng
-  (`projects`, `experience`, `skills`…): không render `<ul>`/`<ol>` rỗng (rule trong `frontend.md`).
+  ngôn ngữ (`retry()` tăng `reloadKey`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`. Mảng rỗng:
+  không render `<ul>`/`<ol>` rỗng (rule trong `frontend.md`); chứng chỉ đã làm, các section khác làm ở
+  `fix/p1-empty-lists` (xem "Việc tiếp theo").
 - Kiểm tra trình duyệt: cách đo trong `.claude/rules/testing.md` (kể cả khi cổng 4173/5173 bị tiến trình khác giữ).
   Playwright MCP chưa có Chrome, chưa cài Playwright.
 - Phase 2 (`apps/learn`): `.prettierrc.json` trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`.
@@ -59,6 +60,9 @@ _Không có_
 
 1. Task 10: chứng chỉ (`feat/p1-certifications-section`) – plan trước, chờ người dùng duyệt
 2. Task 11: liên hệ (`feat/p1-contact-section`)
+3. Sau task 11: `fix/p1-empty-lists` – áp dụng "không render `<ul>` rỗng" cho projects, experience, skills, cùng kiểu
+   với certifications (`… && list.length > 0 && <ul>`, không thêm dòng báo trống, test với mảng `[]`: không có list,
+   h2 vẫn có)
 
 ## Còn treo / cần người dùng cung cấp
 

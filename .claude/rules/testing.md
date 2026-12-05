@@ -14,8 +14,8 @@
     `loading` (h2 của `Section`, region) – nếu không test chỉ xanh nhờ test trước đã tải sẵn dữ liệu. Chạy riêng file
     (`pnpm exec vitest run <file>`) để chắc nó xanh khi đứng một mình.
   - Chữ bị phần tử con tách ra (`01/2022 — Present` có `<time>` bên trong): `getByText('…')` mặc định chỉ đọc text node
-    trực tiếp của phần tử nên không tìm thấy → dùng hàm matcher so `element.textContent` (xem `fullText` trong
-    `ExperienceSection.test.tsx`). Test có giả định về dữ liệu thật thì assert luôn giả định đó ở đầu test (vd
+    trực tiếp của phần tử nên không tìm thấy → dùng hàm matcher so `element.textContent` (`fullText` dùng chung
+    trong `src/test/textMatchers.ts`). Test có giả định về dữ liệu thật thì assert luôn giả định đó ở đầu test (vd
     `[id, endDate]`), để khi dữ liệu đổi test báo đúng nguyên nhân. Kể cả test chỉ sửa một mục (`withFirstProject`)
     rồi tìm theo tên: assert `profile.projects[0]?.id` trước.
   - Phần trang trí `aria-hidden` vẫn bị `getByText` tìm thấy (chỉ `ByRole` bỏ qua) → kiểm tra nó biến mất bằng số lần

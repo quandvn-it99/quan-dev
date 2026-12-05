@@ -67,10 +67,11 @@ function languageNeutralFields(profile: ProfileResponse) {
       imageUrl,
     })),
     // name may be translated; code (e.g. "CCA-F") never is.
-    certifications: profile.certifications.map(({ id, code, earnedDate }) => ({
+    certifications: profile.certifications.map(({ id, code, earnedDate, credentialUrl }) => ({
       id,
       code,
       earnedDate,
+      credentialUrl,
     })),
     avatarUrl: profile.hero.avatarUrl,
     cvUrl: profile.hero.cvUrl,
@@ -162,6 +163,20 @@ describe('profile content files', () => {
           expect(project.imageUrl, `${project.id} imageUrl`).toBe(
             `/images/projects/${project.id}.webp`,
           );
+        }
+      }
+    },
+  );
+
+  it.each(Object.entries(PROFILES))(
+    'has valid certification verification links in %s',
+    (_language, profile) => {
+      for (const certification of profile.certifications) {
+        if (certification.credentialUrl !== null) {
+          expect(
+            new URL(certification.credentialUrl).protocol,
+            `${certification.id} credentialUrl`,
+          ).toBe('https:');
         }
       }
     },

@@ -125,25 +125,29 @@
       "id": "ccar-p",
       "code": "CCAR-P",
       "name": "Architect – Professional",
-      "earnedDate": "2026-11"
+      "earnedDate": "2026-11",
+      "credentialUrl": null
     },
     {
       "id": "ccar-f",
       "code": "CCAR-F",
       "name": "Architect – Foundations",
-      "earnedDate": "2026-11"
+      "earnedDate": "2026-11",
+      "credentialUrl": null
     },
     {
       "id": "ccdv-f",
       "code": "CCDV-F",
       "name": "Developer – Foundations",
-      "earnedDate": "2026-11"
+      "earnedDate": "2026-11",
+      "credentialUrl": null
     },
     {
       "id": "ccao-f",
       "code": "CCAO-F",
       "name": "Associate – Foundations",
-      "earnedDate": null
+      "earnedDate": null,
+      "credentialUrl": null
     }
   ],
   "contact": {

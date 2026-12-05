@@ -4,6 +4,7 @@ import { Header } from '../components/layout/Header';
 import { PageBackground } from '../components/layout/PageBackground';
 import { Section } from '../components/layout/Section';
 import { NAV_ITEMS, SECTION_ID } from '../content/navigation';
+import { CertificationsSection } from '../features/certifications';
 import { ExperienceSection } from '../features/experience';
 import { HeroSection } from '../features/hero';
 import { ProjectsSection } from '../features/projects';
@@ -15,10 +16,11 @@ const BUILT_SECTION_IDS: readonly string[] = [
   SECTION_ID.skills,
   SECTION_ID.experience,
   SECTION_ID.projects,
+  SECTION_ID.certifications,
 ];
 
-// Temporary placeholders so the menu has targets to scroll to.
-// Tasks 10–11 replace each one with the real section (certifications, contact).
+// Temporary placeholder so the header's Contact link has a target to scroll to.
+// Task 11 replaces it with the real contact section.
 const PLACEHOLDER_SECTIONS = [
   ...NAV_ITEMS.filter((item) => !BUILT_SECTION_IDS.includes(item.sectionId)),
   { sectionId: SECTION_ID.contact, labelKey: 'nav.contact' },
@@ -43,6 +45,7 @@ export function App() {
           <SkillsSection />
           <ExperienceSection />
           <ProjectsSection />
+          <CertificationsSection />
           {PLACEHOLDER_SECTIONS.map((section) => (
             <Section
               key={section.sectionId}
