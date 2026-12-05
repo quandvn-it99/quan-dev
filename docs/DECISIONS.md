@@ -231,8 +231,10 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 ## 2026-12-05 · `Section` dùng chung; eyebrow đánh số theo `NAV_ITEMS`; trạng thái tải/lỗi của section không dùng vùng live
 
 - **Quyết định:**
-  - `components/layout/Section.tsx` (`sectionId: SectionId`, `title`, `subtitle?`, `className?`, `children`): `<section id aria-labelledby>` + `<h2 id="<sectionId>-title">`. Chỉ lo bố cục và tiêu đề; mỗi feature tự xử lý `loading`/`error`/`success`, h2 luôn hiện kể cả khi lỗi. Khung tạm trong `App.tsx` cũng dùng `Section`.
+  - `components/layout/Section.tsx` (`sectionId: SectionId`, `title`, `subtitle?`, `className?`, `children`): `<section id aria-labelledby>` + `<h2 id="<sectionId>-title">`. Chỉ lo bố cục và tiêu đề; mỗi feature tự xử lý `loading`/`error`/`success`, h2 luôn hiện kể cả khi lỗi. Khung tạm trong `App.tsx` cũng dùng `Section` (đã xoá ở task 11).
   - Eyebrow "01 — Skills" lấy từ `getSectionEyebrow(sectionId)` trong `content/navigation.ts`: số = vị trí trong `NAV_ITEMS` + 1 (2 chữ số), nhãn = `labelKey` của mục menu; không có trong menu (`top`, `contact`) → `null`, không eyebrow. Eyebrow là `<p>` đặt **trước** h2, không nằm trong h2.
+    **Đã đổi ở task 11:** đánh số theo `NUMBERED_SECTIONS` (`NAV_ITEMS` + contact), contact là "05", chỉ `top` → `null`
+    (xem mục "Liên hệ" bên dưới).
   - Lỗi của section: `<p>` thường với `t('section.loadError')`, không `role="alert"`; loading: khung xương `aria-hidden`, không thêm vùng `role="status"`.
 - **Lý do:** đổi thứ tự menu thì số tự đúng, không viết cứng "01". Eyebrow ngoài h2 nên tên vùng chỉ là tiêu đề ("Tools I use every day"). Hero đã có vùng `role="status"` và `role="alert"` cho cùng một lần tải profile; thêm ở từng section thì trình đọc màn hình đọc lặp 5 lần.
 - **Đã loại:** truyền eyebrow/số qua prop (dễ lệch với menu); `Section` tự đọc `useProfile()` và hiện trạng thái (gộp bố cục với dữ liệu, khó dùng cho section không cần profile).
@@ -349,3 +351,55 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Đã loại:** `lg:grid-cols-4`; làm mờ thẻ chưa đạt; dòng "chưa có chứng chỉ" khi mảng rỗng; `<Trans>` cho thứ tự
   "nhãn · ngày" (cả hai ngôn ngữ đang đúng); đặt `<h3>` trước mã thi trong DOM (cùng một `<li>`, chấp nhận); chỉ đếm thẻ
   đã đạt khi xoay màu (comment đã ghi rõ theo vị trí).
+
+## 2026-12-05 · Liên hệ: thẻ gradient nền đặc, eyebrow "05", nút sao chép email, link mạng xã hội, không Zalo
+
+- **Quyết định:**
+  - Eyebrow "05 — Contact" / "05 — Liên hệ" như bản thiết kế: `getSectionEyebrow` đánh số theo `NUMBERED_SECTIONS`
+    (`[...NAV_ITEMS, contact]`), menu vẫn 4 mục, Liên hệ vẫn là nút riêng trên header.
+  - `Section` thêm `panelClassName?` (một khung bọc eyebrow + h2 + nội dung; không truyền thì không có thêm thẻ) và
+    `title: ReactNode` (chỉ chứa chữ, để tô gradient "Let’s talk." / "Cùng nói chuyện."; tên vùng vẫn là cả câu).
+  - Thẻ `CONTACT_PANEL_CLASS` = `CARD_CLASS` + `rounded-4xl` + **`bg-surface` đặc** dưới gradient `glow-teal/35 →
+    glow-violet/35` (`bg-linear-135`). Tương phản đo ở điểm nhạt nhất của thẻ (`#133e3e`): chữ gradient h2 (violet,
+    tối nhất) 5.93:1, phần trắng h2 9.63:1, chữ nút email trên teal 12.99:1, eyebrow teal 7.99:1, chữ muted 5.45:1,
+    nút link 8.46:1 (hover 7.40:1), thông báo lỗi amber 6.79:1.
+  - Email: link `mailto:` hiện địa chỉ (tên link = email, không mở thẻ mới) + nút "Copy email" / "Sao chép email".
+    Vùng `<p role="status">` luôn trong DOM, hiện cả cho người nhìn: "Email copied" (icon `Copy` → `Check`) hoặc
+    "Couldn’t copy…" (amber) khi bị từ chối. Sau 3 giây xoá chữ về rỗng (không gỡ phần tử), icon về `Copy`; bấm lại
+    thì đếm lại 3 giây (`attemptId` mới mỗi lần). Tên nút cố định, không đổi theo trạng thái.
+  - Không có Clipboard API (`!('clipboard' in navigator)`: trang http, trình duyệt cũ) → không render nút và vùng status;
+    email vẫn là chữ để tự chọn. Không dùng `document.execCommand('copy')`.
+  - LinkedIn, GitHub, Facebook (`CONTACT_LINKS` trong `contactLinks.ts`): mở thẻ mới, `rel="noopener noreferrer"`,
+    chữ `sr-only` "(mở trong thẻ mới)", icon lucide **chung** (`BriefcaseBusiness`, `FolderGit2`, `UsersRound`). Tên
+    thương hiệu không dịch. URL rỗng thì ẩn link; không còn link thì không render `<ul>`.
+  - Bỏ nút Zalo của bản thiết kế. Footer giữ nguyên (thiết kế và footer hiện tại đều không có link mạng xã hội, nên
+    không trùng lặp).
+  - `App.tsx`: xoá `PLACEHOLDER_SECTIONS` / `BUILT_SECTION_IDS`, mọi section đã có component thật.
+- **Lý do:** đánh số qua danh sách nên đổi thứ tự menu thì số vẫn đúng. Thẻ trong suốt sẽ để đốm sáng nền lọt qua, làm
+  tương phản đổi theo vị trí cuộn; nền đặc cho một số đo cố định. Vùng status có sẵn trong DOM thì trình đọc màn hình mới
+  đọc thay đổi; xoá chữ (không gỡ) để lần sao chép sau đọc lại. Đổi tên nút sẽ bị đọc hai lần cùng status. Nút sao chép
+  luôn lỗi khi không có API thì vô ích. lucide-react 1.x không còn icon thương hiệu, và trang không dùng logo của công ty
+  khác làm trang trí. Zalo gắn với số điện thoại (không công khai, xem mục số điện thoại).
+- **Đã loại:** không có eyebrow cho contact; thêm "Liên hệ" vào menu; `title: string` + thêm prop riêng cho phần tô màu;
+  thẻ `bg-surface/70` trong suốt như thẻ khác; nút sao chép đổi nhãn thành "Copied"; gỡ vùng status sau 3 giây; luôn hiện
+  nút sao chép rồi báo lỗi; fallback `execCommand`; SVG logo thương hiệu tự vẽ; đưa link mạng xã hội xuống footer;
+  `rounded-[32px]` (đã có `rounded-4xl`, `/review`).
+- **Chấp nhận:** bấm sao chép lần hai trong 3 giây thì chữ status không đổi nên trình đọc màn hình không đọc lại (lần đầu
+  đã đọc; không thêm logic xoá rồi đặt lại). Pane trình duyệt của Claude chặn ghi clipboard, nên nhánh thành công chỉ
+  được kiểm tra bằng unit test.
+
+## 2026-12-05 · Test fake timers với user-event: `setupFakeTimers()` (stub `jest`), không `shouldAdvanceTime`
+
+- **Quyết định:** test cần đo thời gian chính xác dùng `setupFakeTimers()` trong `src/test/fakeTimers.ts`:
+  `vi.useFakeTimers()` + `vi.stubGlobal('jest', { advanceTimersByTime: vi.advanceTimersByTime })` +
+  `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })`, dọn bằng `onTestFinished` (`unstubAllGlobals`,
+  `useRealTimers`). Sau click mà kết quả đến từ promise thì `await act(async () => { await Promise.resolve(); })`, rồi đẩy
+  đồng hồ trong `act()`.
+- **Lý do:** sau mỗi thao tác user-event, `asyncWrapper` của `@testing-library/react` (`dist/pure.js`, "Drain microtask
+  queue") chờ một `setTimeout(0)` và chỉ tự đẩy đồng hồ khi thấy Jest (`typeof jest !== 'undefined'`). Vitest không có
+  `jest` nên đồng hồ giả đứng yên và click treo tới hết giờ (đã thử: 5 s timeout). Stub chỉ đẩy 0 ms nên mốc "2999 ms
+  vẫn hiện, +1 ms thì rỗng" chính xác; đổi độ trễ trong code thành 2999 hoặc 3001 thì test đỏ. Chạy file 5 lần liên tiếp
+  đều xanh.
+- **Đã loại:** `vi.useFakeTimers({ shouldAdvanceTime: true })` (hết treo nhưng thời gian thật lọt vào đồng hồ giả, buộc
+  phải chừa sai số rộng, người dùng yêu cầu bỏ); `fireEvent` (quy tắc dùng user-event); chép phần thiết lập vào từng test
+  (dễ quên stub hoặc quên dọn).

@@ -10,19 +10,16 @@
 
 ## Đã xong
 
-- Task 1–9 (PR #1–#24): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
-  header + footer, lớp dữ liệu `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section` dùng chung, kỹ năng +
-  dải tech (nút tạm dừng), kinh nghiệm (timeline, `DateRange`, `CARD_CLASS`), dự án (khung gradient, ảnh 1280×720 WebP),
-  `FOCUS_RING_CLASS` dùng chung + `role="list"` (`App.test.tsx` kiểm tra cả trang).
-- Task 10 chứng chỉ (PR #25, `c8f3326`):
-  - `features/certifications/`: `CertificationCard` (`<li>`: icon lucide + mã thi mono, `<h3>` tên, "Earned · 11/2026" /
-    "Đạt được · 11/2026" với `<time>`; chưa đạt: viền nét đứt + icon `Hourglass` + nhãn "In progress" / "Đang chuẩn
-    bị", màu xám), `CertificationsSkeleton` (gần đúng), `certificationClasses.ts` (`CERTIFICATION_ACCENTS` amber → teal
-    → violet theo vị trí, type `CertificationAccent`)
-  - Lưới 1 → `sm:2` → `xl:4` (như kỹ năng); không render `<ul>` khi mảng rỗng (test `certifications: []`)
-  - `CertificationItem.credentialUrl: string | null` (đang `null`): link "Verify <code>" mở thẻ mới; test `https:`
-  - `components/ui/ContentDateText.tsx` (một ngày trong `<time>`, `DateRange` dùng lại); `src/test/textMatchers.ts`
-    (`fullText` dùng chung cho test)
+- Task 1–10 (PR #1–#26): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
+  header + footer, `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section` dùng chung, kỹ năng + dải tech,
+  kinh nghiệm (timeline), dự án (khung gradient), chứng chỉ (thẻ chưa đạt nét đứt), `FOCUS_RING_CLASS`, `role="list"`.
+- Task 11 liên hệ (PR #27, `333f12a`):
+  - `features/contact/`: thẻ gradient nền đặc (`CONTACT_PANEL_CLASS`), eyebrow "05 — Contact", h2 có phần tô gradient,
+    link `mailto:` + `CopyEmailButton` (vùng `role="status"` xoá chữ sau 3 s, ẩn nút khi không có Clipboard API),
+    `<ul role="list">` LinkedIn/GitHub/Facebook (`contactLinks.ts`, icon lucide chung), `ContactSkeleton` (gần đúng).
+    Không Zalo, không số điện thoại.
+  - `Section`: `panelClassName?`, `title: ReactNode`; `navigation.ts`: `NUMBERED_SECTIONS` (menu + contact).
+  - `App.tsx` không còn khung tạm. `src/test/fakeTimers.ts`: `setupFakeTimers()` (xem `testing.md`).
 
 ## Đang dở
 
@@ -32,19 +29,18 @@ _Không có_
 
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
   `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`.
-- **Task 11 – liên hệ:** `<Section sectionId title>`, nội dung qua `useProfile()` (`contact`), chữ qua `t()`, đủ 3 trạng
-  thái (lỗi: `<p>` + `t('section.loadError')`, không vùng live). Thẻ `CARD_CLASS` + `CARD_HOVER_CLASS`, khung xương
-  `SKELETON_BONE_CLASS`, link `FOCUS_RING_CLASS` (mở thẻ mới: chữ `sr-only` `t('nav.opensInNewTab')`), danh sách
-  `role="list"`. Mẫu gần nhất: `features/certifications/`. Xoá `PLACEHOLDER_SECTIONS` trong `App.tsx` (chỉ còn contact).
-  `#contact` không có trong `NAV_ITEMS` nên cố ý không có eyebrow; nếu thiết kế có "05 — …" thì xem lại.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm (đo từng độ rộng); kinh nghiệm 2 công việc,
-  4 dòng highlight; dự án 3 thẻ, 2 dòng mô tả; chứng chỉ 4 thẻ, tên 1 dòng, không link (chưa xem trên trình duyệt).
-  Đổi nội dung thì xem lại.
+  4 dòng highlight; dự án 3 thẻ, 2 dòng mô tả; chứng chỉ 4 thẻ; liên hệ: nút email + sao chép + 3 link. Chứng chỉ và
+  liên hệ chưa xem trên trình duyệt. Đổi nội dung thì xem lại.
 - **Task 12 – LCP:** `<h1>` và avatar bắt đầu ở `opacity: 0`, ảnh tải sau chunk profile. Performance < 90 thì
   `<link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">` hoặc bỏ fade-up khối avatar.
-- **Task 14 – Playwright cho dải tech** (jsdom không có CSS): rê chuột lên chữ → `animationPlayState === 'paused'`,
-  rời → `'running'`; bấm Tạm dừng rồi Chạy khi chuột vẫn trên nút → `'running'`.
-- Header cao 82px (desktop) / 73px (mobile), `scroll-padding-top` 96px. Menu mobile chưa đóng khi bấm ra ngoài.
+- **Task 14 – Playwright:**
+  - Dải tech (jsdom không có CSS): rê chuột lên chữ → `animationPlayState === 'paused'`, rời → `'running'`; bấm Tạm
+    dừng rồi Chạy khi chuột vẫn trên nút → `'running'`.
+  - Sao chép email: `context.grantPermissions(['clipboard-read', 'clipboard-write'])`, bấm nút, đọc clipboard, status
+    "Email copied". Pane của Claude chặn ghi clipboard nên nhánh thành công mới chỉ có unit test.
+- Header cao 82px (desktop) / 73px (mobile), `scroll-padding-top` 96px; `#contact` cuối trang nên ở màn lớn không cuộn
+  sát header được (không bị che). Menu mobile chưa đóng khi bấm ra ngoài.
 - Chỗ hở đã biết, chưa sửa:
   - ESLint chưa chặn `import('../data/…')` từ thư mục con của `content/` (regex `NO_DYNAMIC_CONTENT_DATA_IMPORT`).
   - `getExperienceDuration` tính cả khoảng nghỉ; thêm công việc cũ đã kết thúc thì gộp các khoảng thời gian.
@@ -56,18 +52,20 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 11: liên hệ (`feat/p1-contact-section`) – plan trước, chờ người dùng duyệt
-2. `fix/p1-empty-lists`: áp dụng "không render `<ul>` rỗng" cho projects, experience, skills, cùng kiểu với
-   certifications (`… && list.length > 0 && <ul>`, không thêm dòng báo trống; test mảng `[]`: không có list, h2 vẫn có)
-3. Task 12: animation khi cuộn (`feat/p1-scroll-animations`)
+1. `fix/p1-empty-lists`: áp dụng "không render `<ul>` rỗng" cho projects, experience, skills, cùng kiểu với
+   certifications/contact (`… && list.length > 0 && <ul>`, không thêm dòng báo trống; test mảng `[]`: không có list,
+   h2 vẫn có)
+2. Task 12: animation khi cuộn (`feat/p1-scroll-animations`) – plan trước, chờ người dùng duyệt
+3. Task 13: SEO meta (`feat/p1-seo-meta`)
 
 ## Còn treo / cần người dùng cung cấp
 
+- Thử nút "Sao chép email" trên Chrome thật (dán ra kiểm tra đúng email)
 - Tên miền thật (đang dùng `xxx.com`), nơi deploy (hosting)
 - Thành tích nổi bật ở FPT (placeholder `[KEY ACHIEVEMENT]` / `[THÀNH TÍCH NỔI BẬT]` trong `profile.<lang>.json`)
 - File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero)
 - Ảnh chụp màn hình các dự án: **1280×720 (16:9) WebP**, đặt `apps/web/public/images/projects/<id>.webp`, điền
   `imageUrl: "/images/projects/<id>.webp"` ở cả hai file `profile.<lang>.json` (thẻ cắt ảnh theo khung cao 220px)
-- Link công khai của dự án (nếu có): điền `url` (`https://…`) ở cả hai file
-- Link xác minh của 4 chứng chỉ (nếu có): điền `credentialUrl` (`https://…`) ở cả hai file
+- Link công khai của dự án / link xác minh của 4 chứng chỉ (nếu có): điền `url` / `credentialUrl` (`https://…`) ở cả
+  hai file
 - **Không đưa số điện thoại lên web/repo** (repo public).
