@@ -46,6 +46,12 @@
     "screenshotAlt": "Screenshot of {{name}}",
     "visitProject": "Visit {{name}}"
   },
+  "certifications": {
+    "title": "Always learning",
+    "earned": "Earned",
+    "inProgress": "In progress",
+    "verify": "Verify {{code}}"
+  },
   "period": {
     "present": "Present"
   },

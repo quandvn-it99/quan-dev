@@ -4,6 +4,7 @@ import { getProfile } from '../../content/profileApi';
 import type { ExperienceItem, ProfileResponse } from '../../content/profileTypes';
 import { ProfileContext, type ProfileState } from '../../hooks/useProfile';
 import { changeLanguage } from '../../i18n';
+import { fullText } from '../../test/textMatchers';
 import { ExperienceSection } from './ExperienceSection';
 
 // Renders the section with a fixed profile state, without ProfileProvider (its loading logic has its own tests).
@@ -31,16 +32,6 @@ function getBackgroundCard(label: string): HTMLElement {
     throw new Error(`No card around the "${label}" heading.`);
   }
   return card;
-}
-
-/**
- * Matches the innermost element whose whole text is `text`, even when <time> elements split it
- * ("01/2022 — Present"); the default getByText only reads an element's own text nodes.
- */
-function fullText(text: string) {
-  return (_content: string, element: Element | null) =>
-    element?.textContent === text &&
-    Array.from(element.children).every((child) => child.textContent !== text);
 }
 
 function withJob(profile: ProfileResponse, changes: Partial<ExperienceItem>): ProfileResponse {

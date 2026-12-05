@@ -101,6 +101,8 @@ export type CertificationItem = {
   name: string;
   /** "YYYY-MM"; null = still preparing (rendered as an "in progress" label). */
   earnedDate: string | null;
+  /** Public page that verifies the credential (https); null = no link (yet), so the card shows none. */
+  credentialUrl: string | null;
 };
 
 // No phone number on purpose: the site and the repository are public (see docs/DECISIONS.md).

@@ -1,4 +1,4 @@
-import { formatContentDate } from '../../lib/formatContentDate';
+import { ContentDateText } from './ContentDateText';
 
 type DateRangeProps = {
   /** Content date: "YYYY-MM", "YYYY" or a "[...]" placeholder. */
@@ -21,13 +21,4 @@ export function DateRange({ start, end, presentLabel }: DateRangeProps) {
       {end === null ? presentLabel : <ContentDateText value={end} />}
     </>
   );
-}
-
-type ContentDateTextProps = {
-  value: string;
-};
-
-function ContentDateText({ value }: ContentDateTextProps) {
-  const { text, dateTime } = formatContentDate(value);
-  return dateTime === null ? text : <time dateTime={dateTime}>{text}</time>;
 }

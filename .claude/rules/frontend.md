@@ -30,7 +30,7 @@ src/
 
 ## Chữ giao diện và dữ liệu nội dung
 
-- **Chữ giao diện** (nhãn, nút, tiêu đề section, "Hiện tại", "Đang ôn thi", chữ thay ảnh): `i18n/locales/*.json`, đọc bằng `t()`.
+- **Chữ giao diện** (nhãn, nút, tiêu đề section, "Hiện tại", "Đang chuẩn bị", chữ thay ảnh): `i18n/locales/*.json`, đọc bằng `t()`.
 - **Dữ liệu nội dung** (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ): `content/data/profile.<lang>.json`, hình dạng = response `GET /api/profile?lang=` của Phase 3, kiểu trong `content/profileTypes.ts`.
 - Section nội dung (skills, experience, projects, certifications, contact) bọc bằng `components/layout/Section.tsx`
   (`sectionId`, `title` đã dịch, `subtitle?`): h2 đặt tên vùng, eyebrow "01 — …" tự lấy từ `NAV_ITEMS`. Lỗi của section
@@ -41,7 +41,7 @@ src/
 - Quy ước dữ liệu:
   - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `components/ui/DateRange.tsx` (mỗi ngày là
     `<time dateTime>`, định dạng qua `lib/formatContentDate.ts`); chữ như "Hiện tại" truyền từ `t('period.present')`.
-  - `null` chỉ mang nghĩa nghiệp vụ, ghi trong comment của field (`endDate: null` = hiện tại, `earnedDate: null` = đang ôn, `imageUrl: null` = không có ảnh).
+  - `null` chỉ mang nghĩa nghiệp vụ, ghi trong comment của field (`endDate: null` = hiện tại, `earnedDate: null` = đang chuẩn bị, `imageUrl: null` = không có ảnh).
   - Chưa có dữ liệu → chuỗi placeholder `"[...]"` (ngày: `"[YYYY-MM]"`), hiển thị nguyên văn; hết placeholder trước khi deploy.
   - Không bịa dữ liệu CV (ngày, địa điểm, thành tích): không biết thì dùng placeholder hoặc hỏi.
   - Chỉ dùng string/number/boolean/null/mảng/object; không dùng union chuỗi (`'a' | 'b'`) vì import JSON suy ra `string`.
