@@ -10,6 +10,9 @@
     - `clearMocks: true` (mặc định của Vitest 5, ghi rõ trong config): xoá lịch sử gọi (`toHaveBeenCalledTimes` đếm lại
       từ 0) của mọi mock, nhưng **giữ** implementation, kể cả `mockResolvedValueOnce`/`mockRejectedValueOnce` chưa dùng
       → mỗi giá trị `…Once` phải được test đó dùng hết.
+  - Test "sau khi tải xong" phải `await findBy…` phần **chỉ có sau khi tải** (vd thẻ `<h3>`), không chờ phần có cả lúc
+    `loading` (h2 của `Section`, region) – nếu không test chỉ xanh nhờ test trước đã tải sẵn dữ liệu. Chạy riêng file
+    (`pnpm exec vitest run <file>`) để chắc nó xanh khi đứng một mình.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
@@ -24,5 +27,15 @@
   - `html` có `scroll-smooth`: `scrollTo` chưa tới đích ngay → tạm đặt `style.scrollBehavior = 'auto'` khi đo.
   - Xem trạng thái đang tải: tạm thêm độ trễ vào `getProfile`, build, đo, rồi hoàn tác và kiểm tra `git diff` sạch.
   - Giảm chuyển động: kiểm tra trong CSS đã build mọi `animation:` nằm trong `@media (prefers-reduced-motion:no-preference)`.
+    Xem giao diện khi giảm chuyển động: pane không giả lập được → tạm xoá các `CSSMediaRule` `no-preference` bằng JS
+    (dev server, `<style>` sửa được), rồi tải lại trang.
+  - Tương tác (hover, bấm nút, Tab + Enter): dùng thao tác thật của `computer` (`ref` hoặc toạ độ), không gọi
+    `element.click()` bằng script – script không tạo hover/focus nên không bắt được lỗi kiểu "dừng mãi khi chuột ở nút".
+    Toạ độ `computer` tính theo khung ảnh chụp, không phải pixel CSS khi viewport bị thu nhỏ: ưu tiên `ref`, hoặc đo hệ
+    số bằng một lần hover rồi đọc `clientX`.
+  - Đo animation đang chạy bằng `el.getAnimations()[0].currentTime` (theo thời gian), không bằng `transform` (pane cập
+    nhật chậm).
+  - `web-preview` báo "Found another Vite preview process" (phiên khác đang giữ cổng 4173) → dùng cấu hình `web` (dev
+    server), không tắt tiến trình của phiên khác.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
 - Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.

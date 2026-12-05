@@ -58,7 +58,7 @@ apps/web/
     app/                 App.tsx, ProfileProvider.tsx
     components/layout/   Header.tsx, Footer.tsx, Section.tsx
     components/ui/       Button.tsx, Badge.tsx, Card.tsx, LanguageSwitcher.tsx, FlagIcon.tsx
-    features/            hero/, tech-marquee/, skills/, experience/, projects/, certifications/, contact/
+    features/            hero/, skills/ (gồm TechMarquee), experience/, projects/, certifications/, contact/
     i18n/                index.ts, locales/vi.json, locales/en.json
     content/             profileTypes.ts, profileApi.ts, navigation.ts, data/profile.en.json, data/profile.vi.json
     hooks/               useProfile.ts
@@ -78,7 +78,7 @@ e2e/
    - Thêm trước task 6: `feat/p1-profile-content` (PR #12, xong) – lớp dữ liệu nội dung (`profile.<lang>.json`,
      `getProfile`, `ProfileProvider` + `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
 6. `feat/p1-hero-section`
-7. `feat/p1-skills-and-marquee`
+7. `feat/p1-skills-and-marquee` (PR #16, xong)
 8. `feat/p1-experience-timeline`
 9. `feat/p1-projects-section`
 10. `feat/p1-certifications-section`
