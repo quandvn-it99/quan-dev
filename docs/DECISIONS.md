@@ -285,3 +285,25 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   không đổi kết quả.
 - **Đã loại:** `Card.tsx` component; thêm `relative` vào `CARD_CLASS` chung; giữ `text-[22px]`, `text-[17px]`; đường dọc
   là phần tử con trực tiếp của `<ol>` (HTML sai); `p-8` ở 375px (chỉ còn ~240px cho chữ).
+
+## 2026-12-05 · Dự án: `<h3>` trong thân thẻ, khung gradient trang trí, ảnh chụp 1280×720 WebP, màu theo vị trí
+
+- **Quyết định:**
+  - Tên dự án là `<h3>` trong thân thẻ (cạnh nhãn loại). Khung màu phía trên hiện tên lớn, `aria-hidden`. Khi có
+    `imageUrl` thì khung thay bằng `<img>`, cấu trúc thẻ không đổi. Bỏ chữ `[SCREENSHOT]` của thiết kế.
+  - Ảnh chụp dự án quy ước **1280×720 (16:9) WebP** tại `/images/projects/<id>.webp`: `width`/`height` lấy từ hằng
+    `PROJECT_IMAGE_WIDTH/HEIGHT`, khung cao 220px cắt bằng `object-cover`. Ghi ở comment `ProjectItem.imageUrl`,
+    `profileData.test.ts` kiểm tra đường dẫn.
+  - Gradient khung (`PROJECT_BANNERS`, 4 màu, token mới `glow-orange/cyan/pink/green`) xoay vòng theo **vị trí** trong
+    danh sách, không theo dự án: đổi thứ tự dự án thì màu đổi theo. Prop `bannerClass` có kiểu
+    `(typeof PROJECT_BANNERS)[number]`.
+  - Lưới 1 cột → 2 cột từ `lg` (thiết kế: `minmax(480px, 1fr)`); 3 dự án thì thẻ thứ 3 nằm nửa hàng, căn trái.
+  - Công nghệ là một `<p>` `techStack.join(' · ')`. Link dự án (khi có `url`): "Visit {{name}}" + chữ `sr-only` mở thẻ mới.
+- **Lý do:** mỗi thẻ cần một tiêu đề cho trình đọc màn hình; đặt `<h3>` trong khung thì khi có ảnh phải chuyển xuống
+  thân thẻ (cấu trúc đổi theo dữ liệu). Kích thước ảnh cố định giúp trình duyệt giữ chỗ trước khi ảnh tải (không xô
+  lệch) và mọi thẻ cắt giống nhau. Màu theo vị trí giữ dữ liệu không chứa thông tin giao diện; hiện cho đúng màu từng dự
+  án như thiết kế. Thu hẹp kiểu prop để chỉ truyền được gradient đã khai báo (`/review`).
+- **Đã loại:** tên lớn trong khung là `<h3>` (giống thiết kế nhất nhưng cấu trúc đổi khi có ảnh); khung chỉ hiện chữ cái
+  đầu; 3 cột từ `xl` (thẻ hẹp ~390px); field màu trong `profile.<lang>.json`; `bannerClass: string`.
+- **Xem lại khi:** nhiều dự án (> 4–6) → `isFeatured` + `sortOrder` trong API, trang chính chỉ hiện dự án nổi bật hoặc
+  nút "Xem thêm" (ROADMAP Phase 4).

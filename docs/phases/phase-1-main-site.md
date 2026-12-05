@@ -81,7 +81,8 @@ e2e/
 6. `feat/p1-hero-section`
 7. `feat/p1-skills-and-marquee` (PR #16, xong)
 8. `feat/p1-experience-timeline` (PR #19, xong)
-9. `feat/p1-projects-section`
+9. `feat/p1-projects-section` (PR #21, xong)
+   - Khác thiết kế: tên dự án là `<h3>` trong thân thẻ (thiết kế chỉ có tên trong khung màu), bỏ chữ `[SCREENSHOT]`
 10. `feat/p1-certifications-section`
 11. `feat/p1-contact-section`
 12. `feat/p1-scroll-animations`

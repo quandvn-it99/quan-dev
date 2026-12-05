@@ -10,15 +10,15 @@
 
 ## Đã xong
 
-- Task 1–7 (PR #1–#18): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
+- Task 1–8 (PR #1–#20): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
   header + footer, lớp dữ liệu `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section` dùng chung, kỹ năng +
-  dải tech (nút tạm dừng).
-- Task 8 kinh nghiệm (PR #19, `d298a31`):
-  - `features/experience/`: `ExperienceTimeline` (`<ol>` trong `div` chứa đường dọc, chấm teal/tím xoay vòng),
-    `BackgroundCards` (Học vấn + Ngôn ngữ, nhãn `<h3>`, 1 → 2 cột từ `md`), `ExperienceSkeleton` (gần đúng)
-  - `components/ui/`: `cardClasses.ts` (`CARD_CLASS`, `CARD_HOVER_CLASS`), `skeletonClasses.ts`, `DateRange.tsx`
-    (mỗi ngày là `<time dateTime>`); `lib/formatContentDate.ts` thay `formatPeriod` (xử lý cả `"YYYY"` thật)
-  - Thẻ timeline `p-6 sm:p-8` (375px quá chật với `p-8`), chấm `top-7 sm:top-9` theo padding
+  dải tech (nút tạm dừng), kinh nghiệm (timeline, học vấn, ngôn ngữ, `DateRange`, `CARD_CLASS`).
+- Task 9 dự án (PR #21, `444f7f4`):
+  - `features/projects/`: `ProjectCard` (`<li>`: khung gradient tên lớn `aria-hidden` hoặc ảnh chụp; `<h3>` tên + nhãn
+    loại, mô tả, `techStack.join(' · ')`, link mở thẻ mới khi có `url`), `ProjectsSkeleton` (gần đúng),
+    `projectClasses.ts` (`PROJECT_BANNERS` xoay vòng theo vị trí, `PROJECT_IMAGE_WIDTH/HEIGHT` 1280×720)
+  - Lưới 1 → 2 cột từ `lg` (3 dự án: thẻ thứ 3 nằm một mình); token mới `glow-orange/cyan/pink/green`
+  - `profileData.test.ts`: `url` phải `https:`, `imageUrl` phải `/images/projects/<id>.webp`
 
 ## Đang dở
 
@@ -28,13 +28,15 @@ _Không có_
 
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
   `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`.
-- **Section mới (task 9–11):** `<Section sectionId title>`, nội dung qua `useProfile()`, chữ qua `t()`, đủ 3 trạng thái
+- **Section mới (task 10–11):** `<Section sectionId title>`, nội dung qua `useProfile()`, chữ qua `t()`, đủ 3 trạng thái
   (lỗi: `<p>` + `t('section.loadError')`, không vùng live). Thẻ dùng `CARD_CLASS` + `CARD_HOVER_CLASS`, khung xương
-  `SKELETON_BONE_CLASS` (gần đúng được vì dưới màn hình đầu). Ngày dùng `<DateRange>`. Thêm id vào
-  `BUILT_SECTION_IDS` (`App.tsx`) để bỏ khung tạm.
+  `SKELETON_BONE_CLASS` (gần đúng). Ngày dùng `<DateRange>`. Thêm id vào `BUILT_SECTION_IDS` (`App.tsx`). Mẫu gần nhất:
+  `features/projects/`.
+- **Task 10:** chứng chỉ `earnedDate: null` = đang ôn (nhãn `t()` "In progress" / "Đang ôn thi", viền nét đứt trong
+  thiết kế); màu mỗi thẻ trong thiết kế (cam, teal, tím, xám) → mảng xoay vòng như `PROJECT_BANNERS`.
 - **Task 11:** `#contact` không có trong `NAV_ITEMS` nên cố ý không có eyebrow; nếu thiết kế có "05 — …" thì xem lại.
-- **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng giả định 4 nhóm (đo từng độ rộng); kinh nghiệm
-  giả định 2 công việc, 4 dòng highlight mỗi thẻ. Đổi nội dung thì xem lại.
+- **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm (đo từng độ rộng); kinh nghiệm 2 công việc,
+  4 dòng highlight; dự án 3 thẻ, 2 dòng mô tả (375px thấp hơn thẻ thật ~30–70px, chấp nhận). Đổi nội dung thì xem lại.
 - **Task 12 – LCP:** `<h1>` và avatar bắt đầu ở `opacity: 0`, ảnh tải sau chunk profile. Performance < 90 thì
   `<link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">` hoặc bỏ fade-up khối avatar.
 - **Task 14 – Playwright cho dải tech** (jsdom không có CSS): rê chuột lên chữ → `animationPlayState === 'paused'`,
@@ -44,21 +46,21 @@ _Không có_
   - ESLint chưa chặn `import('../data/…')` từ thư mục con của `content/` (regex `NO_DYNAMIC_CONTENT_DATA_IMPORT`).
   - `getExperienceDuration` tính cả khoảng nghỉ; thêm công việc cũ đã kết thúc thì gộp các khoảng thời gian.
 - Phase 3 (`getProfile` gọi API): lệch `lang` lúc đổi ngôn ngữ (thêm `language`/`isStale`); `error` chỉ thoát khi đổi
-  ngôn ngữ (`retry()` tăng `reloadKey`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`.
-  API trả mảng rỗng (`projects`, `experience`, `skills`…) thì section không render `<ul>`/`<ol>` rỗng: ẩn lưới hoặc
-  hiện một dòng thông báo qua `t()`.
-- Kiểm tra trình duyệt: cách đo trong `.claude/rules/testing.md`. Playwright MCP chưa có Chrome, chưa cài Playwright.
+  ngôn ngữ (`retry()` tăng `reloadKey`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`. Mảng rỗng
+  (`projects`, `experience`, `skills`…): không render `<ul>`/`<ol>` rỗng (rule trong `frontend.md`).
+- Kiểm tra trình duyệt: cách đo trong `.claude/rules/testing.md` (kể cả khi cổng 4173/5173 bị tiến trình khác giữ).
+  Playwright MCP chưa có Chrome, chưa cài Playwright.
 - Phase 2 (`apps/learn`): `.prettierrc.json` trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`.
 
 ## Việc tiếp theo
 
-1. Task 9: dự án (`feat/p1-projects-section`) từ `main` mới – plan trước, chờ người dùng duyệt
-2. Sau task 9, nhánh nhỏ `refactor/p1-shared-a11y`:
+1. Nhánh nhỏ `refactor/p1-shared-a11y` từ `main` mới:
    - gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở `Header.tsx`, `HeroSection.tsx`,
      `TechMarquee.tsx`, `LanguageSwitcher.tsx`, `ProjectCard.tsx`) về một hằng dùng chung
    - thêm `role="list"` cho các `<ul>`/`<ol>` đã bỏ dấu đầu dòng (preflight Tailwind đặt `list-style: none`, Safari +
-     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, học vấn/ngôn ngữ, dự án…
-3. Task 10: chứng chỉ (`feat/p1-certifications-section`)
+     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, học vấn/ngôn ngữ, lưới dự án
+2. Task 10: chứng chỉ (`feat/p1-certifications-section`) – plan trước, chờ người dùng duyệt
+3. Task 11: liên hệ (`feat/p1-contact-section`)
 
 ## Còn treo / cần người dùng cung cấp
 
@@ -67,4 +69,5 @@ _Không có_
 - File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero)
 - Ảnh chụp màn hình các dự án: **1280×720 (16:9) WebP**, đặt `apps/web/public/images/projects/<id>.webp`, điền
   `imageUrl: "/images/projects/<id>.webp"` ở cả hai file `profile.<lang>.json` (thẻ cắt ảnh theo khung cao 220px)
+- Link công khai của dự án (nếu có): điền `url` (`https://…`) ở cả hai file
 - **Không đưa số điện thoại lên web/repo** (repo public).

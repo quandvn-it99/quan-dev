@@ -18,7 +18,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Dải công nghệ chạy ngang (PR #16; nút tạm dừng WCAG 2.2.2, đứng yên khi giảm chuyển động)
 - [x] Kỹ năng (PR #16; component `Section` dùng chung cho các section sau)
 - [x] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ (PR #19; ngày là `<time dateTime>`)
-- [ ] Dự án
+- [x] Dự án (PR #21; khung gradient chờ ảnh chụp 1280×720 WebP, lưới 2 cột từ 1024px)
 - [ ] Chứng chỉ Claude Certified
 - [ ] Liên hệ + footer (footer xong ở PR #10, còn section Liên hệ)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)

@@ -16,7 +16,10 @@
   - Chữ bị phần tử con tách ra (`01/2022 — Present` có `<time>` bên trong): `getByText('…')` mặc định chỉ đọc text node
     trực tiếp của phần tử nên không tìm thấy → dùng hàm matcher so `element.textContent` (xem `fullText` trong
     `ExperienceSection.test.tsx`). Test có giả định về dữ liệu thật thì assert luôn giả định đó ở đầu test (vd
-    `[id, endDate]`), để khi dữ liệu đổi test báo đúng nguyên nhân.
+    `[id, endDate]`), để khi dữ liệu đổi test báo đúng nguyên nhân. Kể cả test chỉ sửa một mục (`withFirstProject`)
+    rồi tìm theo tên: assert `profile.projects[0]?.id` trước.
+  - Phần trang trí `aria-hidden` vẫn bị `getByText` tìm thấy (chỉ `ByRole` bỏ qua) → kiểm tra nó biến mất bằng số lần
+    xuất hiện của chữ (`getAllByText(name)` có độ dài 1).
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
@@ -39,7 +42,10 @@
     số bằng một lần hover rồi đọc `clientX`.
   - Đo animation đang chạy bằng `el.getAnimations()[0].currentTime` (theo thời gian), không bằng `transform` (pane cập
     nhật chậm).
-  - `web-preview` báo "Found another Vite preview process" (phiên khác đang giữ cổng 4173) → dùng cấu hình `web` (dev
-    server), không tắt tiến trình của phiên khác.
+  - `web-preview` báo "Found another Vite preview process" (tiến trình khác giữ cổng 4173, có thể còn sau khi phiên kia
+    đóng) → không tắt tiến trình đó. Nó đọc `dist/` từ đĩa nên vẫn phục vụ bản vừa build: mở thẳng
+    `http://localhost:4173/?v=<số mới>#…` bằng `preview_start { url }` (query mới để trình duyệt không dùng `index.html`
+    cũ trong cache; kiểm tra `document.scripts` khớp tên chunk vừa build). Cấu hình `web` (dev server) có thể cũng bị
+    khoá cổng 5173 tương tự.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
 - Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.
