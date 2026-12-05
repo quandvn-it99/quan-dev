@@ -101,7 +101,10 @@ src/
     (ảnh dự án: 1280×720 WebP, `/images/projects/<id>.webp`); `width`/`height` lấy từ hằng theo quy ước đó.
 - Danh sách nội dung có thể rỗng (Phase 3, API): không render `<ul>`/`<ol>` rỗng. Mặc định ẩn lưới
   (`… && list.length > 0 && <ul>`), không thêm dòng báo trống; test với mảng `[]`: không có list, h2 vẫn có. Mẫu:
-  `CertificationsSection` (section cũ sửa ở `fix/p1-empty-lists`).
+  `CertificationsSection`, `ProjectsSection`, `BackgroundCards`.
+  - Thẻ có tiêu đề + danh sách (học vấn, ngoại ngữ): danh sách rỗng thì ẩn **cả thẻ**, không để tiêu đề trên thẻ trống.
+  - Phần chỉ tồn tại vì danh sách (dải tech, dòng `join(' · ')` trong `<p>`): mảng rỗng thì không render, kể cả nút
+    điều khiển đi kèm.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
   - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.

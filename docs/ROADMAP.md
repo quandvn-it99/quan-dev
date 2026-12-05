@@ -21,7 +21,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Dự án (PR #21; khung gradient chờ ảnh chụp 1280×720 WebP, lưới 2 cột từ 1024px)
 - [x] Chứng chỉ Claude Certified (PR #25; thẻ chưa đạt: viền nét đứt + nhãn "Đang chuẩn bị", link xác minh khi có)
 - [x] Liên hệ + footer (footer PR #10; section Liên hệ PR #27: thẻ gradient, eyebrow "05", sao chép email, không Zalo)
-- [ ] Không render `<ul>` rỗng cho projects, experience, skills (`fix/p1-empty-lists`)
+- [x] Không render `<ul>` rỗng cho projects, experience, skills (PR #29; thẻ học vấn/ngoại ngữ rỗng ẩn cả thẻ, dải tech ẩn khi rỗng)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)
 - [ ] Responsive (375px → 1440px)
 - [ ] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml`

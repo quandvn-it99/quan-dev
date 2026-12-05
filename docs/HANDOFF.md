@@ -20,6 +20,9 @@
     Không Zalo, không số điện thoại.
   - `Section`: `panelClassName?`, `title: ReactNode`; `navigation.ts`: `NUMBERED_SECTIONS` (menu + contact).
   - `App.tsx` không còn khung tạm. `src/test/fakeTimers.ts`: `setupFakeTimers()` (xem `testing.md`).
+- Không render danh sách rỗng (PR #29, `0d0a04b`): lưới dự án, lưới kỹ năng, timeline, `<ul>` highlight chỉ khi có mục;
+  thẻ học vấn / ngoại ngữ rỗng thì ẩn cả thẻ (kể cả h3); dải tech `null` khi `techStack` rỗng; dòng công nghệ của thẻ
+  dự án ẩn khi rỗng. 9 test với `[]`. Mọi section giờ cùng một kiểu.
 
 ## Đang dở
 
@@ -52,11 +55,9 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. `fix/p1-empty-lists`: áp dụng "không render `<ul>` rỗng" cho projects, experience, skills, cùng kiểu với
-   certifications/contact (`… && list.length > 0 && <ul>`, không thêm dòng báo trống; test mảng `[]`: không có list,
-   h2 vẫn có)
-2. Task 12: animation khi cuộn (`feat/p1-scroll-animations`) – plan trước, chờ người dùng duyệt
-3. Task 13: SEO meta (`feat/p1-seo-meta`)
+1. Task 12: animation khi cuộn (`feat/p1-scroll-animations`) – plan trước, chờ người dùng duyệt
+2. Task 13: SEO meta (`feat/p1-seo-meta`)
+3. Task 14: Playwright e2e + axe (`test/p1-playwright-e2e`)
 
 ## Còn treo / cần người dùng cung cấp
 
