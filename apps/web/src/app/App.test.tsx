@@ -51,6 +51,8 @@ describe('App', () => {
     // Tailwind's preflight removes the bullets (list-style: none), and Safari + VoiceOver then stop announcing
     // the element as a list, so lists without bullets need role="list" (see .claude/rules/frontend.md).
     // Lists that keep bullets (list-disc / list-decimal) and lists hidden from screen readers are fine.
+    // Reads className only (jsdom has no Tailwind CSS): a list whose bullets change per breakpoint
+    // (list-disc md:list-none) must carry role="list" by hand.
     const checkedLists = Array.from(document.querySelectorAll('ul, ol')).filter(
       (list) =>
         !/\blist-(disc|decimal)\b/.test(list.className) &&
