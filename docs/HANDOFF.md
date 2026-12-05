@@ -19,8 +19,9 @@
     `projectClasses.ts` (`PROJECT_BANNERS` xoay vòng theo vị trí, `PROJECT_IMAGE_WIDTH/HEIGHT` 1280×720)
   - Lưới 1 → 2 cột từ `lg` (3 dự án: thẻ thứ 3 nằm một mình); token mới `glow-orange/cyan/pink/green`
   - `profileData.test.ts`: `url` phải `https:`, `imageUrl` phải `/images/projects/<id>.webp`
-- Refactor a11y (`refactor/p1-shared-a11y`): `FOCUS_RING_CLASS` dùng chung ở `components/ui/focusClasses.ts` (5 file);
-  `role="list"` cho mọi danh sách không dấu đầu dòng, `App.test.tsx` kiểm tra cả trang
+- Refactor a11y (PR #23, `5682c84`): `FOCUS_RING_CLASS` dùng chung ở `components/ui/focusClasses.ts` (5 file);
+  `role="list"` cho mọi danh sách không dấu đầu dòng; `App.test.tsx` kiểm tra cả trang (chỉ đọc `className`: danh sách
+  đổi dấu đầu dòng theo breakpoint như `list-disc md:list-none` phải tự thêm `role="list"`)
 
 ## Đang dở
 
