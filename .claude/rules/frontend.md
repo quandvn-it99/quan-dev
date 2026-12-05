@@ -33,7 +33,10 @@ src/
 - **Chữ giao diện** (nhãn, nút, tiêu đề section, "Hiện tại", "Đang chuẩn bị", chữ thay ảnh): `i18n/locales/*.json`, đọc bằng `t()`.
 - **Dữ liệu nội dung** (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ): `content/data/profile.<lang>.json`, hình dạng = response `GET /api/profile?lang=` của Phase 3, kiểu trong `content/profileTypes.ts`.
 - Section nội dung (skills, experience, projects, certifications, contact) bọc bằng `components/layout/Section.tsx`
-  (`sectionId`, `title` đã dịch, `subtitle?`): h2 đặt tên vùng, eyebrow "01 — …" tự lấy từ `NAV_ITEMS`. Lỗi của section
+  (`sectionId`, `title` đã dịch, `subtitle?`, `panelClassName?`): h2 đặt tên vùng, eyebrow "01 — …" tự lấy từ
+  `getSectionEyebrow` (`NUMBERED_SECTIONS` = `NAV_ITEMS` + contact "05"; section mới có eyebrow thì thêm vào đó).
+  `title` thường là chuỗi; `ReactNode` **chỉ chứa chữ** khi cần tô một phần (contact). `panelClassName`: khung bọc cả
+  eyebrow, h2 và nội dung (thẻ gradient của contact). Lỗi của section
   là `<p>` với `t('section.loadError')` (không `role="alert"`), loading không thêm vùng `role="status"` – hero đã thông
   báo cho cả trang.
 - Component lấy nội dung **chỉ qua `useProfile()`** (xử lý `status`: `loading` / `error` / `success`). `useProfile()` đọc Context do `app/ProfileProvider.tsx` cung cấp (bọc toàn trang trong `App.tsx`): cả trang tải profile **một lần** mỗi ngôn ngữ, mọi section dùng chung; gọi ngoài provider thì báo lỗi. Không gọi `getProfile` trong section.
@@ -102,6 +105,8 @@ src/
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
   - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
+  - Ngoại lệ: tên thương hiệu của link mạng xã hội (`LinkedIn`, `GitHub`, `Facebook`) trong
+    `features/contact/contactLinks.ts` – không dịch.
   - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
     không có profile để đọc `displayName`. Mọi trạng thái khác lấy tên qua `useProfile()`.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
@@ -118,7 +123,14 @@ src/
 - Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
-- Độ tương phản chữ ≥ 4.5:1. Thẻ "mờ" (trạng thái phụ) dùng màu `text-muted`/viền, không dùng `opacity` cho cả thẻ.
+  - Thông báo tạm (vd "Đã sao chép email"): hết thời gian thì **xoá chữ về rỗng, không gỡ phần tử**, để lần sau vẫn được
+    đọc. Nút giữ tên cố định (chỉ đổi icon), không đổi nhãn theo kết quả (bị đọc hai lần cùng status).
+  - Tính năng phụ thuộc API trình duyệt có thể thiếu (Clipboard API ngoài https): không có API thì không render nút,
+    vẫn để cách làm tay (vd email hiện thành chữ); API báo lỗi thì báo trong vùng status.
+- Độ tương phản chữ ≥ 4.5:1.
+  - Chữ trên nền gradient/trong suốt (thẻ gradient, chữ gradient): đo ở điểm **nhạt nhất** của nền và màu **tối nhất**
+    của chữ (chữ lớn ≥ 3:1). Thẻ có chữ đặt trên gradient dùng nền đặc (`bg-surface` dưới gradient), để đốm sáng nền
+    trang không lọt qua làm số đo đổi theo vị trí. Ghi số đo vào DECISIONS. Thẻ "mờ" (trạng thái phụ) dùng màu `text-muted`/viền, không dùng `opacity` cho cả thẻ.
 - Trạng thái không chỉ dựa vào màu (WCAG 1.4.1): kèm chữ (nhãn qua `t()`) và một dấu hiệu khác (icon, viền nét đứt),
   như thẻ chứng chỉ "Đang chuẩn bị".
 - Icon: lucide-react. Không dùng logo/thương hiệu của người khác (vd Anthropic/Claude) làm hình trang trí.

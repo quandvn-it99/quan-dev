@@ -84,7 +84,9 @@ e2e/
 9. `feat/p1-projects-section` (PR #21, xong)
    - Khác thiết kế: tên dự án là `<h3>` trong thân thẻ (thiết kế chỉ có tên trong khung màu), bỏ chữ `[SCREENSHOT]`
 10. `feat/p1-certifications-section`
-11. `feat/p1-contact-section`
+11. `feat/p1-contact-section` (PR #27, xong)
+    - Khác thiết kế: bỏ nút Zalo (gắn số điện thoại); thêm nút sao chép email + lời mời ngắn; icon lucide chung cho
+      LinkedIn/GitHub/Facebook; cỡ h2 giữ như các section khác (thiết kế 36–64px)
 12. `feat/p1-scroll-animations`
     - Chỉ animation khi cuộn (Motion). Nền đốm sáng + lưới chấm đã làm ở task 6 (`PageBackground.tsx`)
 13. `feat/p1-seo-meta`

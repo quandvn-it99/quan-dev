@@ -20,6 +20,15 @@
     rồi tìm theo tên: assert `profile.projects[0]?.id` trước.
   - Phần trang trí `aria-hidden` vẫn bị `getByText` tìm thấy (chỉ `ByRole` bỏ qua) → kiểm tra nó biến mất bằng số lần
     xuất hiện của chữ (`getAllByText(name)` có độ dài 1).
+  - Hẹn giờ (thông báo tự xoá sau 3 s…): `const user = setupFakeTimers()` từ `src/test/fakeTimers.ts` thay cho
+    `userEvent.setup()` – gồm `vi.useFakeTimers()`, stub global `jest` (Testing Library chỉ tự đẩy đồng hồ khi thấy Jest;
+    thiếu stub thì mọi click treo tới hết giờ) và `advanceTimers`, tự dọn khi test kết thúc. **Không** dùng
+    `shouldAdvanceTime` (thời gian thật lọt vào đồng hồ giả, mốc ms chập chờn). Kết quả đến sau promise (clipboard):
+    `await act(async () => { await Promise.resolve(); })` sau click; đẩy đồng hồ trong `act(() => vi.advanceTimersByTime(ms))`.
+    Kiểm tra sát mốc (`2999` vẫn hiện, `+1` thì hết) và chạy file vài lần liên tiếp.
+  - Clipboard: `userEvent.setup()` gắn clipboard giả vào `navigator` (jsdom không có) → `vi.spyOn(navigator.clipboard,
+    'writeText')`. Giả lập trình duyệt không có API: `Reflect.deleteProperty(navigator, 'clipboard')` và assert
+    `'clipboard' in navigator` là `false` trước khi render.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
