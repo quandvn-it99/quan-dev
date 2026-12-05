@@ -2,14 +2,16 @@ import { useTranslation } from 'react-i18next';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { PageBackground } from '../components/layout/PageBackground';
+import { Section } from '../components/layout/Section';
 import { NAV_ITEMS, SECTION_ID } from '../content/navigation';
 import { HeroSection } from '../features/hero';
+import { SkillsSection, TechMarquee } from '../features/skills';
 import { ProfileProvider } from './ProfileProvider';
 
 // Temporary placeholders so the menu has targets to scroll to.
-// Tasks 7–11 replace each one with the real section (skills, experience, projects, certifications, contact).
+// Tasks 8–11 replace each one with the real section (experience, projects, certifications, contact).
 const PLACEHOLDER_SECTIONS = [
-  ...NAV_ITEMS,
+  ...NAV_ITEMS.filter((item) => item.sectionId !== SECTION_ID.skills),
   { sectionId: SECTION_ID.contact, labelKey: 'nav.contact' },
 ] as const;
 
@@ -28,17 +30,15 @@ export function App() {
         <Header />
         <main className="flex-1">
           <HeroSection />
+          <TechMarquee />
+          <SkillsSection />
           {PLACEHOLDER_SECTIONS.map((section) => (
-            <section
+            <Section
               key={section.sectionId}
-              id={section.sectionId}
-              aria-labelledby={`${section.sectionId}-title`}
-              className="mx-auto min-h-[60vh] max-w-7xl px-4 py-24 sm:px-6 xl:px-8"
-            >
-              <h2 id={`${section.sectionId}-title`} className="text-4xl font-bold tracking-tight">
-                {t(section.labelKey)}
-              </h2>
-            </section>
+              sectionId={section.sectionId}
+              title={t(section.labelKey)}
+              className="min-h-[60vh]"
+            />
           ))}
         </main>
         <Footer />

@@ -27,6 +27,15 @@
     "loadError": "Xin lỗi, không tải được hồ sơ. Vui lòng tải lại trang.",
     "reload": "Tải lại trang"
   },
+  "section": {
+    "eyebrow": "{{sectionNumber}} — {{label}}",
+    "loadError": "Không tải được phần này. Vui lòng tải lại trang."
+  },
+  "skills": {
+    "title": "Công cụ tôi dùng hằng ngày",
+    "techStackLabel": "Công nghệ sử dụng",
+    "pauseMarquee": "Tạm dừng dải công nghệ"
+  },
   "period": {
     "present": "Hiện tại"
   },

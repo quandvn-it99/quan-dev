@@ -29,8 +29,15 @@ _Không có_
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
   `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`.
 - **Section mới (task 7–11):** nội dung qua `useProfile()`, chữ giao diện qua `t()`, xử lý đủ `loading`/`error`/`success`
-  (lỗi không in `error.message`). Thay khung tương ứng trong `PLACEHOLDER_SECTIONS` (`App.tsx`), xoá khi thay khung cuối.
-  `SectionId` chưa dùng → dùng cho prop `id` của component `Section` dùng chung ở task 7.
+  (lỗi không in `error.message`). Bọc bằng `components/layout/Section.tsx` (`sectionId`, `title`, `subtitle?`), thay khung
+  tương ứng trong `PLACEHOLDER_SECTIONS` (`App.tsx`), xoá khi thay khung cuối.
+- **Eyebrow section** (`"01 — Kỹ năng"`): số + nhãn lấy từ thứ tự `NAV_ITEMS` (`getSectionEyebrow` trong `navigation.ts`),
+  nên `#contact` (không có trong menu) cố ý không có eyebrow. Task 11: nếu thiết kế Liên hệ có nhãn "05 — …" thì xem lại.
+- **Task 14 – Playwright cho dải tech** (jsdom không có CSS nên chưa test được): rê chuột lên chữ đang chạy →
+  `getComputedStyle(track).animationPlayState === 'paused'`, rời chuột → `'running'`; bấm Tạm dừng rồi bấm Chạy khi chuột
+  vẫn trên nút → `'running'` (bug đã sửa ở task 7: `group-hover`/`group-focus-within` giữ dải đứng).
+- **Nhánh `refactor/` nhỏ:** gom chuỗi focus ring (`focus-visible:outline-2 … outline-accent-teal`) về một hằng dùng
+  chung; đang lặp ở `Header.tsx`, `HeroSection.tsx`, `TechMarquee.tsx`, `LanguageSwitcher.tsx`.
 - **Khung xương hero** giả định `isOpenToWork: true` và 2 nút (`cvUrl: null`): thêm file CV (nút thứ 3) thì sửa
   `HeroSkeleton.tsx` cùng lúc, đo lại ở 375px cả EN và VI.
 - **Task 12 – đo LCP bằng Lighthouse:** `<h1>` và avatar bắt đầu ở `opacity: 0` (fade-up có delay), ảnh chỉ bắt đầu tải
