@@ -49,11 +49,9 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Nhánh nhỏ `style/p1-header-motion-safe`: nút CTA "Liên hệ" trong `Header.tsx` (`NavLinks`) đổi `motion-reduce:…` sang
-   `motion-safe:transition-transform motion-safe:hover:-translate-y-0.5`
-2. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`), dùng `Section`
-3. Task 9: dự án (`feat/p1-projects-section`)
-4. Nhánh nhỏ `refactor/p1-shared-focus-ring`: gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở
+1. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`), dùng `Section`
+2. Task 9: dự án (`feat/p1-projects-section`)
+3. Nhánh nhỏ `refactor/p1-shared-focus-ring`: gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở
    `Header.tsx`, `HeroSection.tsx`, `TechMarquee.tsx`, `LanguageSwitcher.tsx`) về một hằng dùng chung
 
 ## Còn treo / cần người dùng cung cấp
