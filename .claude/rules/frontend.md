@@ -41,6 +41,7 @@ src/
 - Quy ước dữ liệu:
   - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `components/ui/DateRange.tsx` (mỗi ngày là
     `<time dateTime>`, định dạng qua `lib/formatContentDate.ts`); chữ như "Hiện tại" truyền từ `t('period.present')`.
+    Một ngày đơn (ngày đạt chứng chỉ): `components/ui/ContentDateText.tsx`.
   - `null` chỉ mang nghĩa nghiệp vụ, ghi trong comment của field (`endDate: null` = hiện tại, `earnedDate: null` = đang chuẩn bị, `imageUrl: null` = không có ảnh).
   - Chưa có dữ liệu → chuỗi placeholder `"[...]"` (ngày: `"[YYYY-MM]"`), hiển thị nguyên văn; hết placeholder trước khi deploy.
   - Không bịa dữ liệu CV (ngày, địa điểm, thành tích): không biết thì dùng placeholder hoặc hỏi.
@@ -57,8 +58,10 @@ src/
 - Màu và font lấy từ design token trong `@theme` của `src/styles/index.css` (`bg-background`, `text-accent-teal`, `font-mono`); không viết mã hex hay tên font trong component. Cần màu mới thì thêm token ở đó.
   - Ngoại lệ duy nhất: màu cờ quốc gia trong `components/ui/FlagIcon.tsx` (là hình ảnh, không phải màu giao diện).
 - Class Tailwind viết đủ tên (`'bg-accent-teal'`), không ghép chuỗi (`` `bg-${color}` ``) vì Tailwind quét source sẽ không thấy.
-  - Danh sách class xoay vòng (`TIMELINE_ACCENTS`, `PROJECT_BANNERS`): mảng `as const`, comment ghi rõ màu theo **vị
-    trí** trong danh sách hay theo mục; prop nhận một phần tử có kiểu `(typeof X)[number]`, không phải `string`.
+  - Danh sách class xoay vòng (`TIMELINE_ACCENTS`, `PROJECT_BANNERS`, `CERTIFICATION_ACCENTS`): mảng `as const`, comment
+    ghi rõ màu theo **vị trí** trong danh sách hay theo mục; prop nhận một phần tử có kiểu `(typeof X)[number]` (phần tử
+    là object thì export type có tên, vd `CertificationAccent`), không phải `string`.
+- Lưới thẻ: 4 cột bắt đầu từ `xl`, không từ `lg` (ở 1024px thẻ chỉ còn ~180–220px): `grid sm:grid-cols-2 xl:grid-cols-4`.
 - Cỡ chữ / khoảng cách: dùng thang có sẵn khi gần bản thiết kế (22px → `text-xl`, 17px → `text-lg`); giá trị tuỳ ý
   (`text-[22px]`) chỉ khi lệch rõ. Kiểm tra lại padding ở 375px – thẻ lồng trong vùng có lề trái (timeline) cần padding
   nhỏ hơn trên điện thoại (`p-6 sm:p-8`).
@@ -93,7 +96,9 @@ src/
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
   - Ảnh nội dung có kích thước quy ước, ghi trong comment của field và kiểm tra đường dẫn trong `profileData.test.ts`
     (ảnh dự án: 1280×720 WebP, `/images/projects/<id>.webp`); `width`/`height` lấy từ hằng theo quy ước đó.
-- Danh sách nội dung có thể rỗng (Phase 3, API): không render `<ul>`/`<ol>` rỗng – ẩn lưới hoặc hiện một dòng qua `t()`.
+- Danh sách nội dung có thể rỗng (Phase 3, API): không render `<ul>`/`<ol>` rỗng. Mặc định ẩn lưới
+  (`… && list.length > 0 && <ul>`), không thêm dòng báo trống; test với mảng `[]`: không có list, h2 vẫn có. Mẫu:
+  `CertificationsSection` (section cũ sửa ở `fix/p1-empty-lists`).
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
   - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
@@ -113,6 +118,9 @@ src/
 - Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
-- Độ tương phản chữ ≥ 4.5:1.
+- Độ tương phản chữ ≥ 4.5:1. Thẻ "mờ" (trạng thái phụ) dùng màu `text-muted`/viền, không dùng `opacity` cho cả thẻ.
+- Trạng thái không chỉ dựa vào màu (WCAG 1.4.1): kèm chữ (nhãn qua `t()`) và một dấu hiệu khác (icon, viền nét đứt),
+  như thẻ chứng chỉ "Đang chuẩn bị".
+- Icon: lucide-react. Không dùng logo/thương hiệu của người khác (vd Anthropic/Claude) làm hình trang trí.
 - Mục tiêu Lighthouse ≥ 90 cho cả 4 mục (Performance, Accessibility, Best Practices, SEO).
 - Mobile-first: thiết kế từ 375px trở lên.

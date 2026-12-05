@@ -19,7 +19,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Kỹ năng (PR #16; component `Section` dùng chung cho các section sau)
 - [x] Kinh nghiệm (timeline FPT Software + freelance), học vấn, ngoại ngữ (PR #19; ngày là `<time dateTime>`)
 - [x] Dự án (PR #21; khung gradient chờ ảnh chụp 1280×720 WebP, lưới 2 cột từ 1024px)
-- [ ] Chứng chỉ Claude Certified
+- [x] Chứng chỉ Claude Certified (PR #25; thẻ chưa đạt: viền nét đứt + nhãn "Đang chuẩn bị", link xác minh khi có)
+- [ ] Không render `<ul>` rỗng cho projects, experience, skills (`fix/p1-empty-lists`, sau task Liên hệ)
 - [ ] Liên hệ + footer (footer xong ở PR #10, còn section Liên hệ)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)
 - [ ] Responsive (375px → 1440px)
