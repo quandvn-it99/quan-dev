@@ -340,7 +340,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Thêm `CertificationItem.credentialUrl: string | null` (hiện đều `null`): khi có thì link "Verify <code>" mở thẻ mới;
     `profileData.test.ts` kiểm tra `https:` và giá trị giống nhau ở EN/VI.
   - Lưới 1 → `sm:2` → `xl:4`, giống lưới kỹ năng.
-  - `certifications.length > 0` mới render `<ul>`, không thêm dòng báo trống. Các section cũ làm ở `fix/p1-empty-lists`.
+  - `certifications.length > 0` mới render `<ul>`, không thêm dòng báo trống. Các section cũ làm ở `fix/p1-empty-lists` (PR #29, xem mục bên dưới).
   - `ContentDateText` tách khỏi `DateRange` ra `components/ui/`; `fullText` (matcher test) chuyển sang
     `src/test/textMatchers.ts`.
   - Không dùng logo Anthropic/Claude (thương hiệu của người khác), chỉ icon lucide.
@@ -403,3 +403,20 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Đã loại:** `vi.useFakeTimers({ shouldAdvanceTime: true })` (hết treo nhưng thời gian thật lọt vào đồng hồ giả, buộc
   phải chừa sai số rộng, người dùng yêu cầu bỏ); `fireEvent` (quy tắc dùng user-event); chép phần thiết lập vào từng test
   (dễ quên stub hoặc quên dọn).
+
+## 2026-12-05 · Không render danh sách rỗng ở projects, experience, skills (cùng kiểu certifications / contact)
+
+- **Quyết định:**
+  - Lưới dự án, lưới kỹ năng, timeline `<ol>` (kèm đường dọc trang trí) và `<ul>` highlight của từng công việc chỉ render
+    khi có mục. Không thêm dòng báo trống; h2 của section luôn hiện.
+  - Thẻ học vấn / ngoại ngữ có danh sách rỗng: ẩn **cả thẻ** (kể cả h3). Cả hai rỗng thì `BackgroundCards` trả `null`.
+    Còn một thẻ thì nó chiếm nửa trái của lưới `md:grid-cols-2` (giữ nguyên, như thẻ dự án cuối đứng một mình).
+  - Dải tech (`TechMarquee`): `techStack` rỗng → `null` (không dải, không nút tạm dừng).
+  - Thẻ dự án: dòng công nghệ (`<p>` ghép `techStack.join(' · ')`) chỉ render khi `techStack` có mục.
+  - Mỗi trường hợp một test với `[]`; giả định dữ liệu assert ở đầu test; test ẩn thẻ đếm cả số list còn lại. Cả 9 test
+    đỏ khi bỏ phần sửa trong component.
+- **Lý do:** trình đọc màn hình đọc `<ul>` rỗng là "danh sách, 0 mục"; API Phase 3 có thể trả mảng rỗng. Tiêu đề "Học
+  vấn" trên một thẻ trống không mang thông tin. Dải chạy trống kèm nút tạm dừng là nhiễu (WCAG 2.2.2 chỉ cần nút khi có
+  nội dung chuyển động). `<p>` trống tạo khoảng trắng thừa trong thẻ.
+- **Đã loại:** dòng "chưa có dữ liệu"; chỉ ẩn `<ul>` mà giữ h3 của thẻ; cho thẻ còn lại rộng hết hàng khi chỉ còn một
+  thẻ (người dùng bỏ qua); bỏ luôn `<div>` bọc rỗng của experience khi cả ba danh sách rỗng (không ảnh hưởng hiển thị).
