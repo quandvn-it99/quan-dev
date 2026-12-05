@@ -10,14 +10,15 @@
 
 ## Đã xong
 
-- Task 1–6 (PR #1–#15): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
-  header + footer, lớp dữ liệu `profile.<lang>.json` + `useProfile()`, hero + nền trang (`PageBackground.tsx`).
-- Task 7 kỹ năng + dải tech (PR #16, `1291764`):
-  - `components/layout/Section.tsx`: khung section dùng chung (`sectionId`, `title`, `subtitle?`); h2 đặt tên vùng;
-    eyebrow "01 — Skills" lấy từ `getSectionEyebrow` (thứ tự `NAV_ITEMS`), là `<p>` trước h2
-  - `features/skills/`: `SkillsSection` (thẻ theo `profile.skills`, icon theo id qua `Map`, id lạ → `Layers`),
-    `SkillsSkeleton`, `TechMarquee` (6 bản, -50%, nút tạm dừng `aria-pressed`, dừng khi hover chữ), `skillClasses.ts`
-  - Lưới thẻ 1 → 2 (`sm`) → 4 cột (`xl`); khoá i18n `section.*`, `skills.*`
+- Task 1–7 (PR #1–#18): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định `en`),
+  header + footer, lớp dữ liệu `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section` dùng chung, kỹ năng +
+  dải tech (nút tạm dừng).
+- Task 8 kinh nghiệm (PR #19, `d298a31`):
+  - `features/experience/`: `ExperienceTimeline` (`<ol>` trong `div` chứa đường dọc, chấm teal/tím xoay vòng),
+    `BackgroundCards` (Học vấn + Ngôn ngữ, nhãn `<h3>`, 1 → 2 cột từ `md`), `ExperienceSkeleton` (gần đúng)
+  - `components/ui/`: `cardClasses.ts` (`CARD_CLASS`, `CARD_HOVER_CLASS`), `skeletonClasses.ts`, `DateRange.tsx`
+    (mỗi ngày là `<time dateTime>`); `lib/formatContentDate.ts` thay `formatPeriod` (xử lý cả `"YYYY"` thật)
+  - Thẻ timeline `p-6 sm:p-8` (375px quá chật với `p-8`), chấm `top-7 sm:top-9` theo padding
 
 ## Đang dở
 
@@ -27,13 +28,13 @@ _Không có_
 
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
   `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`.
-- **Section mới (task 8–11):** bọc bằng `<Section sectionId title>`, nội dung qua `useProfile()`, chữ qua `t()`, đủ
-  `loading`/`error`/`success`. Lỗi: `<p>` với `t('section.loadError')`, không `role="alert"`; loading không thêm vùng
-  `role="status"` (hero đã thông báo cho cả trang). Thay khung trong `PLACEHOLDER_SECTIONS` (`App.tsx`), xoá khi hết.
+- **Section mới (task 9–11):** `<Section sectionId title>`, nội dung qua `useProfile()`, chữ qua `t()`, đủ 3 trạng thái
+  (lỗi: `<p>` + `t('section.loadError')`, không vùng live). Thẻ dùng `CARD_CLASS` + `CARD_HOVER_CLASS`, khung xương
+  `SKELETON_BONE_CLASS` (gần đúng được vì dưới màn hình đầu). Ngày dùng `<DateRange>`. Thêm id vào
+  `BUILT_SECTION_IDS` (`App.tsx`) để bỏ khung tạm.
 - **Task 11:** `#contact` không có trong `NAV_ITEMS` nên cố ý không có eyebrow; nếu thiết kế có "05 — …" thì xem lại.
-- **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút (`cvUrl: null`); thẻ kỹ năng giả định 4 nhóm và số dòng
-  mô tả đo ở 375/640/1024/1280/1440px. Đổi nội dung thì đo lại cả EN và VI. Dải tech khi giảm chuyển động cao hơn khung
-  xương (danh sách xuống dòng) – đã chấp nhận.
+- **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng giả định 4 nhóm (đo từng độ rộng); kinh nghiệm
+  giả định 2 công việc, 4 dòng highlight mỗi thẻ. Đổi nội dung thì xem lại.
 - **Task 12 – LCP:** `<h1>` và avatar bắt đầu ở `opacity: 0`, ảnh tải sau chunk profile. Performance < 90 thì
   `<link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">` hoặc bỏ fade-up khối avatar.
 - **Task 14 – Playwright cho dải tech** (jsdom không có CSS): rê chuột lên chữ → `animationPlayState === 'paused'`,
@@ -49,13 +50,13 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 8: kinh nghiệm, học vấn, ngoại ngữ (`feat/p1-experience-timeline`), dùng `Section`
-2. Task 9: dự án (`feat/p1-projects-section`)
-3. Sau task 9, nhánh nhỏ `refactor/p1-shared-a11y`:
+1. Task 9: dự án (`feat/p1-projects-section`) từ `main` mới – plan trước, chờ người dùng duyệt
+2. Sau task 9, nhánh nhỏ `refactor/p1-shared-a11y`:
    - gom chuỗi `focus-visible:outline-2 … outline-accent-teal` (đang lặp ở `Header.tsx`, `HeroSection.tsx`,
      `TechMarquee.tsx`, `LanguageSwitcher.tsx`) về một hằng dùng chung
    - thêm `role="list"` cho các `<ul>`/`<ol>` đã bỏ dấu đầu dòng (preflight Tailwind đặt `list-style: none`, Safari +
-     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, danh sách học vấn/ngôn ngữ, dự án…
+     VoiceOver khi đó bỏ vai trò danh sách): lưới kỹ năng, timeline kinh nghiệm, học vấn/ngôn ngữ, dự án…
+3. Task 10: chứng chỉ (`feat/p1-certifications-section`)
 
 ## Còn treo / cần người dùng cung cấp
 

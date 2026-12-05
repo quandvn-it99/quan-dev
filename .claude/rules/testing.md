@@ -13,6 +13,10 @@
   - Test "sau khi tải xong" phải `await findBy…` phần **chỉ có sau khi tải** (vd thẻ `<h3>`), không chờ phần có cả lúc
     `loading` (h2 của `Section`, region) – nếu không test chỉ xanh nhờ test trước đã tải sẵn dữ liệu. Chạy riêng file
     (`pnpm exec vitest run <file>`) để chắc nó xanh khi đứng một mình.
+  - Chữ bị phần tử con tách ra (`01/2022 — Present` có `<time>` bên trong): `getByText('…')` mặc định chỉ đọc text node
+    trực tiếp của phần tử nên không tìm thấy → dùng hàm matcher so `element.textContent` (xem `fullText` trong
+    `ExperienceSection.test.tsx`). Test có giả định về dữ liệu thật thì assert luôn giả định đó ở đầu test (vd
+    `[id, endDate]`), để khi dữ liệu đổi test báo đúng nguyên nhân.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
