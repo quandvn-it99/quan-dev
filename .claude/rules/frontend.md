@@ -32,6 +32,10 @@ src/
 
 - **Chữ giao diện** (nhãn, nút, tiêu đề section, "Hiện tại", "Đang ôn thi", chữ thay ảnh): `i18n/locales/*.json`, đọc bằng `t()`.
 - **Dữ liệu nội dung** (hero, tech stack, kỹ năng, kinh nghiệm, học vấn, ngoại ngữ, dự án, chứng chỉ, liên hệ): `content/data/profile.<lang>.json`, hình dạng = response `GET /api/profile?lang=` của Phase 3, kiểu trong `content/profileTypes.ts`.
+- Section nội dung (skills, experience, projects, certifications, contact) bọc bằng `components/layout/Section.tsx`
+  (`sectionId`, `title` đã dịch, `subtitle?`): h2 đặt tên vùng, eyebrow "01 — …" tự lấy từ `NAV_ITEMS`. Lỗi của section
+  là `<p>` với `t('section.loadError')` (không `role="alert"`), loading không thêm vùng `role="status"` – hero đã thông
+  báo cho cả trang.
 - Component lấy nội dung **chỉ qua `useProfile()`** (xử lý `status`: `loading` / `error` / `success`). `useProfile()` đọc Context do `app/ProfileProvider.tsx` cung cấp (bọc toàn trang trong `App.tsx`): cả trang tải profile **một lần** mỗi ngôn ngữ, mọi section dùng chung; gọi ngoài provider thì báo lỗi. Không gọi `getProfile` trong section.
 - Không import JSON trong `content/data/`: ESLint chặn cả import tĩnh (`no-restricted-imports`) lẫn `import()` động (`no-restricted-syntax`); chỉ `content/profileApi.ts` được `import()` và test trong `content/` được import tĩnh. Chỉ `profileApi.ts` biết dữ liệu đến từ đâu.
 - Quy ước dữ liệu:
@@ -58,6 +62,11 @@ src/
     `--animate-*` + `@keyframes` trong `@theme` của `src/styles/index.css`, dùng trong component **chỉ** với tiền tố
     `motion-safe:` (`motion-safe:animate-fade-up`); hover dịch chuyển cũng vậy (`motion-safe:hover:-translate-y-0.5`).
   - Theo cuộn hoặc theo tương tác cần JS (xuất hiện khi cuộn, kéo, chuyển trạng thái): Motion, kiểm tra `useReducedMotion`.
+  - Nội dung tự chạy quá 5 giây (dải chạy ngang…): có nút tạm dừng (`aria-pressed`, nhãn cố định) – WCAG 2.2.2.
+    Dừng bằng `animation-play-state` luôn kèm variant (`motion-safe:hover:`, `motion-safe:group-data-paused:`) để quy
+    tắc đứng sau `motion-safe:animate-*` trong CSS (shorthand `animation:` đặt lại `running`). Không dừng theo
+    `group-hover`/`group-focus-within` của vùng chứa nút: bấm "Chạy" xong chuột và focus còn ở nút nên dải vẫn đứng.
+  - Tailwind quét cả comment: không viết tên class dạng `[prop:value]` trong comment (sinh CSS thừa).
 - Hiệu ứng nền / quầng sáng lớn: dùng `radial-gradient` (`bg-radial-[closest-side] from-<token> to-transparent`), không
   dùng `filter: blur` lớn (nặng trên điện thoại khi đang chuyển động).
 - Phần tử cố ý tràn ra ngoài (quầng sáng, thẻ trôi): `overflow-x-clip` đặt trên phần tử **rộng hết màn hình**, không đặt

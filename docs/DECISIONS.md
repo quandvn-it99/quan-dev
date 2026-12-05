@@ -227,3 +227,28 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Dạng NFD lưu "Ấ" thành "A" + dấu rời: lấy code point đầu sẽ ra "A".
   - Bản EN ở 375px trước đây xuống 2 hàng (355px > 343px chỗ trống) trong khi khung xương 1 hàng → nhảy 68px khi dữ liệu về.
 - **Đã loại:** giữ `aria-busy` + `role="status"` trong khung xương; lấy `techStack[0..1]` làm nhãn trôi; dùng giá trị (`widthClass`) làm `key` cho danh sách có giá trị trùng.
+
+## 2026-12-05 · `Section` dùng chung; eyebrow đánh số theo `NAV_ITEMS`; trạng thái tải/lỗi của section không dùng vùng live
+
+- **Quyết định:**
+  - `components/layout/Section.tsx` (`sectionId: SectionId`, `title`, `subtitle?`, `className?`, `children`): `<section id aria-labelledby>` + `<h2 id="<sectionId>-title">`. Chỉ lo bố cục và tiêu đề; mỗi feature tự xử lý `loading`/`error`/`success`, h2 luôn hiện kể cả khi lỗi. Khung tạm trong `App.tsx` cũng dùng `Section`.
+  - Eyebrow "01 — Skills" lấy từ `getSectionEyebrow(sectionId)` trong `content/navigation.ts`: số = vị trí trong `NAV_ITEMS` + 1 (2 chữ số), nhãn = `labelKey` của mục menu; không có trong menu (`top`, `contact`) → `null`, không eyebrow. Eyebrow là `<p>` đặt **trước** h2, không nằm trong h2.
+  - Lỗi của section: `<p>` thường với `t('section.loadError')`, không `role="alert"`; loading: khung xương `aria-hidden`, không thêm vùng `role="status"`.
+- **Lý do:** đổi thứ tự menu thì số tự đúng, không viết cứng "01". Eyebrow ngoài h2 nên tên vùng chỉ là tiêu đề ("Tools I use every day"). Hero đã có vùng `role="status"` và `role="alert"` cho cùng một lần tải profile; thêm ở từng section thì trình đọc màn hình đọc lặp 5 lần.
+- **Đã loại:** truyền eyebrow/số qua prop (dễ lệch với menu); `Section` tự đọc `useProfile()` và hiện trạng thái (gộp bố cục với dữ liệu, khó dùng cho section không cần profile).
+
+## 2026-12-05 · Dải tech chạy ngang: 6 bản nối liền, nút tạm dừng, chỉ dừng khi hover chữ
+
+- **Quyết định:**
+  - Dải rộng hết màn hình nằm giữa hero và `#skills` (như bản thiết kế), trong `features/skills/TechMarquee.tsx`.
+  - Track chứa `COPY_COUNT = 6` bản danh sách giống hệt nhau, dịch đúng `-50%` (`@keyframes marquee`). Số bản **chẵn**; không `gap` giữa các bản, khoảng cách là `px-7` trên từng mục, nên các bản rộng bằng nhau và chỗ nối không nhảy. Nửa track (3 bản ≈ 3600px) phủ màn 2560px.
+  - Bản đầu là `<ul aria-label={t('skills.techStackLabel')}>`, 5 bản còn lại `aria-hidden` và `hidden motion-safe:flex`. Dấu ✦ `aria-hidden`.
+  - Giảm chuyển động: một danh sách đứng yên, xuống dòng, không có bản sao, không có nút.
+  - Nút tạm dừng 44×44 (`aria-pressed`, nhãn cố định, icon Pause/Play), nền `bg-background` + dải mờ dần bên trái để chữ không đè lên. Dừng khi: nút được bấm (`data-paused` trên group → `motion-safe:group-data-paused:`) hoặc chuột nằm trên chính track (`motion-safe:hover:`). Vùng nút là anh em của track.
+  - Thẻ kỹ năng: lưới 1 → 2 (`sm`) → 4 cột (`xl`); không `backdrop-blur`; nhấc lên khi hover chỉ dưới `motion-safe:`.
+- **Lý do:**
+  - WCAG 2.2.2 (mức A): nội dung tự chạy quá 5 giây phải dừng được; chỉ dựa vào giảm chuyển động hay hover là chưa đủ (bàn phím, cảm ứng).
+  - `group-hover`/`group-focus-within` làm dải vẫn đứng sau khi bấm "Chạy" vì chuột và focus còn ở nút (bug tìm thấy khi kiểm tra bằng thao tác thật). Track không có phần tử nhận focus nên dừng theo focus không cần.
+  - Class `animation-play-state` không có variant bị shorthand `animation:` của `motion-safe:animate-marquee` (sinh sau trong CSS) đặt lại thành `running`; thêm variant để quy tắc dừng đứng sau.
+  - 4 bản chỉ phủ ~2200px → hở ~360px ở màn 2560px. Ở 1024px, 4 cột làm thẻ hẹp ~180px, mô tả dài 5 dòng.
+- **Đã loại:** `gap` trên track (lệch nửa gap mỗi vòng); toàn bộ dải `aria-hidden` như bản thiết kế (mất thông tin cho trình đọc màn hình); cuộn ngang khi giảm chuyển động (vùng cuộn phải nhận focus bằng bàn phím); hiệu ứng xuất hiện khi cuộn ngay ở task 7 (để task 12, Motion, theo quyết định animation ở trên); CSS `animation-timeline: view()` như bản thiết kế.
