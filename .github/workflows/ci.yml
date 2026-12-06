@@ -17,8 +17,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Shared by every job that builds apps/web (web, e2e).
+# Production builds run on Cloudflare Pages with its own copy of these variables (docs/DECISIONS.md, "Hosting").
 env:
   # Public URL baked into the bundle at build time (see apps/web/.env.example); not a secret.
+  # Set here so tests cover the header with the link. Cloudflare leaves it empty until Phase 2: the link is hidden.
   VITE_LEARN_URL: https://learn.nhatquan.dev
   # Site origin for canonical, Open Graph, robots.txt and sitemap.xml (build only, see apps/web/build/seoPlugin.ts).
   VITE_SITE_URL: https://nhatquan.dev

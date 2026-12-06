@@ -10,6 +10,7 @@ Chủ dự án là developer .NET, đang học React/TypeScript: **khi làm xong
 - Giai đoạn đang làm: **Phase 1 – Trang chính tĩnh (nhatquan.dev)**
 - Kế hoạch chi tiết từng phase: `docs/ROADMAP.md` và `docs/phases/`
 - Quyết định kiến trúc đã chốt: `docs/DECISIONS.md` (đọc trước khi đề xuất đổi công nghệ)
+- Deploy: Cloudflare Pages tự build từ `main` (cấu hình và biến môi trường: DECISIONS, mục "Hosting")
 
 ## 4 giai đoạn
 

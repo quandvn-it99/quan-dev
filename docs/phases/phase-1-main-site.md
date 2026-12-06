@@ -101,7 +101,14 @@ apps/web/
 14. `test/p1-playwright-e2e` (PR #35, xong)
     - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
     - Thêm check `E2E – Playwright + axe` vào ruleset `protect-main` của `main` (đã làm 2026-12-06)
-15. `chore/p1-deploy`
+15. `chore/p1-deploy` – Cloudflare Pages (cấu hình: DECISIONS "Hosting: Cloudflare Pages")
+    - Trong repo: `VITE_LEARN_URL` tuỳ chọn, trống thì Header ẩn link "Practice English" (production ẩn tới Phase 2);
+      ghi DECISIONS, comment `ci.yml`, ROADMAP, HANDOFF, CLAUDE.md
+    - Người dùng (sau khi PR merge): tạo project Pages nối repo, preview = None, biến môi trường, gắn `nhatquan.dev`
+    - Sau deploy: Lighthouse mobile trên `https://nhatquan.dev` (3 lần, trung vị), kiểm tra `robots.txt`,
+      `sitemap.xml`, canonical/`og:url`, `og-image.jpg`, chuyển `http` → `https`; người dùng chạy Facebook Sharing
+      Debugger + LinkedIn Post Inspector
+    - Ngoài phạm vi: DNS/cấu hình `learn.`, tracking/analytics, `_headers`/`_redirects`, trang 404
 
 ## Điểm cần học trong phase này
 
