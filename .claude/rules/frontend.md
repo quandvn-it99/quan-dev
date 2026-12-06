@@ -82,8 +82,9 @@ src/
       thẻ cùng hàng), không viết `whileInView` riêng. Chỉ cho nội dung dưới hero, không cho khung xương.
     - `m.*` và `LazyMotion` chỉ nằm trong `components/ui/RevealMotion.tsx` (chunk lazy, `LazyMotion strict` mỗi phần
       tử); không import tĩnh `m`/`LazyMotion`/`domAnimation` ở file khác (kéo ~13 kB gzip vào chunk đầu trang, kiểm tra
-      gzip chunk chính khi build). ESLint chặn `motion.*`. Chỉ animate
-      `opacity`/`transform` (không CLS). Thẻ có hover nhấc lên vẫn dùng `translate` của Tailwind – cộng dồn với
+      gzip chunk chính khi build); ESLint chặn các import đó ngoài `RevealMotion.tsx` và chặn `motion.*` ở mọi nơi.
+      Đổi luật `no-restricted-imports` thì sửa trong `restrictedImports()` của `eslint.config.js` (block theo file
+      thay toàn bộ options). Chỉ animate `opacity`/`transform` (không CLS). Thẻ có hover nhấc lên vẫn dùng `translate` của Tailwind – cộng dồn với
       `transform` của Motion, không giành nhau.
   - Nội dung tự chạy quá 5 giây (dải chạy ngang…): có nút tạm dừng (`aria-pressed`, nhãn cố định) – WCAG 2.2.2.
     Dừng bằng `animation-play-state` luôn kèm variant (`motion-safe:hover:`, `motion-safe:group-data-paused:`) để quy

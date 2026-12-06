@@ -5,6 +5,11 @@ type ObserverCallback = (
   observer: FakeIntersectionObserver,
 ) => void;
 
+/**
+ * Kept for the whole test file, not cleared after each test: Motion creates one IntersectionObserver per set of
+ * options and keeps it for the document (a WeakMap in framer-motion's viewport/observers), never disconnecting it.
+ * jsdom keeps one document per file, so from the second test on Motion reuses the observer made in the first.
+ */
 const liveObservers = new Set<FakeIntersectionObserver>();
 
 class FakeIntersectionObserver {
@@ -62,12 +67,12 @@ export type IntersectionObserverControl = {
 
 /**
  * jsdom has no IntersectionObserver, and Motion's whileInView creates one as soon as it mounts. This stand-in never
- * reports anything by itself; the test decides when an element is on screen. Removed when the test ends.
+ * reports anything by itself; the test decides when an element is on screen. The global is removed when the test
+ * ends; the observers Motion already created are kept (see liveObservers).
  */
 export function stubIntersectionObserver(): IntersectionObserverControl {
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
   onTestFinished(() => {
-    liveObservers.clear();
     vi.unstubAllGlobals();
   });
 

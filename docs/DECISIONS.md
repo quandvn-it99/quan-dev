@@ -550,12 +550,23 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
       ngay sau khi tải trang.
   - `strict` ném lỗi khi có `motion.*` bên trong (kể cả con của `Reveal`), **nhưng chỉ ngoài production** (`invariant`
     của Motion là no-op khi `NODE_ENV === 'production'`), nên ESLint `no-restricted-imports` chặn thêm `motion` từ
-    `motion/react`, `motion/react-client` và `framer-motion` → lỗi ngay ở `pnpm lint`/CI.
+    `motion/react`, `motion/react-client` và `framer-motion` → lỗi ngay ở `pnpm lint`/CI. ESLint cũng chặn import
+    `m`, `LazyMotion`, `domAnimation`, `domMax` ở mọi file trừ `RevealMotion.tsx` (block riêng; hàm
+    `restrictedImports()` dựng lại đủ options vì block theo file thay **toàn bộ** options, kể cả pattern
+    `content/data`): import tĩnh các tên đó ở file khác đưa ~13 kB gzip trở lại chunk đầu trang.
   - In CV: `@media print { [data-reveal] { opacity: 1 !important; transform: none !important } }` – phần chưa cuộn tới
     vẫn giữ style ẩn inline.
   - Chunk `RevealMotion` tải lỗi (mạng chập chờn, deploy mới đổi tên file): hàm nạp của `React.lazy` bắt lỗi và trả về
     `StillElement` (phần tử thường, không style) → nội dung hiện ngay, không animation. **Không ném lại**: ném lại thì
     `React.lazy` đẩy lỗi lên cây React (không có error boundary → hỏng trang) và để lại Promise bị reject.
+  - Chunk treo (request không lỗi cũng không xong, mạng di động chập chờn): `Promise.race` giữa `import()` và hẹn giờ
+    `REVEAL_CHUNK_TIMEOUT_MS` = **4000 ms** (tính từ lần render `Reveal` đầu tiên) → quá hạn thì cũng trả
+    `StillElement`. Không có hẹn giờ thì mọi nội dung dưới hero nằm ở `opacity: 0` tới khi trình duyệt bỏ request,
+    và phần tử tạm vẫn nhận focus khi bấm Tab (focus vào link không nhìn thấy). `Promise.race` đã gắn handler cho
+    `import()` nên chunk lỗi sau khi quá hạn không thành unhandled rejection.
+  - **Sau khi lỗi hoặc quá hạn, cả phiên (tới khi tải lại trang) không có animation**: `React.lazy` giữ kết quả đầu
+    tiên cho mọi `Reveal`, kể cả khi chunk tới muộn sau đó. Chấp nhận: nội dung hiện đủ là điều quan trọng, animation
+    chỉ là trang trí.
 - **Lịch sử (sau `/review` và yêu cầu giảm chunk chính):**
   - Bản đầu: `app/MotionProvider.tsx` bọc cả app trong `<LazyMotion features={loadMotionFeatures} strict>`, `domAnimation`
     ở chunk `motionFeatures` riêng. `Reveal` import tĩnh `m` → chunk chính 111.13 → 124.81 kB gzip (+13.7 kB).
@@ -577,6 +588,13 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Chunk lỗi: `vi.resetModules()` + `vi.doMock('./RevealMotion', () => { throw … })` + import lại `Reveal` (React.lazy
     lưu kết quả theo module). Đã thử cho hàm nạp ném lại lỗi: test đỏ **và** Vitest báo "Unhandled Errors" – khác bản
     đầu, nơi LazyMotion 15.0.1 tự gắn `noop` cho nhánh lỗi nên test render không bắt được việc ném lại.
+  - Chunk treo: `setupFakeTimers()` + `vi.doMock('./RevealMotion', () => new Promise(() => undefined))`; ở 3999 ms vẫn
+    là phần tử tạm (ẩn), +1 ms thì thành phần tử thường. Đã thử bỏ `Promise.race` (chỉ chờ `import()`): test đỏ.
+  - `stubIntersectionObserver()` **giữ danh sách observer suốt file test**: Motion tạo một IntersectionObserver cho mỗi
+    bộ options và giữ nó theo `document` (`WeakMap` trong `viewport/observers` của framer-motion, không bao giờ
+    `disconnect`), jsdom giữ một `document` cho cả file → từ test thứ hai Motion dùng lại observer cũ. Bản đầu xoá
+    danh sách sau mỗi test: test thứ hai gọi `scrollIntoView` báo "No IntersectionObserver is watching this element
+    yet" (đã kiểm tra bằng test `li`, nay cũng cuộn tới và kiểm tra `opacity 1`).
   - jsdom không nạp `src/styles/index.css`, nên luật in chỉ kiểm tra được trên trình duyệt.
 - **Đo Lighthouse mobile – chunk JS chính (gzip):** main 111.13 kB → bản đầu 124.81 → tách `m` 119.38 → hiện tại
   **111.36 kB** (+0.23 kB so với main: `useReducedMotion` + `React.lazy`/`Suspense` + chunk `rolldown-runtime` 0.35 kB).

@@ -36,7 +36,11 @@
     IO) + `MotionGlobalConfig.skipAnimations`. Phần tử tạm của `Suspense` được thay bằng phần tử Motion (node mới):
     tìm lại phần tử và gọi `scrollIntoView` trong `waitFor`. Motion để `opacity: 0.001` lúc ẩn nên `toBeVisible()`
     không phân biệt được – đọc `element.style.opacity`. Chunk lazy lỗi: `vi.resetModules()` + `vi.doMock('./X', () =>
-    { throw … })` rồi `await import` lại component (`React.lazy` nhớ kết quả theo module). Mẫu: `Reveal.test.tsx`.
+    { throw … })` rồi `await import` lại component (`React.lazy` nhớ kết quả theo module); chunk treo: `vi.doMock`
+    trả `new Promise(() => undefined)` + `setupFakeTimers()`. Mẫu: `Reveal.test.tsx`.
+  - Motion giữ **một IntersectionObserver cho cả file test** (theo `document`, không `disconnect`):
+    `stubIntersectionObserver` giữ danh sách observer suốt file, chỉ gỡ global sau mỗi test. Từ test thứ hai chunk lazy
+    đã nạp nên phần tử Motion có thể render ngay (không qua phần tử tạm) – đừng assert phải có bước thay phần tử.
   - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin

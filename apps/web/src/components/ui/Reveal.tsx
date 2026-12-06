@@ -11,19 +11,41 @@ function StillElement({ as = 'div', className, children }: RevealProps) {
   return <Element className={className}>{children}</Element>;
 }
 
+/** Longest wait for the animated chunk before the content is shown without animation. */
+export const REVEAL_CHUNK_TIMEOUT_MS = 4000;
+
+type RevealModule = { default: ComponentType<RevealProps> };
+
+const STILL_MODULE: RevealModule = { default: StillElement };
+
 /**
  * The animated half arrives in a second chunk after the first render (see RevealMotion). If that chunk cannot load
- * (flaky mobile network, or a new deploy renamed the file while the page was loading), the content is shown as a
- * plain element instead: React.lazy would otherwise throw to the page, or the content would stay in its hidden
- * start style. Nothing is thrown again, so there is no rejected promise left for anyone to handle.
+ * (flaky mobile network, or a new deploy renamed the file while the page was loading), or takes longer than
+ * REVEAL_CHUNK_TIMEOUT_MS (a request that hangs), the content is shown as a plain element instead: React.lazy would
+ * otherwise throw to the page, or the content would stay in its hidden start style. Nothing is thrown again, so
+ * there is no rejected promise left for anyone to handle.
+ *
+ * React.lazy keeps the first result for the whole visit: after a failure or a timeout nothing animates until the
+ * page is reloaded, even if the chunk arrives later (see docs/DECISIONS.md).
  * React.lazy needs a `default` export; the file itself keeps a named export (.claude/rules/naming.md).
  */
-const LazyRevealMotion = lazy(async (): Promise<{ default: ComponentType<RevealProps> }> => {
+const LazyRevealMotion = lazy(async (): Promise<RevealModule> => {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<RevealModule>((resolve) => {
+    timeoutId = setTimeout(() => {
+      resolve(STILL_MODULE);
+    }, REVEAL_CHUNK_TIMEOUT_MS);
+  });
+  const loaded = import('./RevealMotion').then(({ RevealMotion }): RevealModule => ({
+    default: RevealMotion,
+  }));
+
   try {
-    const { RevealMotion } = await import('./RevealMotion');
-    return { default: RevealMotion };
+    return await Promise.race([loaded, timeout]);
   } catch {
-    return { default: StillElement };
+    return STILL_MODULE;
+  } finally {
+    clearTimeout(timeoutId);
   }
 });
 

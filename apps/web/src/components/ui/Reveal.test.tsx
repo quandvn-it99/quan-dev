@@ -1,7 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 // eslint-disable-next-line no-restricted-imports -- this file checks that RevealMotion rejects motion.* (strict)
 import { motion, MotionGlobalConfig } from 'motion/react';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
+import { setupFakeTimers } from '../../test/fakeTimers';
 import { stubIntersectionObserver } from '../../test/intersectionObserver';
 import { setPrefersReducedMotion } from '../../test/reducedMotion';
 import { Reveal } from './Reveal';
@@ -69,7 +70,9 @@ describe('Reveal', () => {
     unmount();
 
     allowMotion();
-    stubIntersectionObserver();
+    // The second test in this file to scroll an element into view: Motion keeps one IntersectionObserver for the
+    // whole file, so this also checks the stub still knows the observer created by the test above.
+    const observer = stubIntersectionObserver();
     render(
       <ul role="list">
         <Reveal as="li" order={2}>
@@ -78,15 +81,21 @@ describe('Reveal', () => {
       </ul>,
     );
     expect(screen.getByRole('listitem')).toHaveAttribute('data-reveal');
-    // Still one list item once Motion's element has replaced the placeholder.
+
+    // After the test above the animated chunk is already loaded, so Motion's element may render at once; looked up
+    // again each try in case the placeholder is still being swapped (this file run alone in another order).
     await waitFor(() => {
-      expect(screen.getByRole('listitem')).not.toHaveAttribute(
-        'style',
-        expect.stringContaining('opacity: 0;'),
-      );
+      observer.scrollIntoView(screen.getByRole('listitem'));
     });
+
+    // Still one list item, Motion's (data-reveal kept), shown once on screen.
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
-    expect(screen.getByRole('listitem')).toHaveTextContent('Moving item');
+    const item = screen.getByRole('listitem');
+    expect(item).toHaveTextContent('Moving item');
+    expect(item).toHaveAttribute('data-reveal');
+    await waitFor(() => {
+      expect(item.style.opacity).toBe('1');
+    });
   });
 });
 
@@ -124,6 +133,39 @@ describe('Reveal when the animated chunk cannot load', () => {
     render(<FreshReveal className="card">Hello</FreshReveal>);
 
     // A rejected promise nobody handled would fail the whole Vitest run ("Unhandled Rejection").
+    await waitFor(() => {
+      expect(screen.getByText('Hello')).not.toHaveAttribute('data-reveal');
+    });
+    const element = screen.getByText('Hello');
+    expect(element).toHaveClass('card');
+    expect(element).not.toHaveAttribute('style');
+    expect(element).toBeVisible();
+  });
+
+  it('stops waiting for a chunk that never arrives and shows the content after the timeout', async () => {
+    setupFakeTimers();
+    allowMotion();
+    stubIntersectionObserver();
+    vi.resetModules();
+    // A request that hangs: the module never finishes loading.
+    vi.doMock('./RevealMotion', () => new Promise<never>(() => undefined));
+    onTestFinished(() => {
+      vi.doUnmock('./RevealMotion');
+    });
+    const { Reveal: FreshReveal, REVEAL_CHUNK_TIMEOUT_MS } = await import('./Reveal');
+
+    render(<FreshReveal className="card">Hello</FreshReveal>);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(REVEAL_CHUNK_TIMEOUT_MS - 1);
+    });
+    const placeholder = screen.getByText('Hello');
+    expect(placeholder).toHaveAttribute('data-reveal');
+    expect(isHiddenStart(placeholder)).toBe(true);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
     await waitFor(() => {
       expect(screen.getByText('Hello')).not.toHaveAttribute('data-reveal');
     });
