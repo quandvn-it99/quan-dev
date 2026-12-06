@@ -213,6 +213,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Tương phản: chỗ đậm nhất của đốm teal (45% `#0e7c6f` trên `#0b0f14` ≈ `#0c403d`) vẫn cho chữ `muted` ≈ 5.3:1, đốm tím ≈ 6.6:1 (≥ 4.5:1).
   - `overflow-x: clip` cắt theo hộp của chính phần tử: đặt trên khung `max-w` (1280px) thì ở màn 1440px mọi thứ bị cắt ở x≈1352, cách mép màn hình ~73px, thành đường cắt thẳng đứng. `clip` (khác `hidden`) không tạo vùng cuộn nên header `sticky` và phần tràn dọc không bị ảnh hưởng.
 - **Đã loại:** `filter: blur` như bản thiết kế; nền `fixed` (đốm đứng yên khi cuộn, khác bản thiết kế); `overflow-x-clip` trên `<main>` (che luôn lỗi tràn ngang ngoài ý muốn của các section sau).
+- **Bổ sung 2026-12-06 (quầng avatar hero, PR #38):** cùng lý do, bỏ `blur-[40px]` trên đĩa conic đang xoay (blur phải tính lại mỗi khung hình) → quầng tĩnh `bg-avatar-glow` (radial-gradient, khung không `rounded-full` để khỏi cắt thành viền tròn) + vòng conic xoay chỉ bằng `transform`, làm mềm bằng `mask-image` tròn (`avatar-ring-mask`) thay cho blur.
 
 ## 2026-12-05 · Hero sau `/review`: vùng `role="status"` cố định, `floatingTags` đúng 2, tên chuẩn hoá NFC
 

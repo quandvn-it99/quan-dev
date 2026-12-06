@@ -40,10 +40,11 @@ export function HeroAvatar({
     <div className={cn('relative shrink-0', HERO_AVATAR_SIZE_CLASS)}>
       {/* Decorative layers behind the photo, back to front. All absolute (the layout never changes) and
           pointer-events-none (they never catch clicks); the hero section clips them sideways (overflow-x-clip).
-          1. Still teal/violet/amber glow: 140% of the avatar (-20% on each side). */}
+          1. Still teal/violet/amber glow: 140% of the avatar (-20% on each side). Not rounded on purpose: its
+             gradients are round already (see bg-avatar-glow in index.css). */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-[20%] rounded-full bg-avatar-glow"
+        className="pointer-events-none absolute -inset-[20%] bg-avatar-glow"
       />
       {/* 2. Soft light ring, 124% of the avatar, turning slower than the ring below. With reduced motion it
           stays still and keeps its gradient. */}

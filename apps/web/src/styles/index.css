@@ -151,8 +151,10 @@
    redraw on every frame. The box is 140% of the avatar, so the avatar edge sits at 36% from the center and only
    the outer ring shows around it:
    - a teal lobe toward the top left, a violet lobe toward the bottom right and a lighter amber lobe toward the
-     bottom left (centers 8% off, radius 42%, so each one fades to transparent before the edge of the box: no
-     hard edge),
+     bottom left (centers 8% off, radius 42%, so each one fades to transparent by the edge of the box: no
+     hard edge). The box itself is NOT rounded: the gradients are round already, and clipping the box to its
+     inscribed circle would cut each lobe where it is still faintly colored (about 92% of its radius),
+     leaving a thin circular edge,
    - a faint teal-violet halo all around (even under the avatar, fading out from just outside its edge).
    Each gradient fades through several stops, roughly halving the strength each time, so the outer edge eases
    out instead of ending in a visible circle. Colors are color-mix of tokens written out in full (no custom
@@ -206,8 +208,9 @@
 
 /* Rotating light ring around the avatar (with bg-gradient-accent-conic): a radial mask shows the conic gradient
    only as a soft band just outside the avatar, without filter: blur. The ring box is 124% of the avatar, so the
-   avatar edge sits at 81% of the mask radius: opaque until 78% (hidden under the photo anyway), then fading out
-   to the edge of the box. The mask is round, so it looks the same at every angle while the element rotates. */
+   avatar edge sits at 81% of the mask radius: opaque until 78%, then fading out to the edge of the box. The photo
+   circle (6px inside the avatar) covers only up to about 77–78%; from there to 81% the band is hidden under the
+   gradient disc of layer 3 (HeroAvatar.tsx), so only the fading part shows. The mask is round, so it looks the same at every angle while the element rotates. */
 @utility avatar-ring-mask {
   mask-image: radial-gradient(closest-side, black 78%, rgb(0 0 0 / 0.35) 88%, transparent);
 }
