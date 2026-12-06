@@ -44,7 +44,7 @@ describe('Header', () => {
     const user = userEvent.setup();
     render(<Header />);
 
-    await user.click(screen.getByRole('button', { name: 'Tiếng Việt' }));
+    await user.click(screen.getByRole('button', { name: 'VI (Tiếng Việt)' }));
 
     const nav = within(screen.getByRole('navigation', { name: 'Điều hướng chính' }));
     expect(nav.getByRole('link', { name: 'Kỹ năng' })).toBeInTheDocument();

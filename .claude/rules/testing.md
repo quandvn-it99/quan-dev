@@ -45,10 +45,28 @@
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin
     gọi thẳng (`plugin.transformIndexHtml`, `generateBundle.call(fakeContext, …)`), xem `build/seoPlugin.test.ts`.
-- E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
-  - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
-  - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
-  - chạy trên Chromium desktop và một kích thước điện thoại
+- E2E: Playwright trong `apps/<app>/e2e/` (cấu hình `apps/<app>/playwright.config.ts`, tsconfig riêng
+  `tsconfig.e2e.json`), chạy `pnpm --filter web test:e2e` (hoặc `pnpm e2e`). Chi tiết và lý do: DECISIONS (task 14).
+  - Chỉ Chromium desktop (1 project), ít test, chỉ luồng chính; phần test unit đã kiểm tra được (reveal, sao chép
+    email, `href` link ngoài) không viết lại ở e2e. E2E dành cho thứ jsdom không làm được: CSS thật (hover,
+    `animation-play-state`), cuộn, axe. Không screenshot trong test, `retries: 0` (test chập chờn phải lộ ra).
+  - Test chạy trên bản build (`pnpm exec vite build && pnpm exec vite preview`, cổng **4174**, `--strictPort`, không
+    dùng lại server có sẵn). Vitest bỏ qua `e2e/**` (`exclude` trong `vite.config.ts`) vì trùng đuôi `.spec.ts`.
+  - Phần tử đang chạy animation (dải tech): `locator.hover()`/`click()` chờ phần tử đứng yên nên treo → dùng
+    `page.mouse.move(x, y)` với toạ độ lấy từ phần tử đứng yên bên cạnh (nút Tạm dừng).
+  - Nhiều ngôn ngữ/biến thể: mỗi giá trị một `test(...)` trong vòng `for` (như `[Theory]` xUnit), không gộp bằng
+    `test.step` – một bước lỗi sẽ che các bước sau.
+  - Chữ mong đợi đọc từ `src/i18n/locales/*.json`, `src/i18n/languages.ts` (`LANGUAGE_NAMES`) và
+    `src/content/navigation.ts`, không viết cứng. Chờ profile tải
+    xong bằng `openHomePage()` (`e2e/homePage.ts`: h1 có tên trong `profile.<lang>.json`, khung xương cũng có h1).
+    ESLint tắt `no-restricted-imports` cho `e2e/` để đọc JSON nội dung.
+  - Đặt ngôn ngữ trước khi tải: `page.addInitScript` ghi `localStorage`; mỗi ngôn ngữ một page mới.
+  - Axe: tag `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `reducedMotion: 'reduce'` (phần chưa cuộn tới `opacity:
+    0.001` làm sai tương phản). Lỗi `serious`/`critical` làm test đỏ; `minor`/`moderate` thành annotation `warning`
+    (xem trong HTML report) + file `axe-<tên lần quét>.json` đính kèm. Phần chỉ có khi **không** giảm chuyển động
+    (nút Tạm dừng dải tech) quét riêng bằng `AxeBuilder.include(selector)` ở chế độ chuyển động mặc định.
+  - Cuộn mượt (`scroll-smooth`): chờ bằng `expect.poll` tới khi đỉnh section bằng `scroll-padding-top`, không đo ngay.
+  - Test không ổn định sau 2 lần sửa: dừng, `test.fixme` + lý do, ghi HANDOFF mục "Còn treo", báo người dùng.
 - Kiểm tra trên trình duyệt (pane của Claude, cấu hình `web-preview` sau khi build):
   - Pane bị ẩn hoặc cửa sổ app không trong tầm nhìn: rAF chạy ~1 frame/giây hoặc dừng hẳn, IntersectionObserver không
     báo → animation/reveal trông như "kẹt". Đo trước số frame/giây (rAF trong 1 s). Không đủ thì dùng Edge headless qua

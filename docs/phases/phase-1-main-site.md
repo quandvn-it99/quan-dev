@@ -66,8 +66,8 @@ apps/web/
     hooks/               useProfile.ts
     lib/                 cn.ts, parseYearMonth.ts, formatContentDate.ts, getExperienceDuration.ts, formatExperienceDuration.ts
     styles/index.css
-e2e/
-  home.spec.ts, language-switch.spec.ts, accessibility.spec.ts
+  e2e/               homePage.ts (openHomePage), home.spec.ts, language-switch.spec.ts, tech-marquee.spec.ts,
+                     accessibility.spec.ts (Playwright, playwright.config.ts + tsconfig.e2e.json cạnh package.json)
 ```
 
 ## Task (mỗi task = 1 nhánh = 1 PR)

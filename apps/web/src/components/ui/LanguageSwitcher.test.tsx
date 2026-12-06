@@ -4,13 +4,19 @@ import { describe, expect, it } from 'vitest';
 import { LANGUAGE_STORAGE_KEY } from '../../i18n/languages';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
+const ENGLISH_BUTTON_NAME = 'EN (English)';
+const VIETNAMESE_BUTTON_NAME = 'VI (Tiếng Việt)';
+
 describe('LanguageSwitcher', () => {
   it('shows English as selected by default', () => {
     render(<LanguageSwitcher />);
 
     expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Tiếng Việt' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: ENGLISH_BUTTON_NAME })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: VIETNAMESE_BUTTON_NAME })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
@@ -20,13 +26,13 @@ describe('LanguageSwitcher', () => {
     const user = userEvent.setup();
     render(<LanguageSwitcher />);
 
-    await user.click(screen.getByRole('button', { name: 'Tiếng Việt' }));
+    await user.click(screen.getByRole('button', { name: VIETNAMESE_BUTTON_NAME }));
 
-    expect(screen.getByRole('button', { name: 'Tiếng Việt' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: VIETNAMESE_BUTTON_NAME })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: ENGLISH_BUTTON_NAME })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
@@ -39,22 +45,26 @@ describe('LanguageSwitcher', () => {
     const user = userEvent.setup();
     render(<LanguageSwitcher />);
 
-    await user.click(screen.getByRole('button', { name: 'English' }));
+    await user.click(screen.getByRole('button', { name: ENGLISH_BUTTON_NAME }));
 
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBeNull();
   });
 
-  it('shows the language codes as visible text', () => {
+  it('shows the language codes as visible text, and each name starts with its code', () => {
     render(<LanguageSwitcher />);
 
-    expect(screen.getByText('EN')).toBeInTheDocument();
-    expect(screen.getByText('VI')).toBeInTheDocument();
+    // WCAG 2.5.3 Label in Name: what is read starts with what is seen.
+    expect(screen.getByRole('button', { name: /^EN / })).toHaveTextContent('EN');
+    expect(screen.getByRole('button', { name: /^VI / })).toHaveTextContent('VI');
   });
 
   it('marks each button with its own language for screen readers', () => {
     render(<LanguageSwitcher />);
 
-    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('lang', 'en');
-    expect(screen.getByRole('button', { name: 'Tiếng Việt' })).toHaveAttribute('lang', 'vi');
+    expect(screen.getByRole('button', { name: ENGLISH_BUTTON_NAME })).toHaveAttribute('lang', 'en');
+    expect(screen.getByRole('button', { name: VIETNAMESE_BUTTON_NAME })).toHaveAttribute(
+      'lang',
+      'vi',
+    );
   });
 });

@@ -16,16 +16,18 @@ concurrency:
   # Chỉ huỷ run cũ của PR; run trên main luôn chạy hết để mỗi commit có trạng thái rõ ràng
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Shared by every job that builds apps/web (web, e2e).
+env:
+  # Public URL baked into the bundle at build time (see apps/web/.env.example); not a secret.
+  VITE_LEARN_URL: https://learn.nhatquan.dev
+  # Site origin for canonical, Open Graph, robots.txt and sitemap.xml (build only, see apps/web/build/seoPlugin.ts).
+  VITE_SITE_URL: https://nhatquan.dev
+
 jobs:
   web:
     name: Web – lint, typecheck, test, build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      # Public URL baked into the bundle at build time (see apps/web/.env.example); not a secret.
-      VITE_LEARN_URL: https://learn.nhatquan.dev
-      # Site origin for canonical, Open Graph, robots.txt and sitemap.xml (build only, see apps/web/build/seoPlugin.ts).
-      VITE_SITE_URL: https://nhatquan.dev
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -40,28 +42,49 @@ jobs:
       - run: pnpm --filter web test
       - run: pnpm --filter web build
 
-  # TODO(test/p1-playwright-e2e): bỏ comment job e2e khi đã có Playwright,
-  # rồi thêm check "E2E – Playwright + axe" vào branch protection của main.
-  # e2e:
-  #   name: E2E – Playwright + axe
-  #   runs-on: ubuntu-latest
-  #   timeout-minutes: 10
-  #   needs: web
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #     - uses: pnpm/action-setup@v6
-  #     - uses: actions/setup-node@v7
-  #       with:
-  #         node-version: 22
-  #         cache: pnpm
-  #     - run: pnpm install --frozen-lockfile
-  #     - run: pnpm exec playwright install --with-deps chromium
-  #     - run: pnpm e2e
-  #     - uses: actions/upload-artifact@v7
-  #       if: failure()
-  #       with:
-  #         name: playwright-report
-  #         path: playwright-report/
-  #         retention-days: 7
+  # Playwright on the production build (apps/web/playwright.config.ts builds and serves it on port 4174).
+  # Required check in the protect-main ruleset: keep `name:` in sync with it.
+  e2e:
+    name: E2E – Playwright + axe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Browsers are cached per Playwright version: a new version downloads its own Chromium.
+      - name: Read Playwright version
+        id: playwright
+        # An empty version would give a cache key that never changes, so a Playwright upgrade would reuse old browsers.
+        run: |
+          version=$(pnpm --filter web exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      # Headless shell only (~126 MB): the tests never open a visible browser window.
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter web exec playwright install --with-deps --only-shell chromium
+      # System libraries (apt) are not in the cache, so they are installed on every run.
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm --filter web exec playwright install-deps chromium
+      - run: pnpm --filter web test:e2e
+      # HTML report + traces (DOM snapshots, console, network) of failed tests.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+          retention-days: 7
 
   # Phase 3: thêm job backend (dotnet build + dotnet test) tại đây
