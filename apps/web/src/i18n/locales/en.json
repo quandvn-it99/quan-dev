@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Đào Văn Nhật Quân · Software Engineer (.NET, React)",
+    "description": "Software Engineer at FPT Software in Da Nang, building websites and apps with ASP.NET Core, React, TypeScript and AI agents. See my experience and projects.",
+    "ogImageAlt": "Đào Văn Nhật Quân, Software Engineer at FPT Software"
+  },
   "languageSwitcher": {
     "label": "Language"
   },

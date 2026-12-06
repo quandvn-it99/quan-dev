@@ -3,6 +3,8 @@
 // Optional on purpose: a missing variable is a real possibility that src/lib/config.ts must handle.
 interface ImportMetaEnv {
   readonly VITE_LEARN_URL?: string;
+  /** Not read by the app: only build/seoPlugin.ts (Node) and the image tool build/og-image/ use it. */
+  readonly VITE_SITE_URL?: string;
 }
 
 interface ImportMeta {

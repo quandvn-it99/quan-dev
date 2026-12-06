@@ -4,7 +4,7 @@
 > Cập nhật bằng `/wrap-up` cuối mỗi phiên. Giữ ngắn, chỉ ghi trạng thái hiện tại.
 
 **Cập nhật:** 2026-12-05
-**Phase:** 1 – Trang chính tĩnh (xxx.com)
+**Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
 **Nhánh đang làm:** _chưa có_
 **PR đang mở:** _không_
 
@@ -31,7 +31,7 @@ _Không có_
 ## Lưu ý cho task sau
 
 - **Máy local cần `apps/web/.env.local`** (`Copy-Item apps/web/.env.example apps/web/.env.local`). Claude không đọc/ghi
-  `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.xxx.com'; pnpm --filter web build`.
+  `.env*`. Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev'; $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm (đo từng độ rộng); kinh nghiệm 2 công việc,
   4 dòng highlight; dự án 3 thẻ, 2 dòng mô tả; chứng chỉ 4 thẻ; liên hệ: nút email + sao chép + 3 link. Chứng chỉ và
   liên hệ chưa xem trên trình duyệt. Đổi nội dung thì xem lại.
@@ -62,7 +62,7 @@ _Không có_
 ## Còn treo / cần người dùng cung cấp
 
 - Thử nút "Sao chép email" trên Chrome thật (dán ra kiểm tra đúng email)
-- Tên miền thật (đang dùng `xxx.com`), nơi deploy (hosting)
+- Nơi deploy (hosting) cho `nhatquan.dev` (tên miền đã chốt 2026-12-06)
 - Thành tích nổi bật ở FPT (placeholder `[KEY ACHIEVEMENT]` / `[THÀNH TÍCH NỔI BẬT]` trong `profile.<lang>.json`)
 - File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero)
 - Ảnh chụp màn hình các dự án: **1280×720 (16:9) WebP**, đặt `apps/web/public/images/projects/<id>.webp`, điền

@@ -48,19 +48,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/6 bg-background/60 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 xl:px-8">
-        {/* Brand mark, not translated (see .claude/rules/frontend.md). Accessible name: "quan.dev". */}
+        {/* Brand mark, not translated (see .claude/rules/frontend.md). Accessible name: "nhatquan.dev". */}
         <a
           href={`#${SECTION_ID.top}`}
           onClick={handleNavigate}
           className={cn(
-            'flex min-h-11 shrink-0 items-center rounded-md font-mono text-[17px] font-medium text-foreground',
+            // text-sm only from 1024 to 1279px: with the full menu in Vietnamese the 17px logo leaves the links ~7px
+            // short and they wrap onto 2 lines (measured at 1024px).
+            'flex min-h-11 shrink-0 items-center rounded-md font-mono text-[17px] font-medium text-foreground lg:text-sm xl:text-[17px]',
             FOCUS_RING_CLASS,
           )}
         >
-          {/* One inline wrapper: direct flex children would be split into "quan .dev" by screen readers. */}
+          {/* One inline wrapper: direct flex children would be split into "nhatquan .dev" by screen readers. */}
           <span>
             <span aria-hidden="true">&lt;</span>
-            quan<span className="text-accent-teal">.dev</span>
+            nhatquan<span className="text-accent-teal">.dev</span>
             <span aria-hidden="true">&nbsp;/&gt;</span>
           </span>
         </a>

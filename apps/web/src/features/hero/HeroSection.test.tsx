@@ -87,8 +87,8 @@ describe('HeroSection', () => {
 
     const photo = screen.getByRole('img', { name: `Portrait of ${profile.hero.fullName}` });
     expect(photo).toHaveAttribute('src', '/images/avatar.webp');
-    expect(photo).toHaveAttribute('width', '800');
-    expect(photo).toHaveAttribute('height', '800');
+    expect(photo).toHaveAttribute('width', '720');
+    expect(photo).toHaveAttribute('height', '720');
     expect(photo).toHaveAttribute('fetchpriority', 'high');
     expect(photo).not.toHaveAttribute('loading', 'lazy');
   });

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Image tool – og-image.jpg and icons</title>
+    <style>
+      body {
+        margin: 24px;
+        background: #1d232b;
+        color: #e6e8eb;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      section {
+        margin-block: 24px;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        outline: 1px dashed #a9b1ba;
+      }
+      a {
+        color: #5eead4;
+      }
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: end;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>og-image.jpg and app icons</h1>
+    <p>See README.md in this folder. Files go to <code>apps/web/public/</code>.</p>
+    <label>
+      Site URL shown on the image (default: VITE_SITE_URL)
+      <input id="site-url" size="40" />
+    </label>
+    <button id="save" type="button">Save all to apps/web/public/</button>
+    <p id="status" role="status"></p>
+
+    <section>
+      <h2>og-image.jpg (1200×630)</h2>
+      <canvas data-file="og-image.jpg"></canvas>
+      <a data-file="og-image.jpg">Download</a>
+    </section>
+
+    <section class="icons">
+      <div>
+        <h2>apple-touch-icon.png (180)</h2>
+        <canvas data-file="apple-touch-icon.png"></canvas>
+        <a data-file="apple-touch-icon.png">Download</a>
+      </div>
+      <div>
+        <h2>icon-192.png</h2>
+        <canvas data-file="icon-192.png"></canvas>
+        <a data-file="icon-192.png">Download</a>
+      </div>
+      <div>
+        <h2>icon-512.png</h2>
+        <canvas data-file="icon-512.png"></canvas>
+        <a data-file="icon-512.png">Download</a>
+      </div>
+    </section>
+
+    <script type="module" src="./drawImages.ts"></script>
+  </body>
+</html>

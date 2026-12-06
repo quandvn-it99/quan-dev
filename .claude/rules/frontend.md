@@ -107,16 +107,28 @@ src/
     điều khiển đi kèm.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
-  - Ngoại lệ: logo thương hiệu `<quan.dev />` trong `components/layout/Header.tsx` – không dịch.
+  - Ngoại lệ: logo thương hiệu `<nhatquan.dev />` trong `components/layout/Header.tsx` – không dịch.
   - Ngoại lệ: tên thương hiệu của link mạng xã hội (`LinkedIn`, `GitHub`, `Facebook`) trong
     `features/contact/contactLinks.ts` – không dịch.
   - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
     không có profile để đọc `displayName`. Mọi trạng thái khác lấy tên qua `useProfile()`.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
-  - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage + cập nhật `<html lang>`), không gọi thẳng `i18n.changeLanguage`.
+  - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage; handler `languageChanged` gọi
+    `applyDocumentMeta()` trong `documentMeta.ts` để đổi `<html lang>`, `document.title` và meta description), không
+    gọi thẳng `i18n.changeLanguage`.
 - Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu) và lúc tải trang (`config.ts`). Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).
   - Claude không đọc/ghi được mọi file `.env*`, kể cả `.env.example` (quy tắc deny trong `.claude/settings.json`): biến mới thì đưa nội dung dòng cần thêm để người dùng tự sửa, không tìm cách khác để ghi.
-  - `vite.config.ts` chạy trong Node: chỉ import file không dùng `import.meta.env`/DOM, và viết đủ đuôi `.ts` (`./src/lib/parseLearnUrl.ts`).
+  - `vite.config.ts` và `build/*.ts` chạy trong Node: chỉ import file không dùng `import.meta.env`/DOM, và viết đủ
+    đuôi `.ts` (`./src/lib/parseEnvUrl.ts`). URL kiểm tra bằng `parseEnvUrl('<TÊN_BIẾN>', …)` (thêm tên vào
+    `UrlVariableName`).
+  - Biến chỉ dùng lúc build (`VITE_SITE_URL`: canonical, Open Graph, sitemap) không đi qua `config.ts`: kiểm tra trong
+    `vite.config.ts` + trong plugin dùng nó; vẫn thêm vào `.env.example`, `env.d.ts` (comment "không đọc trong app"), CI.
+- SEO / `<head>`: thẻ meta sinh lúc build bằng `build/seoPlugin.ts` (hàm thuần ở `build/seoDocuments.ts`), không viết
+  tay trong `index.html`. Chữ ở nhóm `meta` của i18n; `src/i18n/documentMeta.ts` đổi `lang`, title, description khi
+  đổi ngôn ngữ. Ảnh xem trước là `public/og-image.jpg` (1200×630, JPEG vì có ảnh chụp;
+  tên file ở `build/og-image/imageFiles.ts`). Đổi tên/chức danh/avatar/tên miền/favicon thì vẽ lại ảnh OG và icon PNG
+  bằng `build/og-image/` (README trong đó).
+  - Comment trong file SVG/XML không được chứa `--` (ảnh không giải mã được).
 - Ngôn ngữ chọn được lưu localStorage. Thứ tự ưu tiên khi tải trang: **localStorage > mặc định `en`** (không tự nhận theo ngôn ngữ trình duyệt). Tiếng Việt chọn bằng nút cờ. Lý do: `docs/DECISIONS.md`.
 
 ## Accessibility và hiệu năng

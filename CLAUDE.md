@@ -7,7 +7,7 @@ Chủ dự án là developer .NET, đang học React/TypeScript: **khi làm xong
 
 @docs/HANDOFF.md
 
-- Giai đoạn đang làm: **Phase 1 – Trang chính tĩnh (xxx.com)**
+- Giai đoạn đang làm: **Phase 1 – Trang chính tĩnh (nhatquan.dev)**
 - Kế hoạch chi tiết từng phase: `docs/ROADMAP.md` và `docs/phases/`
 - Quyết định kiến trúc đã chốt: `docs/DECISIONS.md` (đọc trước khi đề xuất đổi công nghệ)
 
@@ -15,10 +15,10 @@ Chủ dự án là developer .NET, đang học React/TypeScript: **khi làm xong
 
 | Phase | Subdomain | Thư mục | Nội dung |
 |---|---|---|---|
-| 1 | xxx.com | `apps/web` | Trang profile/CV tĩnh, song ngữ VI/EN |
-| 2 | learn.xxx.com | `apps/learn` | Trang luyện tiếng Anh (frontend) |
-| 3 | learn-api.xxx.com | `backend/` | ASP.NET 10 Web API + SQL Server cho Phase 2 |
-| 4 | admin.xxx.com | `apps/admin` + `backend/` | Trang quản trị + Admin API |
+| 1 | nhatquan.dev | `apps/web` | Trang profile/CV tĩnh, song ngữ VI/EN |
+| 2 | learn.nhatquan.dev | `apps/learn` | Trang luyện tiếng Anh (frontend) |
+| 3 | learn-api.nhatquan.dev | `backend/` | ASP.NET 10 Web API + SQL Server cho Phase 2 |
+| 4 | admin.nhatquan.dev | `apps/admin` + `backend/` | Trang quản trị + Admin API |
 
 Chỉ làm việc trong phạm vi phase hiện tại. Không tạo trước thư mục của phase sau.
 
@@ -33,9 +33,9 @@ Chỉ làm việc trong phạm vi phase hiện tại. Không tạo trước thư
 ## Cấu trúc thư mục
 
 ```
-apps/web/          Phase 1 – xxx.com
-apps/learn/        Phase 2 – learn.xxx.com
-apps/admin/        Phase 4 – admin.xxx.com
+apps/web/          Phase 1 – nhatquan.dev
+apps/learn/        Phase 2 – learn.nhatquan.dev
+apps/admin/        Phase 4 – admin.nhatquan.dev
 packages/          Code dùng chung giữa các app (chỉ tạo khi thật sự có 2 app cần)
 backend/           Phase 3–4 – solution ASP.NET
 e2e/               Playwright tests

@@ -99,6 +99,18 @@ export default defineConfig([
   },
 
   {
+    // Build-time code (SEO tags, social preview image) reads the English content directly: crawlers and link
+    // previews do not run JavaScript, so the text must be in index.html / the PNG before the page loads.
+    // Nothing in src/ imports from build/, so this does not open a way around useProfile() in the app.
+    // This turns off the whole rule for build/, not only the content/data pattern: a pattern added to
+    // no-restricted-imports later is NOT checked in build/ unless it is repeated here.
+    files: ['build/**/*.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
+
+  {
     // Module augmentation (e.g. src/i18n/i18next.d.ts) only works with `interface`.
     files: ['**/*.d.ts'],
     rules: {

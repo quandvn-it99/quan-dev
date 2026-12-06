@@ -16,7 +16,7 @@ backend/
     QuanDev.Domain/          Entity, enum, quy tắc nghiệp vụ thuần (không phụ thuộc gì)
     QuanDev.Application/     Service, DTO, interface, validation
     QuanDev.Infrastructure/  EF Core DbContext, migration, repository, dịch vụ ngoài
-    QuanDev.LearnApi/        Host cho learn-api.xxx.com (Phase 3)
+    QuanDev.LearnApi/        Host cho learn-api.nhatquan.dev (Phase 3)
     QuanDev.AdminApi/        Host cho admin API (Phase 4)
   tests/
     QuanDev.UnitTests/

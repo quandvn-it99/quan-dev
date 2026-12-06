@@ -2,7 +2,7 @@
 
 Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong
 
-## Phase 1 – Trang chính tĩnh (xxx.com) 🟦
+## Phase 1 – Trang chính tĩnh (nhatquan.dev) 🟦
 
 Chi tiết: `docs/phases/phase-1-main-site.md`
 
@@ -11,7 +11,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Branch protection cho `main`: bắt buộc CI xanh, không bắt buộc approve (ruleset `protect-main`, repo public)
 - [x] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu (PR #5; font tự host bằng `@fontsource`)
 - [x] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en` (PR #8)
-- [x] Header dính + menu + link "Luyện tiếng Anh" (learn.xxx.com) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px)
+- [x] Header dính + menu + link "Luyện tiếng Anh" (learn.nhatquan.dev) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px)
 - [x] Lớp dữ liệu nội dung CV: `profile.<lang>.json` + `getProfile` + `ProfileProvider`/`useProfile`, dữ liệu thật, không số điện thoại (PR #12)
 - [x] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA (PR #14; nút "Tải CV" ẩn tới khi có file PDF)
 - [x] Nền toàn trang: 3 đốm sáng trôi chậm + lưới chấm (PR #14, kéo từ task 12 lên)
@@ -24,20 +24,20 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Không render `<ul>` rỗng cho projects, experience, skills (PR #29; thẻ học vấn/ngoại ngữ rỗng ẩn cả thẻ, dải tech ẩn khi rỗng)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)
 - [ ] Responsive (375px → 1440px)
-- [ ] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml`
+- [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
 - [ ] Vitest + Testing Library cho component chính
 - [ ] Playwright e2e + axe accessibility (bật job e2e trong CI)
 - [ ] Lighthouse ≥ 90 cả 4 mục
-- [ ] Deploy xxx.com
+- [ ] Deploy nhatquan.dev
 
-## Phase 2 – Luyện tiếng Anh (learn.xxx.com) ⬜
+## Phase 2 – Luyện tiếng Anh (learn.nhatquan.dev) ⬜
 
 - [ ] Chốt tính năng (từ vựng, flashcard, quiz, theo dõi tiến độ…)
 - [ ] Tách code dùng chung sang `packages/ui` nếu cần
 - [ ] `apps/learn` chạy với dữ liệu mẫu (mock) trước khi có API
 
-## Phase 3 – Backend (learn-api.xxx.com) ⬜
+## Phase 3 – Backend (learn-api.nhatquan.dev) ⬜
 
 - [ ] Solution ASP.NET 10 theo `.claude/rules/backend.md`
 - [ ] EF Core + SQL Server, migration đầu tiên
@@ -46,7 +46,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] Nối `apps/learn` vào API thật
 - [ ] CI cho backend, deploy
 
-## Phase 4 – Admin (admin.xxx.com) ⬜
+## Phase 4 – Admin (admin.nhatquan.dev) ⬜
 
 - [ ] Xác thực + phân quyền admin
 - [ ] Admin API
