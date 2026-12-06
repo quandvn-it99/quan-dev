@@ -48,7 +48,7 @@ Mỗi mục: ngày · quyết định · lý do · phương án đã loại. Mu�
 ## 2026-12-04 · Repo public + ruleset `protect-main` cho `main`
 
 - **Lý do:** GitHub Free chỉ cho bật branch protection/ruleset với repo public. Đây là CV online nên code public cũng là một phần portfolio; repo không chứa secret (quy tắc cấm commit `.env`, connection string thật vẫn giữ nguyên). Dùng ruleset (cách GitHub khuyên dùng) thay cho branch protection kiểu cũ.
-- **Luật:** cấm xoá `main`; bắt buộc PR với 0 approval (tác giả không tự approve được) và chỉ cho squash merge (khớp `/git-merge`); bắt buộc check `Web – lint, typecheck, test, build`; cấm force push; không ai được bypass.
+- **Luật:** cấm xoá `main`; bắt buộc PR với 0 approval (tác giả không tự approve được) và chỉ cho squash merge (khớp `/git-merge`); bắt buộc check `Web – lint, typecheck, test, build` và `E2E – Playwright + axe` (check e2e thêm ngày 2026-12-06, task 14); cấm force push; không ai được bypass.
 - **Đã loại:** giữ private + GitHub Pro (tốn phí cho dự án cá nhân); giữ private không bảo vệ `main` (CI đỏ vẫn merge được).
 - **Xem lại khi:** thêm check bắt buộc mới (e2e ở task 14, backend ở Phase 3) → thêm vào ruleset.
 
@@ -702,6 +702,6 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   `Header.test.tsx` đã kiểm tra `href` (lấy từ `VITE_LEARN_URL` qua `test.env`), `target="_blank"` và `rel`; e2e chỉ
   thêm được việc mở tab mới tới tên miền ngoài (learn.nhatquan.dev chưa có, test sẽ phụ thuộc mạng).
 - **Xem lại khi:**
-  - Job e2e chạy xanh lần đầu trên PR → người dùng thêm check `E2E – Playwright + axe` vào ruleset `protect-main`
-    (chưa làm; cập nhật mục ruleset ở trên khi xong).
+  - Check `E2E – Playwright + axe` đã thêm vào ruleset `protect-main` ngày 2026-12-06 (sau lần chạy xanh đầu tiên
+    trên PR #35).
   - Thêm trang/route hoặc app thứ hai có e2e → cân nhắc nhiều project hoặc kích thước điện thoại.

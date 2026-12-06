@@ -41,7 +41,7 @@
 ## CI (GitHub Actions)
 
 - Cấu hình CI chỉ có ở `.github/workflows/ci.yml`; không tạo bản mẫu song song trong `docs/`.
-- `main` được bảo vệ bằng ruleset `protect-main` trên GitHub. Check bắt buộc khớp với `name:` của job (hiện tại: `Web – lint, typecheck, test, build`; `E2E – Playwright + axe` đã có job, chờ người dùng thêm vào ruleset). Đổi tên job hoặc thêm job bắt buộc (backend) thì nhắc người dùng cập nhật ruleset.
+- `main` được bảo vệ bằng ruleset `protect-main` trên GitHub. Check bắt buộc khớp với `name:` của job (hiện tại: `Web – lint, typecheck, test, build`, `E2E – Playwright + axe`). Đổi tên job hoặc thêm job bắt buộc (backend) thì nhắc người dùng cập nhật ruleset.
   - Claude **không tự sửa ruleset**: ghi rõ đường dẫn (Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add checks) và chờ người dùng xác nhận. GitHub chỉ cho chọn check đã chạy ít nhất một lần.
 - Nâng version action hoặc dùng action mới: lấy bản major mới nhất từ release trên GitHub **và kiểm chứng bản "Latest" trên trang GitHub Marketplace của action** (không chỉ dựa vào plan/trí nhớ), đọc release notes các bản major bị nhảy qua trước khi sửa. Ghi phiên bản đã kiểm chứng vào DECISIONS.
 - Đẩy nhánh để chạy CI chỉ khi đã xanh cục bộ (format, lint, typecheck, test, e2e nếu có) và qua `/git-commit`; không push nhiều lần để thử CI.

@@ -32,7 +32,7 @@ _Không có._
   cũng build bằng file này). Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev';
   $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`. Đo Lighthouse/xem bản build trên `web-preview`
   thì build với `VITE_SITE_URL=http://localhost:4173`.
-- **Lighthouse mobile** (DECISIONS, task 12b): mô phỏng trung vị 99, CLS 0. Throttling thật Performance ~69, LCP
+- **Lighthouse mobile** (DECISIONS, task 12b): mô phỏng trung vị 99, CLS 0. Throttling thật (`--throttling-method=devtools`) Performance ~69, LCP
   ~5.2 s: LCP chờ chunk chính → `profile.en` → hero. Trước deploy cân nhắc `modulepreload` chunk profile ngôn ngữ mặc
   định. Máy bận làm TBT tăng (xem `benchmarkIndex`).
 - **Ảnh OG / icon:** đổi tên, chức danh, tech, avatar, tên miền hoặc favicon thì vẽ lại bằng
@@ -60,15 +60,11 @@ _Không có._
 
 ## Việc tiếp theo
 
-1. Người dùng thêm check `E2E – Playwright + axe` vào ruleset `protect-main` → ghi vào DECISIONS (mục ruleset) và
-   `.claude/rules/git.md` (danh sách check bắt buộc)
-2. Task 15: deploy (`chore/p1-deploy`) – cần người dùng chốt hosting
-3. Trước/sau deploy: `modulepreload` chunk profile nếu LCP thật cao; đo lại Lighthouse trên tên miền thật
+1. Task 15: deploy (`chore/p1-deploy`) – cần người dùng chốt hosting
+2. Trước/sau deploy: `modulepreload` chunk profile nếu LCP thật cao; đo lại Lighthouse trên tên miền thật
 
 ## Còn treo / cần người dùng cung cấp
 
-- Cập nhật ruleset `protect-main`: Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add
-  checks → `E2E – Playwright + axe` → Save changes. Chưa thêm thì merge không chờ job e2e.
 - Nơi deploy (hosting) cho `nhatquan.dev`. Sau deploy: Facebook Sharing Debugger / LinkedIn Post Inspector, đo lại
   Lighthouse trên tên miền thật.
 - Thử nút "Sao chép email" trên Chrome thật (dán ra kiểm tra đúng email)

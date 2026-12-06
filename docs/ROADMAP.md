@@ -26,8 +26,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] Responsive (375px → 1440px)
 - [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (PR #31, task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
-- [ ] Vitest + Testing Library cho component chính
-- [x] Playwright e2e + axe accessibility (PR #35, task 14; 8 test Chromium trên bản build, axe chặn `serious`/`critical`, job `E2E – Playwright + axe` trong CI – chờ người dùng thêm vào ruleset)
+- [x] Vitest + Testing Library cho component chính (làm cùng từng task: 17 file test component cho mọi section, header, footer, `Section`, `App`; 36 file / 279 test lúc PR #35)
+- [x] Playwright e2e + axe accessibility (PR #35, task 14; 8 test Chromium trên bản build, axe chặn `serious`/`critical`, job `E2E – Playwright + axe` trong CI)
 - [ ] Lighthouse ≥ 90 cả 4 mục
 - [ ] Deploy nhatquan.dev
 
