@@ -133,6 +133,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** biến `VITE_*` được Vite chép thẳng vào bundle lúc build, khác `appsettings.json` đọc lúc chạy; nếu chỉ kiểm tra lúc tải trang thì nơi deploy quên đặt biến vẫn build thành công và trang trắng (`/review` phát hiện). Kiểm tra lúc build giống `ValidateOnStart()` bên ASP.NET. URL không phải secret nhưng repo giữ quy tắc chặt cho `.env*` (gitignore, Claude không đọc/ghi), nên không commit `.env.development`/`.env.production`.
 - **Kèm theo:** `vite.config.ts` import `./src/lib/parseLearnUrl.ts` có đuôi file (`allowImportingTsExtensions` trong `tsconfig.node.json`) vì cách nạp cấu hình `native` sắp thành mặc định của Vite không hỗ trợ import thiếu đuôi.
 - **Đã loại:** commit `.env.development`/`.env.production` như `appsettings.{Env}.json` (phải nới quy tắc `.env*` trong `.gitignore` và CLAUDE.md); hằng số trong code; giá trị dự phòng khi thiếu biến (che lỗi cấu hình).
+- **Bổ sung 2026-12-06 (task 15):** `VITE_LEARN_URL` thành **tuỳ chọn** – trống/thiếu thì ẩn link, không còn làm
+  build dừng (giá trị có đặt mà sai vẫn làm build dừng). Xem mục "`VITE_LEARN_URL` tuỳ chọn" bên dưới.
 
 ## 2026-12-05 · Header: hamburger dưới 1024px, menu mobile render có điều kiện, `scroll-padding` trên `html`
 
@@ -710,3 +712,45 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     đói CPU; mỗi lần chạy lại 8/8): người dùng chốt **giữ nguyên test**, không nới timeout, không thêm `retries`.
     Lặp lại → đọc `test-results/` trước khi chạy lại (chi tiết: HANDOFF "Còn treo"). Nếu xảy ra cả trên CI → cân
     nhắc giảm `workers`.
+
+## 2026-12-06 · `VITE_LEARN_URL` tuỳ chọn: trống thì ẩn link "Practice English" (task 15)
+
+- **Quyết định:** `learn.nhatquan.dev` chưa có bản ghi DNS tới Phase 2, nên bản production để `VITE_LEARN_URL`
+  **trống** và Header không render mục `<li>` của link (cả menu desktop lẫn mobile).
+  - `parseOptionalEnvUrl` (`src/lib/parseEnvUrl.ts`): thiếu hoặc chỉ có khoảng trắng → `null`; có giá trị thì kiểm tra
+    như `parseEnvUrl` (URL tuyệt đối `http(s)`, sai thì báo lỗi). Dùng ở `vite.config.ts` (lúc build) và
+    `src/lib/config.ts` (`LEARN_URL: string | null`).
+  - Test: `Header.test.tsx` đổi `LEARN_URL` qua `vi.mock` có getter (giá trị đọc mỗi lần render); `config.test.ts`
+    kiểm tra biến trống → `null` bằng `vi.stubEnv` + `vi.resetModules()`.
+  - CI vẫn đặt `VITE_LEARN_URL` để test unit/e2e chạy cả trường hợp có link. Chỉ Cloudflare Pages để trống.
+  - Phase 2: đặt `VITE_LEARN_URL=https://learn.nhatquan.dev` trên Cloudflare rồi build lại, không sửa code.
+- **Lý do:** không có DNS thì người bấm gặp lỗi "không tìm thấy trang web", tệ hơn trang 404. Ẩn bằng biến môi
+  trường thay vì cờ trong code: bật lại chỉ cần đổi cấu hình hosting. Vẫn kiểm tra giá trị đã đặt để lỗi gõ sai không
+  âm thầm ẩn link.
+- **Đã loại:** giữ link và chấp nhận lỗi tới Phase 2; hằng số bật/tắt trong code (phải sửa code + PR để bật lại);
+  trỏ tạm link về trang khác (người dùng chọn ẩn).
+
+## 2026-12-06 · Hosting: Cloudflare Pages, tự build từ `main` (task 15)
+
+- **Quyết định:**
+  - Cloudflare Pages nối Git, nhánh production `main`. **Branch control: preview = None** (không build nhánh khác/PR).
+  - Build command: `pnpm install --frozen-lockfile && pnpm --filter web build`. Output: `apps/web/dist`. Root
+    directory: gốc repo. Framework preset: None.
+  - Biến môi trường (Production): `VITE_SITE_URL=https://nhatquan.dev`, **không tạo** `VITE_LEARN_URL` (mục trên; trên Pages không có `.env.local` nên thiếu biến = ẩn link),
+    `NODE_VERSION=22`, `PNPM_VERSION=12.26.0` (khớp `packageManager`), `SKIP_DEPENDENCY_INSTALL=1`.
+    - Đã kiểm chứng trên trang Build image của Cloudflare (sửa ngày 2026-11-28): build image v3 mặc định Node 22.x
+      nhưng **pnpm 10.11.1**; v3 không đọc phiên bản pnpm từ `pnpm-lock.yaml` hay `engines`, trang không nói gì về
+      `packageManager` → phải đặt `PNPM_VERSION`. `SKIP_DEPENDENCY_INSTALL=1` tắt bước cài tự động để chỉ chạy
+      `pnpm install --frozen-lockfile` của build command (lockfile lệch thì build dừng, giống CI).
+  - Tên miền: `nhatquan.dev` gắn qua Custom domains của project (DNS cùng tài khoản Cloudflare, Cloudflare tự tạo bản
+    ghi). Không đụng `learn.` hay subdomain khác. Không bật Web Analytics/tracking.
+  - CI (GitHub Actions) vẫn là cổng chặn: `main` chỉ nhận PR đã xanh (ruleset `protect-main`), Cloudflare build độc lập
+    sau khi merge.
+- **Lý do:** trang tĩnh (Vite build), DNS đã ở Cloudflare (free) nên gắn tên miền + HTTPS không cần cấu hình thêm; CDN
+  sẵn; build từ `main` khớp quy trình PR. Preview = None: repo public, PR đã có CI, không cần URL preview công khai.
+- **Đã loại:** GitHub Actions tự deploy bằng `wrangler` (thêm secret API token, thêm job); Workers static assets
+  (người dùng chọn Pages); build preview cho mọi nhánh.
+- **Chưa xử lý (ghi lại, ngoài phạm vi task 15):** không có `404.html` nên Pages trả `index.html` mã 200 cho mọi đường
+  dẫn lạ; `<project>.pages.dev` (production) có thể không có `noindex` – canonical trỏ về `nhatquan.dev`.
+- **Xem lại khi:** Phase 2 (`VITE_LEARN_URL`, project/tên miền `learn.` riêng); đổi `packageManager` thì đổi
+  `PNPM_VERSION`; đo Lighthouse trên tên miền thật sau deploy.

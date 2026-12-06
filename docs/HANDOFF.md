@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-06
 **Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
-**Nhánh đang làm:** _không_ (bắt đầu task 15 từ `main`)
+**Nhánh đang làm:** `chore/p1-deploy` (task 15)
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -27,12 +27,19 @@
 
 ## Đang dở
 
-_Không có._
+- Task 15 deploy (`chore/p1-deploy`): hosting chốt **Cloudflare Pages** (DECISIONS "Hosting: Cloudflare Pages").
+  - Trong repo (xong, PR của nhánh này): `VITE_LEARN_URL` tuỳ chọn (`parseOptionalEnvUrl`), trống thì Header ẩn link
+    "Practice English" cả desktop lẫn mobile; tài liệu + comment `ci.yml`.
+  - Sau khi PR merge, người dùng: tạo project Pages (preview = None, biến môi trường theo DECISIONS, **không tạo**
+    `VITE_LEARN_URL`), gắn `nhatquan.dev`. Xem log build lần đầu: đúng Node 22 và pnpm 12.26.0.
+  - Sau deploy, Claude: Lighthouse mobile trên `https://nhatquan.dev` (3 lần, trung vị, so với DECISIONS 12b),
+    `robots.txt`/`sitemap.xml`, canonical/`og:url`, `og-image.jpg`, `http` → `https`, link learn không hiện. Người
+    dùng: Facebook Sharing Debugger, LinkedIn Post Inspector. Ghi kết quả vào DECISIONS, tick ROADMAP.
 
 ## Lưu ý cho task sau
 
-- **Máy local cần `apps/web/.env.local`** có `VITE_LEARN_URL` và `VITE_SITE_URL` (Claude không đọc/ghi `.env*`; cả e2e
-  cũng build bằng file này). Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev';
+- **Máy local cần `apps/web/.env.local`** có `VITE_SITE_URL` (bắt buộc) và `VITE_LEARN_URL` (tuỳ chọn: trống thì ẩn
+  link learn, giống production tới Phase 2) (Claude không đọc/ghi `.env*`; cả e2e cũng build bằng file này). Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev';
   $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`. Đo Lighthouse/xem bản build trên `web-preview`
   thì build với `VITE_SITE_URL=http://localhost:4173`.
 - **Lighthouse mobile** (DECISIONS, task 12b): mô phỏng trung vị 99, CLS 0. Throttling thật
@@ -63,13 +70,16 @@ _Không có._
 
 ## Việc tiếp theo
 
-1. Task 15: deploy (`chore/p1-deploy`) – cần người dùng chốt hosting
-2. Trước/sau deploy: `modulepreload` chunk profile nếu LCP thật cao; đo lại Lighthouse trên tên miền thật
+1. Task 15: `/git-commit` → merge → người dùng tạo project Cloudflare Pages + gắn tên miền → kiểm tra sau deploy
+   (mục "Đang dở")
+2. Sau đo: `modulepreload` chunk profile (nhánh riêng) nếu LCP thật cao
 
 ## Còn treo / cần người dùng cung cấp
 
-- Nơi deploy (hosting) cho `nhatquan.dev`. Sau deploy: Facebook Sharing Debugger / LinkedIn Post Inspector, đo lại
-  Lighthouse trên tên miền thật.
+- Bước Cloudflare (tạo project, gắn `nhatquan.dev`) và báo lại khi trang đã lên. Sau deploy: Facebook Sharing
+  Debugger / LinkedIn Post Inspector (người dùng thao tác).
+- Ghi lại, chưa làm: không có `404.html` (Pages trả `index.html` mã 200 cho đường dẫn lạ); `<project>.pages.dev`
+  production có thể bị index (canonical vẫn trỏ `nhatquan.dev`).
 - Thử nút "Sao chép email" trên Chrome thật (dán ra kiểm tra đúng email)
 - Thành tích nổi bật ở FPT (placeholder `[KEY ACHIEVEMENT]` / `[THÀNH TÍCH NỔI BẬT]` trong `profile.<lang>.json`)
 - File CV PDF (khi có: đặt `public/`, điền `hero.cvUrl`, sửa khung xương hero)

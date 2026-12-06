@@ -4,16 +4,17 @@ import { defineConfig, loadEnv } from 'vite';
 import { configDefaults } from 'vitest/config';
 import { imageToolPlugin } from './build/imageToolPlugin.ts';
 import { seoPlugin } from './build/seoPlugin.ts';
-import { parseEnvUrl, parseSiteUrl } from './src/lib/parseEnvUrl.ts';
+import { parseOptionalEnvUrl, parseSiteUrl } from './src/lib/parseEnvUrl.ts';
 
 export default defineConfig(({ command, mode }) => {
   // loadEnv reads .env files in this folder plus VITE_* variables from the build environment (CI, hosting).
   const env = loadEnv(mode, import.meta.dirname, 'VITE_');
 
   if (command === 'build') {
-    // Vite bakes VITE_* into the bundle, so a missing value would only show up as a blank page in the browser.
+    // Vite bakes VITE_* into the bundle, so a wrong value would only show up as a blank page in the browser.
     // Check here so `vite build` fails instead (like ValidateOnStart() for options in ASP.NET).
-    parseEnvUrl('VITE_LEARN_URL', env.VITE_LEARN_URL);
+    // VITE_LEARN_URL may be empty (link hidden until Phase 2), but a value that is set must be a valid URL.
+    parseOptionalEnvUrl('VITE_LEARN_URL', env.VITE_LEARN_URL);
     parseSiteUrl(env.VITE_SITE_URL);
   }
 

@@ -129,7 +129,7 @@ src/
   - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage; handler `languageChanged` gọi
     `applyDocumentMeta()` trong `documentMeta.ts` để đổi `<html lang>`, `document.title` và meta description), không
     gọi thẳng `i18n.changeLanguage`.
-- Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu) và lúc tải trang (`config.ts`). Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).
+- Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu (biến bắt buộc) hoặc sai) và lúc tải trang (`config.ts`). Biến bật/tắt tính năng (`VITE_LEARN_URL`) dùng `parseOptionalEnvUrl`: trống → `null`, component không render phần đó; có giá trị mà sai vẫn làm build hỏng. Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).
   - Claude không đọc/ghi được mọi file `.env*`, kể cả `.env.example` (quy tắc deny trong `.claude/settings.json`): biến mới thì đưa nội dung dòng cần thêm để người dùng tự sửa, không tìm cách khác để ghi.
   - `vite.config.ts` và `build/*.ts` chạy trong Node: chỉ import file không dùng `import.meta.env`/DOM, và viết đủ
     đuôi `.ts` (`./src/lib/parseEnvUrl.ts`). URL kiểm tra bằng `parseEnvUrl('<TÊN_BIẾN>', …)` (thêm tên vào

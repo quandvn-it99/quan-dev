@@ -11,7 +11,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Branch protection cho `main`: bắt buộc CI xanh, không bắt buộc approve (ruleset `protect-main`, repo public)
 - [x] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu (PR #5; font tự host bằng `@fontsource`)
 - [x] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en` (PR #8)
-- [x] Header dính + menu + link "Luyện tiếng Anh" (learn.nhatquan.dev) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px)
+- [x] Header dính + menu + link "Luyện tiếng Anh" (learn.nhatquan.dev) (PR #10; URL qua `VITE_LEARN_URL`, hamburger dưới 1024px; task 15: biến trống thì ẩn link, production ẩn tới Phase 2)
 - [x] Lớp dữ liệu nội dung CV: `profile.<lang>.json` + `getProfile` + `ProfileProvider`/`useProfile`, dữ liệu thật, không số điện thoại (PR #12)
 - [x] Hero: ảnh đại diện viền xoay, giới thiệu, nút CTA (PR #14; nút "Tải CV" ẩn tới khi có file PDF; quầng sáng tĩnh + vòng sáng xoay không dùng blur ở PR #38)
 - [x] Nền toàn trang: 3 đốm sáng trôi chậm + lưới chấm (PR #14, kéo từ task 12 lên)
@@ -29,7 +29,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Vitest + Testing Library cho component chính (làm cùng từng task: 17 file test component cho mọi section, header, footer, `Section`, `App`; 36 file / 279 test lúc PR #35)
 - [x] Playwright e2e + axe accessibility (PR #35, task 14; 8 test Chromium trên bản build, axe chặn `serious`/`critical`, job `E2E – Playwright + axe` trong CI)
 - [ ] Lighthouse ≥ 90 cả 4 mục
-- [ ] Deploy nhatquan.dev
+- [ ] Deploy nhatquan.dev (task 15: Cloudflare Pages tự build từ `main`, cấu hình trong DECISIONS "Hosting"; chờ tạo project, gắn tên miền và kiểm tra sau deploy)
 
 ## Phase 2 – Luyện tiếng Anh (learn.nhatquan.dev) ⬜
 

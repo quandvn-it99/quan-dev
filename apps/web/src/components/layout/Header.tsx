@@ -143,23 +143,26 @@ function NavLinks({ layout, onNavigate }: NavLinksProps) {
           </a>
         </li>
       ))}
-      <li className={cn(isColumn ? 'mt-2' : 'ml-1')}>
-        <a
-          href={LEARN_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onNavigate}
-          className={cn(
-            'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-accent-amber/35 bg-accent-amber/8 px-3.5 text-[15px] text-accent-amber transition-colors hover:bg-accent-amber/15',
-            FOCUS_RING_CLASS,
-          )}
-        >
-          {t('nav.practiceEnglish')}
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
-          {/* The space text node keeps the accessible name readable: "Practice English (opens in a new tab)". */}{' '}
-          <span className="sr-only">{t('nav.opensInNewTab')}</span>
-        </a>
-      </li>
+      {/* No URL (VITE_LEARN_URL empty until Phase 2): no link at all, rather than one to a domain that does not exist. */}
+      {LEARN_URL !== null && (
+        <li className={cn(isColumn ? 'mt-2' : 'ml-1')}>
+          <a
+            href={LEARN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onNavigate}
+            className={cn(
+              'inline-flex min-h-11 items-center gap-1.5 rounded-full border border-accent-amber/35 bg-accent-amber/8 px-3.5 text-[15px] text-accent-amber transition-colors hover:bg-accent-amber/15',
+              FOCUS_RING_CLASS,
+            )}
+          >
+            {t('nav.practiceEnglish')}
+            <ArrowUpRight aria-hidden="true" className="size-3.5" />
+            {/* The space text node keeps the accessible name readable: "Practice English (opens in a new tab)". */}{' '}
+            <span className="sr-only">{t('nav.opensInNewTab')}</span>
+          </a>
+        </li>
+      )}
       <li className={cn(isColumn ? 'mt-2' : 'ml-1')}>
         <a
           href={`#${SECTION_ID.contact}`}

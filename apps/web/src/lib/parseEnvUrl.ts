@@ -26,6 +26,18 @@ export function parseEnvUrl(variableName: UrlVariableName, value: unknown): stri
 }
 
 /**
+ * Like parseEnvUrl, but a missing or blank value means "feature off" and returns null.
+ * A value that is set must still be a valid http(s) URL: a typo fails the build instead of hiding the feature.
+ */
+export function parseOptionalEnvUrl(variableName: UrlVariableName, value: unknown): string | null {
+  if (value === undefined || (typeof value === 'string' && value.trim() === '')) {
+    return null;
+  }
+
+  return parseEnvUrl(variableName, value);
+}
+
+/**
  * The public address of this site (canonical, og:url, og:image, sitemap). Only an origin is accepted,
  * so the result always ends with "/" and paths can be appended without a double slash.
  */
