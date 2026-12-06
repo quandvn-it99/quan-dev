@@ -29,7 +29,8 @@ Viết lại toàn bộ theo mẫu sẵn trong file (giữ ngắn, tối đa ~60
 
 ## 3. Cập nhật `docs/ROADMAP.md`
 
-Tick `- [x]` các task đã xong (đã merge hoặc đã code xong trên nhánh, ghi rõ).
+Tick `- [x]` các task đã xong (đã merge hoặc đã code xong trên nhánh, ghi rõ). Tick cả trong
+`docs/phases/phase-<n>-*.md` (danh sách task: thêm `(PR #…, xong)`).
 
 ## 4. Cập nhật `docs/DECISIONS.md`
 
@@ -41,6 +42,16 @@ Thêm mục cho mỗi quyết định mới: ngày, quyết định, lý do, ph�
 - Lệnh mới, thư mục mới → cập nhật CLAUDE.md.
 - Thông tin cũ không còn đúng → sửa hoặc xoá.
 - Giữ CLAUDE.md dưới 150 dòng.
+
+## 5b. Đồng bộ trạng thái giữa các file
+
+Một việc đổi trạng thái (task xong, check đã thêm vào ruleset, quyết định "chờ người dùng" đã được làm) thường còn
+ghi ở nhiều nơi. Tìm cụm cũ bằng Grep trong `docs/`, `.claude/rules/`, `CLAUDE.md` (ví dụ tên task, tên check, "chờ",
+"chưa làm", "tạm comment") và sửa **mọi** chỗ cùng lúc:
+- ROADMAP + phase doc + HANDOFF ("Việc tiếp theo", "Còn treo").
+- DECISIONS: phần "Luật"/"Quyết định" của mục gốc và "Xem lại khi" của mục mới (việc đã làm thì ghi là đã xong, có ngày).
+- Rules: chỉ ghi quy tắc và trạng thái lâu dài (vd danh sách check hiện tại), không ghi việc đang chờ.
+- Rule mâu thuẫn với DECISIONS (vd rule đòi test mà DECISIONS đã loại) → sửa rule, trỏ tới mục DECISIONS.
 
 ## 6. Báo cáo (tiếng Việt)
 
