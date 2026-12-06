@@ -753,9 +753,22 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Chưa xử lý (ghi lại, ngoài phạm vi task 15):** không có `404.html` nên Pages trả `index.html` mã 200 cho mọi đường
   dẫn lạ; `<project>.pages.dev` (production) có thể không có `noindex` – canonical trỏ về `nhatquan.dev`.
 - **Trạng thái (2026-12-06):** phần repo merge ở PR #40; người dùng đã tạo project Pages và gắn tên miền,
-  `https://nhatquan.dev` trả HTTP 200. Kiểm tra sau deploy (Lighthouse, `robots.txt`, canonical, ảnh OG…) chưa làm.
+  `https://nhatquan.dev` trả HTTP 200.
+- **Kiểm tra sau deploy (production, 2026-12-06), đều đạt:**
+  - `robots.txt` 200, có dòng `Sitemap:`; `sitemap.xml` 200, `<loc>` đúng `https://nhatquan.dev/`.
+  - `canonical` và `og:url` đúng tên miền; `og-image.jpg` 200, 1200×630.
+  - `http://` → `https://` bằng 301.
+  - Link "Practice English" ẩn ở menu desktop và mobile (không đặt `VITE_LEARN_URL`).
+  - Facebook Sharing Debugger / LinkedIn Post Inspector: người dùng kiểm tra.
+- **Lighthouse mobile trên `https://nhatquan.dev`** (2026-12-06, 3 lần, cách đo như mục 12a, Performance /
+  Accessibility / Best Practices / SEO):
+  - Lần 1: 96 / 100 / 100 / 100, LCP 1.1 s. Lần 2: 97 / 100 / 100 / 100, LCP 1.0 s. Lần 3: 83 / 100 / 100 / 100,
+    LCP 3.4 s.
+  - **Trung vị 96 / 100 / 100 / 100** – đạt mục tiêu ≥ 90 cả 4 mục. CLS 0 cả 3 lần.
+  - Lần 3 lệch (LCP mô phỏng 3.4 s so với 1.0–1.1 s), **nguyên nhân chưa rõ**: máy không bận (`benchmarkIndex`
+    1796–1839 cả 3 lần), FCP 1.0 s như hai lần kia.
 - **Xem lại khi:** Phase 2 (`VITE_LEARN_URL`, project/tên miền `learn.` riêng); đổi `packageManager` thì đổi
-  `PNPM_VERSION`; đo Lighthouse trên tên miền thật sau deploy.
+  `PNPM_VERSION`; LCP production lại lệch như lần 3 thì tìm nguyên nhân trước khi làm `modulepreload`.
 
 ## 2026-12-06 · Bố cục gọn hơn ở 100%: desktop bằng 90% bản đầu, token dùng chung trong `styles/layout.css`
 

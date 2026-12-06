@@ -22,17 +22,20 @@
 
 ## Đang dở
 
-- Task 15, kiểm tra sau deploy (Claude, trên `https://nhatquan.dev`, sau khi Cloudflare build xong `0abc103`):
-  Lighthouse mobile (3 lần, trung vị, so với DECISIONS 12b), `robots.txt`/`sitemap.xml`, canonical/`og:url`,
-  `og-image.jpg`, `http` → `https`, link learn không hiện, bố cục mới đã lên. Ghi kết quả vào DECISIONS ("Hosting"),
-  tick ROADMAP. Người dùng: Facebook Sharing Debugger, LinkedIn Post Inspector.
+- Task 15, kiểm tra sau deploy trên `https://nhatquan.dev`: phần Claude xong. ROADMAP đã tick Deploy, Responsive
+  (375/640/1024/1280/1440px, EN + VI) và Lighthouse ≥ 90.
+  - Xong: Lighthouse mobile 3 lần (2026-12-06), trung vị 96 / 100 / 100 / 100 (Performance / Accessibility / Best
+    Practices / SEO); Performance 96 / 97 / 83, lần 83 có LCP mô phỏng 3.4 s (hai lần kia 1.0–1.1 s), CLS 0.
+  - Xong: `robots.txt`, `sitemap.xml`, canonical/`og:url`, `og-image.jpg`, `http` → `https` (301), link learn ẩn;
+    kết quả + số Lighthouse đã ghi trong DECISIONS ("Hosting").
+  - **Người dùng:** Facebook Sharing Debugger, LinkedIn Post Inspector (chưa báo kết quả).
 
 ## Việc tiếp theo
 
-1. Kiểm tra sau deploy (mục "Đang dở"), nhánh `docs/p1-post-deploy-check`
-2. `modulepreload` chunk profile ngôn ngữ mặc định (nhánh riêng) nếu LCP đo thật cao
-3. Responsive 375 → 1440px (ROADMAP): rà lại cả trang EN/VI sau khi đổi bố cục
-4. Để sau, không bắt buộc: khai báo token chữ bằng `theme.text` của tailwind-merge thay cho `classGroups`
+1. Chờ người dùng báo kết quả Facebook Sharing Debugger / LinkedIn Post Inspector (mục "Đang dở")
+2. `modulepreload` chunk profile ngôn ngữ mặc định (nhánh riêng) nếu LCP đo thật cao (Lighthouse production: LCP mô
+   phỏng 1.0–1.1 s ở 2/3 lần, 3.4 s ở 1 lần – xem lại khi đo thêm)
+3. Để sau, không bắt buộc: khai báo token chữ bằng `theme.text` của tailwind-merge thay cho `classGroups`
 
 ## Lưu ý cho task sau
 
