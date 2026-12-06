@@ -71,7 +71,7 @@ function SkillIcon({ skillId }: SkillIconProps) {
     <span className={cn(SKILL_ICON_BOX_CLASS, 'bg-accent-teal/12 text-accent-teal')}>
       {/* createElement instead of <Icon />: the icon is an existing lucide component looked up by id, but a
           component in a local variable looks to the React Compiler lint like one created during render. */}
-      {createElement(getSkillIcon(skillId), { 'aria-hidden': true, className: 'size-6' })}
+      {createElement(getSkillIcon(skillId), { 'aria-hidden': true, className: 'size-scaled-6' })}
     </span>
   );
 }

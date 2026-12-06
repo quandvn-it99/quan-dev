@@ -10,7 +10,7 @@ import { cn } from '../../lib/cn';
  */
 export const CONTACT_PANEL_CLASS = cn(
   CARD_CLASS,
-  'rounded-4xl border-foreground/10 bg-surface bg-linear-135 from-glow-teal/35 to-glow-violet/35 px-6 py-12 sm:px-12 sm:py-16',
+  'rounded-4xl border-foreground/10 bg-surface bg-linear-135 from-glow-teal/35 to-glow-violet/35 px-scaled-6 py-scaled-12 sm:px-scaled-12 sm:py-scaled-16',
 );
 
 /** Email, then links, one block under the other. */
@@ -40,4 +40,4 @@ export const CONTACT_SECONDARY_BUTTON_CLASS = cn(
  * Line of the copy status ("Email copied"). Always one line high, even when empty, so the links below do not
  * jump when a message appears; basis-full puts it on its own line inside the email row.
  */
-export const CONTACT_STATUS_CLASS = 'min-h-6 basis-full text-[15px] text-muted';
+export const CONTACT_STATUS_CLASS = 'min-h-6 basis-full text-body-sm text-muted';

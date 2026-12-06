@@ -103,7 +103,10 @@ function TechStrip({ techStack }: TechStripProps) {
             >
               {techStack.map((tech, index) => (
                 // Names may repeat across copies, so the position is the key (static list).
-                <li key={index} className="flex shrink-0 items-center px-7 whitespace-nowrap">
+                <li
+                  key={index}
+                  className="flex shrink-0 items-center px-scaled-7 whitespace-nowrap"
+                >
                   {tech}
                   <span aria-hidden="true" className="ml-3 text-accent-teal">
                     ✦

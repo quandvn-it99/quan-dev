@@ -4,15 +4,15 @@ import { cn } from '../../lib/cn';
 // Class names shared by the loaded project cards and their loading skeleton, so both have the same frame.
 
 /** 1 column on phones and tablets, 2 from lg. With an odd number of projects the last card sits alone. */
-export const PROJECT_GRID_CLASS = 'grid gap-7 lg:grid-cols-2';
+export const PROJECT_GRID_CLASS = 'grid gap-scaled-7 lg:grid-cols-2';
 
 /** overflow-hidden: the banner (or screenshot) at the top follows the card's rounded corners. */
 export const PROJECT_CARD_CLASS = cn(CARD_CLASS, 'flex flex-col overflow-hidden');
 
-/** Banner / screenshot area at the top of the card: 220px high, like the design. */
-export const PROJECT_MEDIA_CLASS = 'h-55 w-full';
+/** Banner / screenshot area at the top of the card: 220px high like the design, 198px from lg (90%). */
+export const PROJECT_MEDIA_CLASS = 'h-scaled-55 w-full';
 
-export const PROJECT_BODY_CLASS = 'flex flex-col gap-3.5 p-6 sm:p-7.5';
+export const PROJECT_BODY_CLASS = 'flex flex-col gap-3.5 p-scaled-6 sm:p-scaled-7.5';
 
 export const PROJECT_NAME_CLASS = 'text-xl font-bold';
 

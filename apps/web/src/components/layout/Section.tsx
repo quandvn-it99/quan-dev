@@ -53,12 +53,13 @@ export function Section({
             })}
           </p>
         )}
-        <h2 id={titleId} className="text-4xl font-bold tracking-[-0.02em] sm:text-[2.75rem]">
+        {/* text-section-title: 36px phones, 44px from sm, 40px from lg (styles/layout.css). */}
+        <h2 id={titleId} className="text-section-title font-bold tracking-[-0.02em]">
           {title}
         </h2>
         {subtitle !== undefined && <p className="max-w-2xl text-lg text-muted">{subtitle}</p>}
       </Reveal>
-      <div className="mt-11">{children}</div>
+      <div className="mt-11 lg:mt-10">{children}</div>
     </>
   );
 
@@ -66,7 +67,7 @@ export function Section({
     <section
       id={sectionId}
       aria-labelledby={titleId}
-      className={cn('mx-auto max-w-7xl px-4 py-24 sm:px-6 xl:px-8', className)}
+      className={cn('page-container page-section', className)}
     >
       {panelClassName === undefined ? body : <div className={panelClassName}>{body}</div>}
     </section>

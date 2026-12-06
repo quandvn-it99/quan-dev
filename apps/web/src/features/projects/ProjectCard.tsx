@@ -50,7 +50,7 @@ export function ProjectCard({ project, bannerClass, order }: ProjectCardProps) {
           aria-hidden="true"
           className={cn(PROJECT_MEDIA_CLASS, 'flex items-center justify-center px-6', bannerClass)}
         >
-          <span className="text-center text-4xl font-bold tracking-[-0.03em] text-foreground/90 sm:text-5xl lg:text-[3.5rem]">
+          <span className="text-center text-banner font-bold tracking-[-0.03em] text-foreground/90">
             {project.name}
           </span>
         </div>

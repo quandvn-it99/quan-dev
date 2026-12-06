@@ -64,6 +64,18 @@ src/
   - Danh sách class xoay vòng (`TIMELINE_ACCENTS`, `PROJECT_BANNERS`, `CERTIFICATION_ACCENTS`): mảng `as const`, comment
     ghi rõ màu theo **vị trí** trong danh sách hay theo mục; prop nhận một phần tử có kiểu `(typeof X)[number]` (phần tử
     là object thì export type có tên, vd `CertificationAccent`), không phải `string`.
+- Bố cục trang (lý do: DECISIONS "Bố cục gọn hơn ở 100%"): khung rộng hết trang dùng `page-container` (chiều rộng
+  `max-w-page` + lề `--spacing-page-gutter`), khoảng cách dọc section dùng `page-section`; không viết lại
+  `mx-auto max-w-7xl px-4 sm:px-6 xl:px-8`. h1 trang dùng `text-display`, h2 section `text-section-title`, chữ phụ
+  15px `text-body-sm`. Token nằm ở `src/styles/layout.css` (dùng chung cho app learn sau này); đổi kích thước theo
+  breakpoint thì sửa biến trong file đó, không thêm `lg:` rải rác ở component.
+  - Bên trong thẻ (padding, ô icon, icon, vị trí phụ thuộc padding) và dải tech dùng `p-scaled-*`/`px-scaled-*`/
+    `py-scaled-*`/`top-scaled-*`/`size-scaled-*` (cùng thang số Tailwind, ×0.9 từ `lg`). Vùng bấm (`min-h-11`, `size-11`)
+    giữ utility thường. Khoảng cách giữa thẻ (`gap-scaled-*`) và banner (`h-scaled-*`) cũng co.
+  - Thêm token chữ (`--text-*`) hoặc utility `*-scaled-*` mới vào `layout.css` thì thêm vào `extendTailwindMerge` của
+    `lib/cn.ts` + test: tailwind-merge coi `text-<lạ>` là màu và xoá nó khi gặp `text-muted`.
+  - Từ `lg` chữ `text-base`/`text-lg`/`text-xl`/`text-body-sm` nhỏ hơn 10% (biến đổi trong media query): đo chiều cao
+    dòng trên trình duyệt hoặc dùng `em`/`lh`, không viết cứng `h-6`/`h-7` theo cỡ chữ cũ.
 - Lưới thẻ: 4 cột bắt đầu từ `xl`, không từ `lg` (ở 1024px thẻ chỉ còn ~180–220px): `grid sm:grid-cols-2 xl:grid-cols-4`.
 - Cỡ chữ / khoảng cách: dùng thang có sẵn khi gần bản thiết kế (22px → `text-xl`, 17px → `text-lg`); giá trị tuỳ ý
   (`text-[22px]`) chỉ khi lệch rõ. Kiểm tra lại padding ở 375px – thẻ lồng trong vùng có lề trái (timeline) cần padding
@@ -97,7 +109,7 @@ src/
     cắt ngang chỗ màu còn nhạt và để lại viền tròn mảnh. Viền/vòng sáng cần mềm khi đang xoay: `mask-image:
     radial-gradient(...)` tròn (vd `avatar-ring-mask`), chỉ animate `transform` – không blur.
 - Phần tử cố ý tràn ra ngoài (quầng sáng, thẻ trôi): `overflow-x-clip` đặt trên phần tử **rộng hết màn hình**, không đặt
-  trên khung `max-w` (sẽ cắt giữa màn hình). Phần chứa chữ chỉ lồi ra tối đa 16px (bằng lề nhỏ nhất `px-4`).
+  trên khung `max-w` (sẽ cắt giữa màn hình). Phần chứa chữ chỉ lồi ra tối đa 16px (bằng lề nhỏ nhất, `--spacing-page-gutter` ở điện thoại).
 - `key` trong danh sách phải duy nhất và ổn định: không dùng giá trị có thể trùng (class, nhãn); danh sách tĩnh không
   đổi thứ tự thì dùng `index`.
 - Khung xương (loading): cùng class kích thước với nội dung thật (hằng số dùng chung), đo ở 375px và 1440px với **cả EN
@@ -110,7 +122,7 @@ src/
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
   - Ảnh nội dung có kích thước quy ước, ghi trong comment của field và kiểm tra đường dẫn trong `profileData.test.ts`
     (ảnh dự án: 1280×720 WebP, `/images/projects/<id>.webp`); `width`/`height` lấy từ hằng theo quy ước đó.
-  - Avatar: vuông 720×720 WebP chất lượng ~0.8, dưới 80 KB (khung lớn nhất 348px CSS → đủ màn 2×/3×). Kích thước ảnh
+  - Avatar: vuông 720×720 WebP chất lượng ~0.8, dưới 80 KB (ảnh hiển thị lớn nhất 312px CSS ở `lg` → đủ màn 2×/3×). Kích thước ảnh
     chọn theo kích thước hiển thị đo trên trình duyệt × mật độ điểm ảnh, không theo file gốc.
 - Danh sách nội dung có thể rỗng (Phase 3, API): không render `<ul>`/`<ol>` rỗng. Mặc định ẩn lưới
   (`… && list.length > 0 && <ul>`), không thêm dòng báo trống; test với mảng `[]`: không có list, h2 vẫn có. Mẫu:

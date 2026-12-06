@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-foreground/6">
-      <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-4 py-7 text-sm text-muted sm:px-6 xl:px-8">
+      <div className="page-container flex flex-wrap justify-between gap-3 py-7 text-sm text-muted">
         <p>{t('footer.copyright', { year })}</p>
         <p className="font-mono">{t('footer.builtWith')}</p>
       </div>
