@@ -22,7 +22,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Chứng chỉ Claude Certified (PR #25; thẻ chưa đạt: viền nét đứt + nhãn "Đang chuẩn bị", link xác minh khi có)
 - [x] Liên hệ + footer (footer PR #10; section Liên hệ PR #27: thẻ gradient, eyebrow "05", sao chép email, không Zalo)
 - [x] Không render `<ul>` rỗng cho projects, experience, skills (PR #29; thẻ học vấn/ngoại ngữ rỗng ẩn cả thẻ, dải tech ẩn khi rỗng)
-- [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)
+- [x] Animation khi cuộn (Motion), tôn trọng reduced-motion (PR #33, task 12b; `Reveal` + chunk lazy `RevealMotion`, chunk chính giữ ~111 kB gzip, chunk treo/lỗi thì hiện nội dung không animation)
 - [ ] Responsive (375px → 1440px)
 - [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (PR #31, task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
