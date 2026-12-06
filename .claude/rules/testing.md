@@ -107,6 +107,9 @@
   `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code. Số mô
   phỏng (Lantern) nhảy hai mức (vd LCP 0.8 / 1.6 s) mà không do máy bận: đo thêm `--throttling-method=devtools` (số đo
   thật, chậm hơn nhiều nên chỉ so trước/sau cùng cách đo) và xem phần tử LCP trước khi đổ cho thay đổi mới.
+  Phần tử LCP: audit `lcp-breakdown-insight` trong JSON (`nodeLabel`, `selector`, `subpart` theo thời gian thật); bản
+  Lighthouse hiện tại không còn audit `largest-contentful-paint-element`. Ghi rõ số là Lantern hay devtools.
+  Production (`https://nhatquan.dev`): đo thẳng URL, không cần build; giữ JSON trong scratchpad tới khi ghi xong DECISIONS.
   Thêm thư viện/import vào component: so gzip chunk chính (`index-*.js`) với `main`; tăng thì tìm nguồn bằng build
   tạm `--sourcemap` + `source-map-js` (có sẵn trong node_modules), không cài plugin phân tích.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).

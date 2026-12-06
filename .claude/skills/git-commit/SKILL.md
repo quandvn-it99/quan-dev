@@ -47,8 +47,10 @@ Lỗi → dừng, báo lỗi ngắn gọn bằng tiếng Việt, không commit.
 
 ## 6. Pull Request
 
-- `gh pr view --json number,url,title` để xem nhánh đã có PR chưa.
-  - **Đã có PR**: chỉ push (bước 5), báo link PR, xong.
+- `gh pr view --json number,url,title,state` để xem nhánh đã có PR chưa.
+  - **Đã có PR `OPEN`**: chỉ push (bước 5), báo link PR, xong.
+  - PR trả về đã `MERGED`/`CLOSED` (tên nhánh dùng lại sau khi PR cũ merge và xoá nhánh): coi như **chưa có PR**,
+    tạo PR mới. Kiểm tra lại bằng `gh pr list --head <nhánh> --state open --json number,url`.
 - **Chưa có PR**:
   1. Viết mô tả theo `.github/pull_request_template.md` (Tóm tắt, Thay đổi chính, Cách kiểm tra, Ảnh chụp nếu đổi giao diện, Phase) vào một file markdown **ngoài repo** (thư mục scratchpad/temp), rồi tạo PR bằng `--body-file`:
      `gh pr create --base main --head <nhánh> --title "<tóm tắt tiếng Anh>" --body-file <file>`
