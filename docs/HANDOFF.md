@@ -56,12 +56,17 @@
   con của `content/`; `getExperienceDuration` tính cả khoảng nghỉ; test 413 của `handleSave` vẫn xanh nếu đóng
   kết nối ngay; `RevealMotion` (`amount: 0.2`, `as`,
   `useReducedMotion` chỉ đọc lúc mount); e2e chưa có reveal, sao chép email, link learn, kích thước điện thoại.
+  Gợi ý `/review` PR #40 chưa làm: `parseOptionalEnvUrl` báo "is not set" khi giá trị không phải chuỗi; mock
+  `Header.test.tsx` dùng thuộc tính `DEFAULT` (nên `defaultValue`) và viết URL test 3 lần; `VITE_LEARN_URL` nhận cả
+  `http:` (xem lại khi bật link ở Phase 2).
 - Phase 2/3: `layout.css` chuyển sang `packages/` khi bắt đầu `apps/learn`; `.prettierrc.json` trỏ `tailwindStylesheet`
   cứng vào `apps/web`; `getProfile` gọi API thì xem lại `lang`/`retry()`, `COPY_COUNT` của `TechMarquee`, nguồn JSON-LD.
 
 ## Còn treo / cần người dùng cung cấp
 
 - Ghi lại, chưa làm: không có `404.html` (Pages trả `index.html` mã 200); `<project>.pages.dev` có thể bị index.
+- Người dùng tự xem comment `VITE_LEARN_URL` trong `apps/web/.env.example` (Claude không đọc được): nên ghi "tuỳ
+  chọn, để trống thì ẩn link Practice English".
 - Thử nút "Sao chép email" trên Chrome thật; thành tích nổi bật ở FPT (placeholder `[KEY ACHIEVEMENT]`); file CV PDF
   (`public/`, `hero.cvUrl`, sửa khung xương hero); ảnh dự án **1280×720 WebP** (`public/images/projects/<id>.webp`,
   `imageUrl`); link dự án / link xác minh chứng chỉ (`url` / `credentialUrl`, cả hai file ngôn ngữ).
