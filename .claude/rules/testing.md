@@ -98,6 +98,10 @@
     `http://localhost:4173/?v=<số mới>#…` bằng `preview_start { url }` (query mới để trình duyệt không dùng `index.html`
     cũ trong cache; kiểm tra `document.scripts` khớp tên chunk vừa build). Cấu hình `web` (dev server) có thể cũng bị
     khoá cổng 5173 tương tự.
+- Ảnh chụp cho mô tả PR (desktop 1280×720 + mobile 375×812): pane có thể bị thu nhỏ, Playwright MCP cần Chrome (máy
+  này không có) → script Node tạm trong scratchpad dùng `@playwright/test` của `apps/web` (`createRequire`),
+  `PLAYWRIGHT_BROWSERS_PATH=D:\DevCache\ms-playwright`, `reducedMotion: 'reduce'`, chờ h1 rồi chụp JPEG từ
+  `web-preview` (4173). Xem lại ảnh trước khi `--attach`.
 - Lighthouse: cách đo (Edge headless, `--port`, `--user-data-dir` riêng, 3 lần lấy trung vị) ở mục Lighthouse của
   `docs/DECISIONS.md`. Build với `VITE_SITE_URL=http://localhost:4173`. Điểm Performance tụt mà LCP không đổi: so
   `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code. Số mô
