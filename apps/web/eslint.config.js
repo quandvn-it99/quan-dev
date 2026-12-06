@@ -62,7 +62,7 @@ function restrictedImports(motionImportNames) {
 }
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results']),
 
   {
     files: ['**/*.js'],
@@ -142,6 +142,15 @@ export default defineConfig([
   },
 
   {
+    // Playwright tests are not app code: they may read the content JSON (the hero name tells them the profile has
+    // loaded). Like build/ above, this turns off the whole rule for e2e/.
+    files: ['e2e/**/*.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
+
+  {
     // Module augmentation (e.g. src/i18n/i18next.d.ts) only works with `interface`.
     files: ['**/*.d.ts'],
     rules: {
@@ -150,7 +159,8 @@ export default defineConfig([
   },
 
   {
-    files: ['vite.config.ts', 'eslint.config.js'],
+    // Config files whose tool reads a default export.
+    files: ['vite.config.ts', 'eslint.config.js', 'playwright.config.ts'],
     rules: {
       'no-restricted-syntax': 'off',
     },

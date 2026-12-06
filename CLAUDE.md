@@ -33,12 +33,11 @@ Chỉ làm việc trong phạm vi phase hiện tại. Không tạo trước thư
 ## Cấu trúc thư mục
 
 ```
-apps/web/          Phase 1 – nhatquan.dev
+apps/web/          Phase 1 – nhatquan.dev (Playwright e2e trong apps/web/e2e/)
 apps/learn/        Phase 2 – learn.nhatquan.dev
 apps/admin/        Phase 4 – admin.nhatquan.dev
 packages/          Code dùng chung giữa các app (chỉ tạo khi thật sự có 2 app cần)
 backend/           Phase 3–4 – solution ASP.NET
-e2e/               Playwright tests
 docs/              ROADMAP, HANDOFF, DECISIONS, phases/
 .github/           workflows/ci.yml (CI), pull_request_template.md
 .claude/           rules, skills, agents, settings
@@ -58,7 +57,7 @@ pnpm --filter web lint       # ESLint
 pnpm --filter web typecheck  # tsc -b
 pnpm --filter web test       # Vitest
 pnpm format:check            # Prettier (CI chạy bước này trước lint)
-pnpm e2e                     # Playwright
+pnpm --filter web test:e2e   # Playwright + axe (build + preview cổng 4174); `pnpm e2e` là lối tắt
 ```
 
 Sau khi sửa code, tự chạy `format:check` và `lint`, `typecheck`, `test` của app liên quan trước khi báo xong (giống CI).

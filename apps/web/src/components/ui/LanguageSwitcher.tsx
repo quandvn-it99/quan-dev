@@ -37,7 +37,9 @@ export function LanguageSwitcher() {
             type="button"
             // The button's name is in its own language, so screen readers must pronounce it that way.
             lang={option.language}
-            aria-label={LANGUAGE_NAMES[option.language]}
+            // The name starts with the visible code ("EN (English)"), so a voice-control user who says "click EN"
+            // reaches the button (WCAG 2.5.3 Label in Name, axe label-content-name-mismatch).
+            aria-label={`${option.code} (${LANGUAGE_NAMES[option.language]})`}
             aria-pressed={isSelected}
             onClick={() => {
               handleLanguageChange(option.language);

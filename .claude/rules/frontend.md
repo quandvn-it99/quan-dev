@@ -146,6 +146,8 @@ src/
 
 - Dùng thẻ đúng nghĩa: `<button>`, `<a href>`, `<nav>`, `<section>`, một `<h1>` mỗi trang.
 - Nút chỉ có icon phải có `aria-label`. Vùng bấm tối thiểu 44×44px.
+- Nút/link có chữ hiển thị mà vẫn đặt `aria-label`: tên phải **bắt đầu bằng** chữ hiển thị (WCAG 2.5.3 Label in Name,
+  axe `label-content-name-mismatch`), vd nút ngôn ngữ `EN` → `EN (English)`.
 - Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.

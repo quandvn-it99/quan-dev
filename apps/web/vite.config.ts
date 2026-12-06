@@ -1,7 +1,7 @@
-/// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
+import { configDefaults } from 'vitest/config';
 import { imageToolPlugin } from './build/imageToolPlugin.ts';
 import { seoPlugin } from './build/seoPlugin.ts';
 import { parseEnvUrl, parseSiteUrl } from './src/lib/parseEnvUrl.ts';
@@ -28,6 +28,8 @@ export default defineConfig(({ command, mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
+      // e2e/*.spec.ts are Playwright tests (pnpm test:e2e): Vitest would pick them up by their .spec name.
+      exclude: [...configDefaults.exclude, 'e2e/**'],
       globals: false,
       // Both run before every test (so they also clean up after a test that failed mid-way):
       // - restoreMocks: puts back the original of every vi.spyOn (e.g. console.error). Does not touch vi.fn().
