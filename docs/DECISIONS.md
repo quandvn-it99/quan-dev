@@ -706,3 +706,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Check `E2E – Playwright + axe` đã thêm vào ruleset `protect-main` ngày 2026-12-06 (sau lần chạy xanh đầu tiên
     trên PR #35).
   - Thêm trang/route hoặc app thứ hai có e2e → cân nhắc nhiều project hoặc kích thước điện thoại.
+  - E2E chập chờn cục bộ (2026-12-06, PR #38, khi máy bận: đỏ 5/8 không có trace, rồi 3/8 có trace cho thấy renderer
+    đói CPU; mỗi lần chạy lại 8/8): người dùng chốt **giữ nguyên test**, không nới timeout, không thêm `retries`.
+    Lặp lại → đọc `test-results/` trước khi chạy lại (chi tiết: HANDOFF "Còn treo"). Nếu xảy ra cả trên CI → cân
+    nhắc giảm `workers`.

@@ -93,6 +93,9 @@ src/
   - Tailwind quét cả comment: không viết tên class dạng `[prop:value]` trong comment (sinh CSS thừa).
 - Hiệu ứng nền / quầng sáng lớn: dùng `radial-gradient` (`bg-radial-[closest-side] from-<token> to-transparent`), không
   dùng `filter: blur` lớn (nặng trên điện thoại khi đang chuyển động).
+  - Lớp quầng bằng radial-gradient **không** thêm `rounded-full`: gradient đã tròn sẵn, cắt khung thành hình tròn sẽ
+    cắt ngang chỗ màu còn nhạt và để lại viền tròn mảnh. Viền/vòng sáng cần mềm khi đang xoay: `mask-image:
+    radial-gradient(...)` tròn (vd `avatar-ring-mask`), chỉ animate `transform` – không blur.
 - Phần tử cố ý tràn ra ngoài (quầng sáng, thẻ trôi): `overflow-x-clip` đặt trên phần tử **rộng hết màn hình**, không đặt
   trên khung `max-w` (sẽ cắt giữa màn hình). Phần chứa chữ chỉ lồi ra tối đa 16px (bằng lề nhỏ nhất `px-4`).
 - `key` trong danh sách phải duy nhất và ổn định: không dùng giá trị có thể trùng (class, nhãn); danh sách tĩnh không

@@ -79,7 +79,9 @@ apps/web/
 5. `feat/p1-header-footer` – header dính, menu, link learn.nhatquan.dev
    - Thêm trước task 6: `feat/p1-profile-content` (PR #12, xong) – lớp dữ liệu nội dung (`profile.<lang>.json`,
      `getProfile`, `ProfileProvider` + `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
-6. `feat/p1-hero-section`
+6. `feat/p1-hero-section` (PR #14, xong)
+   - Thêm sau: `chore/p1-avatar-glow` (PR #38, xong) – quầng sáng avatar tĩnh bằng radial-gradient + vòng conic xoay
+     làm mềm bằng `mask-image`, bỏ `filter: blur`
 7. `feat/p1-skills-and-marquee` (PR #16, xong)
 8. `feat/p1-experience-timeline` (PR #19, xong)
 9. `feat/p1-projects-section` (PR #21, xong)
