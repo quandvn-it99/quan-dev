@@ -1,7 +1,26 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Header } from './Header';
+
+// LEARN_URL is read once when config.ts loads, so tests switch it through this mock instead of the environment.
+// The getter keeps the import live: Header reads the current value on every render.
+const learnUrlConfig = vi.hoisted(() => {
+  const config: { DEFAULT: string; value: string | null } = {
+    DEFAULT: 'https://learn.example.test/',
+    value: 'https://learn.example.test/',
+  };
+  return config;
+});
+vi.mock('../../lib/config', () => ({
+  get LEARN_URL() {
+    return learnUrlConfig.value;
+  },
+}));
+
+afterEach(() => {
+  learnUrlConfig.value = learnUrlConfig.DEFAULT;
+});
 
 // jsdom does not load Tailwind, so the desktop nav (hidden below lg) is always in the DOM.
 // Mobile-menu tests therefore look inside the #mobile-menu panel only.
@@ -67,6 +86,28 @@ describe('Header', () => {
     expect(link.getAttribute('rel')?.split(' ')).toEqual(
       expect.arrayContaining(['noopener', 'noreferrer']),
     );
+  });
+
+  it('hides Practice English on desktop and in the mobile menu when no URL is configured', async () => {
+    learnUrlConfig.value = null;
+    const user = userEvent.setup();
+    render(<Header />);
+
+    const nav = within(getDesktopNav());
+    expect(nav.getByRole('link', { name: 'Contact' })).toBeInTheDocument();
+    expect(nav.queryByRole('link', { name: /Practice English/ })).not.toBeInTheDocument();
+
+    await user.click(getMenuButton());
+
+    const menu = within(getMobileMenu());
+    expect(menu.getByRole('link', { name: 'Contact' })).toBeInTheDocument();
+    expect(menu.queryByRole('link', { name: /Practice English/ })).not.toBeInTheDocument();
+    // No empty list item is left behind in either list.
+    for (const list of screen.getAllByRole('list')) {
+      for (const item of within(list).getAllByRole('listitem')) {
+        expect(item).not.toBeEmptyDOMElement();
+      }
+    }
   });
 
   it('opens and closes the mobile menu with the menu button', async () => {

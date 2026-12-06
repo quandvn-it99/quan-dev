@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseEnvUrl, parseSiteUrl } from './parseEnvUrl';
+import { parseEnvUrl, parseOptionalEnvUrl, parseSiteUrl } from './parseEnvUrl';
 
 describe('parseEnvUrl', () => {
   it('accepts an absolute https URL', () => {
@@ -26,6 +26,29 @@ describe('parseEnvUrl', () => {
 
   it('rejects protocols other than http and https', () => {
     expect(() => parseEnvUrl('VITE_LEARN_URL', 'javascript:alert(1)')).toThrow(/http or https/);
+  });
+});
+
+describe('parseOptionalEnvUrl', () => {
+  it.each([undefined, '', '   '])('returns null (feature off) when the value is %j', (value) => {
+    expect(parseOptionalEnvUrl('VITE_LEARN_URL', value)).toBeNull();
+  });
+
+  it('returns the normalized URL when the value is set', () => {
+    expect(parseOptionalEnvUrl('VITE_LEARN_URL', 'https://learn.example.com')).toBe(
+      'https://learn.example.com/',
+    );
+  });
+
+  it.each([
+    ['not an absolute URL', 'learn.example.com', /absolute URL/],
+    ['not http or https', 'javascript:alert(1)', /http or https/],
+  ])('still rejects a value that is set but %s', (_case, value, message) => {
+    expect(() => parseOptionalEnvUrl('VITE_LEARN_URL', value)).toThrow(message);
+  });
+
+  it('rejects a value that is not a string', () => {
+    expect(() => parseOptionalEnvUrl('VITE_LEARN_URL', 42)).toThrow(/VITE_LEARN_URL is not set/);
   });
 });
 
