@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getSectionEyebrow, type SectionId } from '../../content/navigation';
 import { cn } from '../../lib/cn';
+import { Reveal } from '../ui/Reveal';
 
 type SectionProps = {
   /** Anchor the menu links to; also builds the heading id (`${sectionId}-title`). */
@@ -26,6 +27,7 @@ type SectionProps = {
  * Shared frame of the content sections (skills, experience, projects, certifications, contact): page width,
  * spacing and the heading block. The <h2> names the section (aria-labelledby), so it is listed as a region
  * with that name. Loading and error states belong to each feature; the heading is always shown.
+ * The heading block fades up when it scrolls into view (Reveal); each feature reveals its own cards.
  */
 export function Section({
   sectionId,
@@ -41,7 +43,7 @@ export function Section({
 
   const body = (
     <>
-      <div className="flex flex-col gap-3">
+      <Reveal className="flex flex-col gap-3">
         {/* Eyebrow ("01 — Skills") before the <h2>, not inside it: the section's name stays the title alone. */}
         {eyebrow !== null && (
           <p className="font-mono text-sm text-accent-teal">
@@ -55,7 +57,7 @@ export function Section({
           {title}
         </h2>
         {subtitle !== undefined && <p className="max-w-2xl text-lg text-muted">{subtitle}</p>}
-      </div>
+      </Reveal>
       <div className="mt-11">{children}</div>
     </>
   );

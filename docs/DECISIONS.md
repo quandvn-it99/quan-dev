@@ -530,3 +530,105 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   preflight), giống form POST thiếu `[ValidateAntiForgeryToken]` bên ASP.NET.
 - **Đã loại:** token chống giả mạo riêng (Origin là đủ cho endpoint chỉ chạy lúc dev); khoá cả nút Save khi vẽ lỗi
   (người dùng muốn bấm vẫn được báo lý do).
+
+## 2026-12-06 · Hiện dần khi cuộn (task 12b): `Reveal` + chunk lazy `RevealMotion` (`LazyMotion strict`), đo Lighthouse trước/sau
+
+- **Quyết định:**
+  - Cài `motion@^15.0.1` (bản `latest` trên npm ngày 2026-12-06, peer `react`/`react-dom` `^18 || ^19`).
+  - Hiệu ứng: mờ dần + trồi lên 24px khi 20% phần tử vào màn hình, chạy một lần (`once`), 0.6 s, cùng đường cong với
+    fade-up của hero; `order` trễ 80 ms mỗi bước, tối đa 3 bước. Chỉ animate `opacity` và `transform` (không đổi bố
+    cục → CLS 0).
+  - Phạm vi: khối tiêu đề trong `Section` (cả 5 section) + thẻ Skills, timeline + 2 thẻ học vấn/ngoại ngữ, thẻ Projects,
+    thẻ Certifications, khối nội dung Contact. Không áp dụng cho hero, dải tech, header, footer, nền, khung xương.
+  - Tách hai nửa để Motion không nằm trong chunk JS đầu trang:
+    - `components/ui/Reveal.tsx` (chunk chính): chỉ import `useReducedMotion` (vài trăm byte). Giảm chuyển động → `div`/
+      `li` thường, không style Motion. Không giảm chuyển động → `<Suspense>` với phần tử tạm cùng class, `data-reveal`,
+      style ẩn (`opacity: 0; transform: translateY(24px)`), rồi `React.lazy` nạp nửa động.
+    - `components/ui/RevealMotion.tsx` (chunk `RevealMotion`, 32.87 kB gzip, tải sau lần render đầu): `m.div`/`m.li`
+      bọc trong `<LazyMotion features={domAnimation} strict>` – **mỗi `Reveal` một LazyMotion** (chỉ là context, không
+      thêm DOM). Khi nửa động tới, React thay phần tử tạm bằng phần tử của Motion: con bên trong mount lại một lần,
+      ngay sau khi tải trang.
+  - `strict` ném lỗi khi có `motion.*` bên trong (kể cả con của `Reveal`), **nhưng chỉ ngoài production** (`invariant`
+    của Motion là no-op khi `NODE_ENV === 'production'`), nên ESLint `no-restricted-imports` chặn thêm `motion` từ
+    `motion/react`, `motion/react-client` và `framer-motion` → lỗi ngay ở `pnpm lint`/CI.
+  - In CV: `@media print { [data-reveal] { opacity: 1 !important; transform: none !important } }` – phần chưa cuộn tới
+    vẫn giữ style ẩn inline.
+  - Chunk `RevealMotion` tải lỗi (mạng chập chờn, deploy mới đổi tên file): hàm nạp của `React.lazy` bắt lỗi và trả về
+    `StillElement` (phần tử thường, không style) → nội dung hiện ngay, không animation. **Không ném lại**: ném lại thì
+    `React.lazy` đẩy lỗi lên cây React (không có error boundary → hỏng trang) và để lại Promise bị reject.
+- **Lịch sử (sau `/review` và yêu cầu giảm chunk chính):**
+  - Bản đầu: `app/MotionProvider.tsx` bọc cả app trong `<LazyMotion features={loadMotionFeatures} strict>`, `domAnimation`
+    ở chunk `motionFeatures` riêng. `Reveal` import tĩnh `m` → chunk chính 111.13 → 124.81 kB gzip (+13.7 kB).
+  - Phân tích bằng sourcemap (build tạm `--sourcemap`, quy byte về file nguồn, không cài plugin): Motion trong chunk chính
+    ≈ 35.5 kB raw / ~13 kB gzip – `motion-dom` (`VisualElement`, `MotionValue`, `MotionNode`, frameloop) + lõi
+    `framer-motion/motion`. Nguồn: `Reveal` import tĩnh `m`. Tách `m` ra chunk lazy còn 119.38 kB: ~7 kB còn lại do
+    chính `LazyMotion` ở gốc app (`loadFeatures` kéo cả module `VisualElement`). LazyMotion phải là tổ tiên của `m.*`,
+    và đổi cấu trúc gốc app sau khi tải sẽ mount lại cả trang → chuyển LazyMotion vào chunk `RevealMotion`.
+  - Sau `/review` bản đầu có `loadMotionFeatures` bắt lỗi chunk `motionFeatures`, đặt `data-motion-failed` lên `<html>`
+    và trả Promise không bao giờ kết thúc (không trả được "bundle rỗng" vì `FeatureBundle` cần `renderer` nằm trong chunk
+    lỗi), kèm luật CSS `[data-motion-failed] [data-reveal]`. Bản hiện tại không còn chunk `motionFeatures` (features nạp
+    đồng bộ trong `RevealMotion`) nên bỏ cả hàm, cờ và luật CSS đó; lỗi tải chỉ còn ở một chỗ (`React.lazy`).
+- **Test:**
+  - `src/test/setup.ts` cài `matchMedia` giả và mặc định **giảm chuyển động** trước mỗi test, nên test component thấy
+    nội dung ngay, không tải chunk lazy, không cần `IntersectionObserver` (jsdom không có, Motion tạo ngay khi mount).
+  - `Reveal.test.tsx`: tắt giảm chuyển động, `stubIntersectionObserver()`, `MotionGlobalConfig.skipAnimations`; kiểm tra
+    phần tử tạm (ẩn, `data-reveal`) → phần tử Motion (node mới, tìm lại) → cuộn tới thì `opacity 1`, `transform none`.
+    `strict` kiểm tra trực tiếp trên `RevealMotion` (render đồng bộ, `toThrow(/LazyMotion/)`).
+  - Chunk lỗi: `vi.resetModules()` + `vi.doMock('./RevealMotion', () => { throw … })` + import lại `Reveal` (React.lazy
+    lưu kết quả theo module). Đã thử cho hàm nạp ném lại lỗi: test đỏ **và** Vitest báo "Unhandled Errors" – khác bản
+    đầu, nơi LazyMotion 15.0.1 tự gắn `noop` cho nhánh lỗi nên test render không bắt được việc ném lại.
+  - jsdom không nạp `src/styles/index.css`, nên luật in chỉ kiểm tra được trên trình duyệt.
+- **Đo Lighthouse mobile – chunk JS chính (gzip):** main 111.13 kB → bản đầu 124.81 → tách `m` 119.38 → hiện tại
+  **111.36 kB** (+0.23 kB so với main: `useReducedMotion` + `React.lazy`/`Suspense` + chunk `rolldown-runtime` 0.35 kB).
+- **Lighthouse mô phỏng (Lantern, mặc định)** – bản đầu, cách đo như mục 12a, `VITE_SITE_URL=http://localhost:4173`:
+  - Trước (`c777378`, 3 lần): 100 / 100 / 100 / 100, LCP 0.8 s, CLS 0, TBT trung vị 70 ms, `benchmarkIndex` 1443–1641.
+  - Sau (6 lần): Performance trung vị 99 (93–100); CLS 0; TBT trung vị 85 ms. LCP/FCP mô phỏng 0.8 s ở 4/6 lần,
+    **1.6 s ở 2/6 lần**.
+  - 2 lần 1.6 s **không do máy bận**: `benchmarkIndex` 1777 và 1432 (các lần 0.8 s: 1313–1616); cùng danh sách request
+    bắt đầu trước FCP với các lần 0.8 s; FCP thật 372 và 273 ms (các lần khác 288–410 ms); tổng task main thread trước
+    FCP 274 và 192 ms (khác: 179–313 ms). **Không do reveal**: phần tử LCP là chữ trong hero (không dùng `Reveal`).
+    Lantern không ghi đồ thị phụ thuộc vào JSON nên không chỉ ra được nút nào làm FCP mô phỏng nhân đôi; vì số mô phỏng
+    dao động hai mức như vậy, đo lại bằng throttling thật ở dưới.
+- **Lighthouse throttling thật** (`--throttling-method=devtools`: DevTools áp RTT 150 ms, 1.6 Mbps, CPU chậm 4×, số đo
+  là đo thật, không mô phỏng; Lighthouse 13.7.0, Edge headless, mobile, 3 lần mỗi bản; build `c777378` từ git worktree
+  tạm, bản sau là bản hiện tại):
+
+  | | Performance | LCP | FCP | CLS | TBT | chunk chính gzip |
+  |---|---|---|---|---|---|---|
+  | Trước (`c777378`) | 66 / 68 / 69 | 5.4 / 5.3 / 5.2 s | 2.8 / 2.6 / 2.5 s | 0 | 380 / 320 / 310 ms | 111.13 kB |
+  | Sau | 66 / 69 / 70 | 5.5 / 5.2 / 5.2 s | 2.8 / 2.5 / 2.6 s | 0 | 330 / 330 / 270 ms | 111.36 kB |
+
+  - Trung vị trước → sau: Performance 68 → 69, LCP 5.3 → 5.2 s, CLS 0 → 0, TBT 320 → 330 ms – không khác biệt đo được.
+  - Phần tử LCP cả hai bản: `p.font-mono` "Software Engineer @ FPT Software" trong hero; ~4.7 s là "element render
+    delay": chờ chunk chính (xong ~1.9 s) → `profile.en` (import động, xong ~3.9–4.2 s) → render + fade-up 0.35 s.
+    Chunk `RevealMotion` tải ~2.1–3.0 s, song song, không làm `profile.en` xong muộn hơn.
+- **Kiểm tra trình duyệt** (bản hiện tại, build `vite preview`; Edge headless qua CDP vì pane của Claude bị ẩn nên
+  không render frame – `--disable-renderer-backgrounding` + `Page.startScreencast` để render đều ~60 frame/giây):
+  - 375/1024/1280/1440 × EN/VI: không có thanh cuộn ngang, không phần tử reveal nào ở màn hình đầu, cuộn hết trang thì
+    21/21 phần tử hiện (`opacity 1`, `transform none`), console sạch; chunk `RevealMotion` tải xong ~100 ms sau khi
+    trang bắt đầu tải (máy local).
+  - Độ trễ: cuộn từng phần tử ra giữa màn hình (tìm lại node mỗi frame vì phần tử được thay), ở 1440/1024/375px:
+    opacity bắt đầu tăng sau tối đa 20 / 20 / 133 ms, xong sau tối đa 484 / 484 / 583 ms (0.6 s + trễ `order`).
+    Lần quét cuộn từng bước 400px có vài phần tử vẫn `0.001` lúc đo sau 900 ms (vd thẻ certifications ở 1440px) nhưng
+    đều hiện khi cuộn tiếp; đo riêng từng phần tử như trên thì không phần tử nào chậm hơn 583 ms.
+  - Giảm chuyển động (`Emulation.setEmulatedMedia`): 0 phần tử `data-reveal` và **không tải** chunk `RevealMotion`.
+  - Media print: 21/21 phần tử in được.
+  - Hover cùng lúc với reveal (chuột thật qua `Input.dispatchMouseEvent`): `translate` của hover và `transform` của
+    Motion là hai thuộc tính riêng nên cộng dồn (24 + 8 = 32px); giữ chuột: bước lớn nhất 2.44 px/frame, không đổi
+    chiều, cuối cùng ở −32 px; rời chuột giữa chừng: bước lớn nhất 3.04 px/frame, vị trí cuối đúng.
+  - Chặn chunk `RevealMotion` (`Network.setBlockedURLs`): hàm nạp trả `StillElement` → 0 phần tử `data-reveal`, mọi
+    nội dung hiện như phần tử thường, console không có lỗi nào (không "Uncaught (in promise)").
+- **Lý do:** cuộn cần biết vị trí phần tử → JS (Motion, theo quyết định animation 2026-12-05). Đưa toàn bộ Motion (trừ
+  `useReducedMotion`) vào chunk lazy giữ chunk đầu trang như trước task. Hero không dùng `Reveal` để không có gì ở màn
+  hình đầu chờ JS hoặc chờ cuộn.
+- **Đã loại:** `motion.*` thường (cả bộ tính năng vào chunk đầu); `m` + `LazyMotion` ở gốc app (+13.7 kB chunk đầu, xem
+  lịch sử); chỉ tách `m` (+8.25 kB còn lại do LazyMotion ở gốc); `MotionConfig reducedMotion="user"` (vẫn chạy opacity
+  khi giảm chuyển động); stagger theo cha (`staggerChildren`) – lưới dài trên điện thoại sẽ chạy cả thẻ còn ở ngoài
+  màn hình; CSS `animation-timeline: view()` (đã loại ở task 7).
+- **Xem lại khi:**
+  - LCP thật 5.2 s dưới throttling devtools là **chuyện có từ trước task này**: chuỗi chunk chính → `profile.en` →
+    render hero. Trước khi deploy/đo tên miền thật: cân nhắc `modulepreload` cho chunk profile của ngôn ngữ mặc định
+    hoặc đưa nội dung hero vào chunk chính.
+  - `useReducedMotion()` của Motion chỉ đọc lúc phần tử mount (`useState`, có `TODO` trong mã Motion), không cập nhật
+    khi người dùng đổi cài đặt lúc trang đang mở: phần chưa cuộn tới vẫn trồi lên 24px. Nếu cần theo thời gian thực
+    thì viết hook riêng bằng `useSyncExternalStore` + `matchMedia('(prefers-reduced-motion: reduce)')`.

@@ -155,4 +155,13 @@
        never covers the section. Smooth scrolling only when the visitor has not asked for reduced motion. */
     @apply scroll-pt-24 motion-safe:scroll-smooth;
   }
+
+  /* Printing the CV: content revealed on scroll (components/ui/Reveal.tsx) that was never scrolled to still has
+     Motion's start style inline (transparent, 24px lower). !important is the only way a stylesheet beats it. */
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 }

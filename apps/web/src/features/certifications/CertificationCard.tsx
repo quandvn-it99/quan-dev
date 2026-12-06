@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
 import { ContentDateText } from '../../components/ui/ContentDateText';
 import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
+import { Reveal } from '../../components/ui/Reveal';
 import type { CertificationItem } from '../../content/profileTypes';
 import { cn } from '../../lib/cn';
 import {
@@ -22,6 +23,8 @@ type CertificationCardProps = {
   certification: CertificationItem;
   /** Colours of an earned certification; one still in preparation ignores it and is grey. */
   accent: CertificationAccent;
+  /** Position in the grid (0 first), for the one-by-one scroll reveal. */
+  order: number;
 };
 
 /**
@@ -29,13 +32,15 @@ type CertificationCardProps = {
  * verification link when there is one. A certification in preparation also gets a dashed border and an
  * hourglass icon, so the difference does not rely on colour alone.
  */
-export function CertificationCard({ certification, accent }: CertificationCardProps) {
+export function CertificationCard({ certification, accent, order }: CertificationCardProps) {
   const { t } = useTranslation();
   const isEarned = certification.earnedDate !== null;
   const colors = isEarned ? accent : CERTIFICATION_PENDING_ACCENT;
 
   return (
-    <li
+    <Reveal
+      as="li"
+      order={order}
       className={cn(
         CERTIFICATION_CARD_CLASS,
         CARD_HOVER_CLASS,
@@ -88,6 +93,6 @@ export function CertificationCard({ certification, accent }: CertificationCardPr
           </a>
         )}
       </div>
-    </li>
+    </Reveal>
   );
 }

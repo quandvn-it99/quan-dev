@@ -70,6 +70,26 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
+          // The page animates with m.* inside <LazyMotion strict> (src/components/ui/RevealMotion.tsx). motion.* would pull
+          // every Motion feature into the first JavaScript file; LazyMotion strict only throws outside production,
+          // so the import is blocked here to fail `pnpm lint` and CI as well.
+          paths: [
+            {
+              name: 'motion/react',
+              importNames: ['motion'],
+              message:
+                'Use m.* from motion/react (inside LazyMotion, see RevealMotion.tsx), not motion.*.',
+            },
+            {
+              name: 'motion/react-client',
+              message:
+                'Use m.* from motion/react (inside LazyMotion, see RevealMotion.tsx), not motion.*.',
+            },
+            {
+              name: 'framer-motion',
+              message: 'Import from motion/react and use m.*.',
+            },
+          ],
           patterns: [
             {
               group: ['**/content/data/*', './data/*'],

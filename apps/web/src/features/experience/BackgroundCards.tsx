@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
 import { DateRange } from '../../components/ui/DateRange';
+import { Reveal } from '../../components/ui/Reveal';
 import type { EducationItem, SpokenLanguage } from '../../content/profileTypes';
 import { cn } from '../../lib/cn';
 import {
@@ -28,7 +29,7 @@ export function BackgroundCards({ education, languages }: BackgroundCardsProps) 
   return (
     <div className={BACKGROUND_GRID_CLASS}>
       {education.length > 0 && (
-        <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+        <Reveal className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
           <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.educationLabel')}</h3>
           {/* A list even with one school today: it is a list of schools. */}
           <ul role="list" className="flex flex-col gap-4">
@@ -46,11 +47,11 @@ export function BackgroundCards({ education, languages }: BackgroundCardsProps) 
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       )}
 
       {languages.length > 0 && (
-        <div className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
+        <Reveal order={1} className={cn(BACKGROUND_CARD_CLASS, CARD_HOVER_CLASS)}>
           <h3 className={BACKGROUND_LABEL_CLASS}>{t('experience.languagesLabel')}</h3>
           {/* Names are already in the page language ("Vietnamese" / "Tiếng Việt"), so no lang attribute. */}
           <ul role="list" className="flex flex-col gap-1.5 text-lg">
@@ -60,7 +61,7 @@ export function BackgroundCards({ education, languages }: BackgroundCardsProps) 
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       )}
     </div>
   );
