@@ -78,6 +78,10 @@
     khoá cổng 5173 tương tự.
 - Lighthouse: cách đo (Edge headless, `--port`, `--user-data-dir` riêng, 3 lần lấy trung vị) ở mục Lighthouse của
   `docs/DECISIONS.md`. Build với `VITE_SITE_URL=http://localhost:4173`. Điểm Performance tụt mà LCP không đổi: so
-  `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code.
+  `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code. Số mô
+  phỏng (Lantern) nhảy hai mức (vd LCP 0.8 / 1.6 s) mà không do máy bận: đo thêm `--throttling-method=devtools` (số đo
+  thật, chậm hơn nhiều nên chỉ so trước/sau cùng cách đo) và xem phần tử LCP trước khi đổ cho thay đổi mới.
+  Thêm thư viện/import vào component: so gzip chunk chính (`index-*.js`) với `main`; tăng thì tìm nguồn bằng build
+  tạm `--sourcemap` + `source-map-js` (có sẵn trong node_modules), không cài plugin phân tích.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
 - Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.

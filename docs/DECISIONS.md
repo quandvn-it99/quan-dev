@@ -598,6 +598,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - jsdom không nạp `src/styles/index.css`, nên luật in chỉ kiểm tra được trên trình duyệt.
 - **Đo Lighthouse mobile – chunk JS chính (gzip):** main 111.13 kB → bản đầu 124.81 → tách `m` 119.38 → hiện tại
   **111.36 kB** (+0.23 kB so với main: `useReducedMotion` + `React.lazy`/`Suspense` + chunk `rolldown-runtime` 0.35 kB).
+  Sau khi thêm hẹn giờ 4 s (review lần 2): **111.44 kB** (+0.08 kB). Lighthouse dưới đây đo trước khi thêm hẹn giờ.
 - **Lighthouse mô phỏng (Lantern, mặc định)** – bản đầu, cách đo như mục 12a, `VITE_SITE_URL=http://localhost:4173`:
   - Trước (`c777378`, 3 lần): 100 / 100 / 100 / 100, LCP 0.8 s, CLS 0, TBT trung vị 70 ms, `benchmarkIndex` 1443–1641.
   - Sau (6 lần): Performance trung vị 99 (93–100); CLS 0; TBT trung vị 85 ms. LCP/FCP mô phỏng 0.8 s ở 4/6 lần,
