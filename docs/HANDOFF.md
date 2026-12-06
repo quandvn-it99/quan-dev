@@ -6,8 +6,8 @@
 **Cập nhật:** 2026-12-06
 **Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
 **Production:** `https://nhatquan.dev` đã lên (HTTP 200, kiểm tra 2026-12-06).
-**Nhánh đang làm:** `chore/p1-layout-scale` (bố cục gọn hơn ở 100%, chưa commit)
-**PR đang mở:** _không_
+**Nhánh đang làm:** `chore/p1-layout-scale` (bố cục gọn hơn ở 100%: `249714d` đã push; commit sửa sau `/review` chưa push)
+**PR đang mở:** #41 – Scale desktop layout to 90% with shared layout tokens
 
 ## Đã xong
 
@@ -28,10 +28,10 @@
 
 ## Đang dở
 
-- Bố cục gọn hơn ở 100% (`chore/p1-layout-scale`, **xong code, chưa commit**): từ `lg` mọi thứ ≈ 0.9 bản đầu
+- Bố cục gọn hơn ở 100% (`chore/p1-layout-scale`, **PR #41**, commit `249714d` + commit sửa sau `/review`): từ `lg` mọi thứ ≈ 0.9 bản đầu
   (container 1152, h1 80, avatar 324, section 88, h2 40, header 74, chữ thân bài 14.4/16.2). Token + utility
   `page-container`/`page-section` trong `apps/web/src/styles/layout.css` (Phase 2 chuyển sang `packages/`). Chi tiết:
-  DECISIONS "Bố cục gọn hơn ở 100%". format/lint/typecheck/test và e2e xanh (chạy lại sau phần padding thẻ). Tiếp: `/git-commit`.
+  DECISIONS "Bố cục gọn hơn ở 100%". format/lint/typecheck/test và e2e xanh. Tiếp: push commit sửa sau `/review`, chờ CI PR #41, rồi `/git-merge`.
   Padding thẻ, ô icon/icon, chấm timeline, dải tech, `gap` lưới (20 → 18, 28 → 25.2, 40 → 36), banner dự án (220 →
   198px, chữ 56 → 50.4): `*-scaled-*` (`--spacing-scaled`, ×0.9 từ `lg`) + `--text-banner`. Giữ: vùng bấm, nhãn mono, badge.
   Token mới phải thêm vào `extendTailwindMerge` trong `lib/cn.ts` (nếu không `cn()` xoá `text-body-sm` cạnh màu chữ).
@@ -61,7 +61,7 @@
   `profile.<lang>.json` (`hero.displayName`). Đổi các chỗ này thì chạy lại `pnpm e2e`.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút, chi tiết rộng như bản EN (712px); kỹ năng 4 nhóm; kinh nghiệm 2 công việc, 4 dòng highlight;
   dự án 3 thẻ; chứng chỉ 4 thẻ; liên hệ: nút email + sao chép + 3 link. Đổi nội dung thì xem lại.
-- Header cao 74px (từ `lg`) / 73px (mobile), `scroll-padding-top` 88px (từ `lg`) / 96px. Menu mobile chưa đóng khi bấm ra ngoài.
+- Header cao 72px + 1px viền (điện thoại) / 74px + 1px viền (từ `lg`), `scroll-padding-top` 88px (từ `lg`) / 96px. Menu mobile chưa đóng khi bấm ra ngoài.
 - Chỗ hở đã biết, chưa sửa:
   - ESLint chưa chặn `import('../data/…')` từ thư mục con của `content/` (regex `NO_DYNAMIC_CONTENT_DATA_IMPORT`).
   - `getExperienceDuration` tính cả khoảng nghỉ; thêm công việc cũ đã kết thúc thì gộp các khoảng thời gian.

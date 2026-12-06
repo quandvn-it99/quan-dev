@@ -47,7 +47,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/6 bg-background/60 backdrop-blur-md">
-      {/* 73px high on phones (44px button + py-3.5), 74px from lg (54px language switcher + py-2.5). */}
+      {/* Height: 72px + 1px border on phones (44px menu button + py-3.5), 74px + 1px border from lg (54px language
+          switcher + py-2.5). */}
       <div className="page-container flex items-center justify-between gap-4 py-3.5 lg:py-2.5">
         {/* Brand mark, not translated (see .claude/rules/frontend.md). Accessible name: "nhatquan.dev". */}
         <a

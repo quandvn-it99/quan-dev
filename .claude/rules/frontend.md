@@ -67,8 +67,10 @@ src/
 - Bố cục trang (lý do: DECISIONS "Bố cục gọn hơn ở 100%"): khung rộng hết trang dùng `page-container` (chiều rộng
   `max-w-page` + lề `--spacing-page-gutter`), khoảng cách dọc section dùng `page-section`; không viết lại
   `mx-auto max-w-7xl px-4 sm:px-6 xl:px-8`. h1 trang dùng `text-display`, h2 section `text-section-title`, chữ phụ
-  15px `text-body-sm`. Token nằm ở `src/styles/layout.css` (dùng chung cho app learn sau này); đổi kích thước theo
-  breakpoint thì sửa biến trong file đó, không thêm `lg:` rải rác ở component.
+  15px `text-body-sm`. Token nằm ở `src/styles/layout.css` (dùng chung cho app learn sau này): đổi chiều rộng trang,
+  lề, khoảng cách section và cỡ chữ token theo breakpoint thì sửa biến trong file đó, không thêm `lg:` ở từng
+  component. Kích thước riêng của một component (hero: gap, padding, avatar, bio; header: padding) được dùng `lg:`
+  tại chỗ.
   - Bên trong thẻ (padding, ô icon, icon, vị trí phụ thuộc padding) và dải tech dùng `p-scaled-*`/`px-scaled-*`/
     `py-scaled-*`/`top-scaled-*`/`size-scaled-*` (cùng thang số Tailwind, ×0.9 từ `lg`). Vùng bấm (`min-h-11`, `size-11`)
     giữ utility thường. Khoảng cách giữa thẻ (`gap-scaled-*`) và banner (`h-scaled-*`) cũng co.
