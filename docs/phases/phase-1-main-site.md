@@ -101,7 +101,8 @@ apps/web/
 14. `test/p1-playwright-e2e` (PR #35, xong)
     - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
     - Thêm check `E2E – Playwright + axe` vào ruleset `protect-main` của `main` (đã làm 2026-12-06)
-15. `chore/p1-deploy` – Cloudflare Pages (cấu hình: DECISIONS "Hosting: Cloudflare Pages")
+15. `chore/p1-deploy` – Cloudflare Pages (cấu hình: DECISIONS "Hosting: Cloudflare Pages"; phần repo PR #40, xong;
+    production đã lên 2026-12-06, còn kiểm tra sau deploy)
     - Trong repo: `VITE_LEARN_URL` tuỳ chọn, trống thì Header ẩn link "Practice English" (production ẩn tới Phase 2);
       ghi DECISIONS, comment `ci.yml`, ROADMAP, HANDOFF, CLAUDE.md
     - Người dùng (sau khi PR merge): tạo project Pages nối repo, preview = None, biến môi trường, gắn `nhatquan.dev`
@@ -109,6 +110,8 @@ apps/web/
       `sitemap.xml`, canonical/`og:url`, `og-image.jpg`, chuyển `http` → `https`; người dùng chạy Facebook Sharing
       Debugger + LinkedIn Post Inspector
     - Ngoài phạm vi: DNS/cấu hình `learn.`, tracking/analytics, `_headers`/`_redirects`, trang 404
+16. `chore/p1-layout-scale` (PR #41, xong): bố cục từ `lg` bằng 90% bản đầu, token + utility trong
+    `src/styles/layout.css` (DECISIONS "Bố cục gọn hơn ở 100%")
 
 ## Điểm cần học trong phase này
 
