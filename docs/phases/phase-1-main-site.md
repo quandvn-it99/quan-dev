@@ -96,9 +96,9 @@ apps/web/
     - 12b. `feat/p1-scroll-reveal` (PR #33, xong): chỉ animation khi cuộn (Motion, `Reveal` + chunk lazy `RevealMotion`). Nền đốm sáng + lưới chấm đã làm ở task 6
       (`PageBackground.tsx`)
 13. _(gộp vào 12a)_
-14. `test/p1-playwright-e2e`
+14. `test/p1-playwright-e2e` (PR #35, xong)
     - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
-    - Thêm check `E2E – Playwright + axe` vào branch protection của `main`
+    - Thêm check `E2E – Playwright + axe` vào ruleset `protect-main` của `main` (đã làm 2026-12-06)
 15. `chore/p1-deploy`
 
 ## Điểm cần học trong phase này

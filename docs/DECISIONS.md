@@ -50,7 +50,7 @@ Mỗi mục: ngày · quyết định · lý do · phương án đã loại. Mu�
 - **Lý do:** GitHub Free chỉ cho bật branch protection/ruleset với repo public. Đây là CV online nên code public cũng là một phần portfolio; repo không chứa secret (quy tắc cấm commit `.env`, connection string thật vẫn giữ nguyên). Dùng ruleset (cách GitHub khuyên dùng) thay cho branch protection kiểu cũ.
 - **Luật:** cấm xoá `main`; bắt buộc PR với 0 approval (tác giả không tự approve được) và chỉ cho squash merge (khớp `/git-merge`); bắt buộc check `Web – lint, typecheck, test, build` và `E2E – Playwright + axe` (check e2e thêm ngày 2026-12-06, task 14); cấm force push; không ai được bypass.
 - **Đã loại:** giữ private + GitHub Pro (tốn phí cho dự án cá nhân); giữ private không bảo vệ `main` (CI đỏ vẫn merge được).
-- **Xem lại khi:** thêm check bắt buộc mới (e2e ở task 14, backend ở Phase 3) → thêm vào ruleset.
+- **Xem lại khi:** thêm check bắt buộc mới (backend ở Phase 3) → thêm vào ruleset.
 
 ## 2026-12-04 · Commit squash trên `main` dùng Conventional Commits + `(#số)`
 
