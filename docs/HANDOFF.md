@@ -73,3 +73,10 @@ _Không có._
 - Ảnh chụp các dự án: **1280×720 WebP**, `apps/web/public/images/projects/<id>.webp`, điền `imageUrl` ở cả hai file
 - Link công khai của dự án / link xác minh của 4 chứng chỉ (nếu có): điền `url` / `credentialUrl` ở cả hai file
 - **Không đưa số điện thoại lên web/repo** (repo public).
+- **E2E đỏ 5/8 một lần, chưa rõ nguyên nhân** (2026-12-06, nhánh `chore/p1-avatar-glow`): chạy 1.1 phút thay vì
+  ~10 s, đúng lúc máy rất bận (Lighthouse ngay trước đó đo `benchmarkIndex` ~300). Không biết test nào lỗi: lần chạy
+  lại xoá `test-results/` (trace) trước khi đọc. Không tái hiện được: 3 lần chạy thường 8/8 xanh, `--repeat-each=5`
+  khi đốt 12 rồi 36 luồng CPU đều 40/40 xanh. Chưa `test.fixme` vì không biết test nào. Lỗi lặp lại thì **đọc
+  `apps/web/test-results/` và `playwright-report/` trước khi chạy lại** (lần chạy sau ghi đè).
+- Nếu CI e2e đỏ: tải artifact `playwright-report` (gồm `playwright-report/` + `test-results/`, giữ 7 ngày) trước khi
+  chạy lại job.

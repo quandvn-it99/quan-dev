@@ -38,12 +38,21 @@ export function HeroAvatar({
 
   return (
     <div className={cn('relative shrink-0', HERO_AVATAR_SIZE_CLASS)}>
-      {/* Soft glow behind the ring, rotating slower than the ring itself. */}
+      {/* Decorative layers behind the photo, back to front. All absolute (the layout never changes) and
+          pointer-events-none (they never catch clicks); the hero section clips them sideways (overflow-x-clip).
+          1. Still teal/violet/amber glow: 140% of the avatar (-20% on each side). */}
       <div
         aria-hidden="true"
-        className="absolute -inset-7 rounded-full bg-gradient-accent-conic opacity-35 blur-[40px] motion-safe:animate-spin-glow"
+        className="pointer-events-none absolute -inset-[20%] rounded-full bg-avatar-glow"
       />
-      {/* The rotating gradient ring: a full gradient disc, covered by the photo circle 6px inside it. */}
+      {/* 2. Soft light ring, 124% of the avatar, turning slower than the ring below. With reduced motion it
+          stays still and keeps its gradient. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-[12%] rounded-full bg-gradient-accent-conic avatar-ring-mask opacity-50 motion-safe:animate-spin-glow"
+      />
+      {/* 3. The rotating gradient ring: a full gradient disc, covered by the photo circle 6px inside it. Only
+          layers 2 and 3 rotate; the photo circle below does not. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 rounded-full bg-gradient-accent-conic motion-safe:animate-spin-ring"
