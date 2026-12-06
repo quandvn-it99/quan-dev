@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-06
 **Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
-**Nhánh đang làm:** _không_ (bắt đầu task 15 từ `main`)
+**Nhánh đang làm:** `chore/p1-avatar-glow`
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -73,10 +73,19 @@ _Không có._
 - Ảnh chụp các dự án: **1280×720 WebP**, `apps/web/public/images/projects/<id>.webp`, điền `imageUrl` ở cả hai file
 - Link công khai của dự án / link xác minh của 4 chứng chỉ (nếu có): điền `url` / `credentialUrl` ở cả hai file
 - **Không đưa số điện thoại lên web/repo** (repo public).
-- **E2E đỏ 5/8 một lần, chưa rõ nguyên nhân** (2026-12-06, nhánh `chore/p1-avatar-glow`): chạy 1.1 phút thay vì
-  ~10 s, đúng lúc máy rất bận (Lighthouse ngay trước đó đo `benchmarkIndex` ~300). Không biết test nào lỗi: lần chạy
-  lại xoá `test-results/` (trace) trước khi đọc. Không tái hiện được: 3 lần chạy thường 8/8 xanh, `--repeat-each=5`
-  khi đốt 12 rồi 36 luồng CPU đều 40/40 xanh. Chưa `test.fixme` vì không biết test nào. Lỗi lặp lại thì **đọc
-  `apps/web/test-results/` và `playwright-report/` trước khi chạy lại** (lần chạy sau ghi đè).
+- **E2E chập chờn cục bộ, nghi do thiếu CPU, chưa tái hiện được** (2026-12-06, nhánh `chore/p1-avatar-glow`):
+  - Từng đỏ **3/8 một lần** (có trace): menu cuộn (`expect.poll` 5 s, đọc được 107 thay vì 96 khi đang cuộn mượt), dải
+    tech (`expect.poll` 'running' 5 s), axe dải tech (quá 30 s). Trace: một `evaluate` đơn giản mất 8–11 s, đóng
+    context 26 s → renderer bị đói CPU (lúc đó có thêm `vite` dev cổng 5173 ăn >1 nhân). **Chạy lại xanh 8/8**, kể cả
+    lần sau khi cổng 5173 đã trống (8/8, 15.3 s).
+  - Trước đó đỏ 5/8 một lần, lúc máy rất bận (Lighthouse ngay trước, `benchmarkIndex` ~300), chạy 1.1 phút thay vì
+    ~10 s; không có trace (lần chạy lại xoá `test-results/` trước khi đọc).
+  - Không tái hiện được: chạy thường 8/8 xanh nhiều lần, `--repeat-each=5` khi đốt 12 rồi 36 luồng CPU đều 40/40 xanh.
+  - Không do quầng/vòng sáng của nhánh này: trang đứng yên tốn ~120% một nhân CPU trong Headless Shell ở cả `main` lẫn
+    nhánh này (dựng hình bằng CPU cho mọi animation), main thread ~45 ms/s như nhau. 6 worker ≈ 7 nhân → dễ nghẽn khi
+    máy bận.
+  - Người dùng chốt: **giữ nguyên test**, không nới timeout, không thêm retries. Lỗi lặp lại thì **đọc
+    `apps/web/test-results/` và `playwright-report/` trước khi chạy lại** (lần chạy sau ghi đè), tắt server dev đang
+    chạy rồi mới kết luận.
 - Nếu CI e2e đỏ: tải artifact `playwright-report` (gồm `playwright-report/` + `test-results/`, giữ 7 ngày) trước khi
   chạy lại job.
