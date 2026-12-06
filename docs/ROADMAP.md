@@ -24,7 +24,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Không render `<ul>` rỗng cho projects, experience, skills (PR #29; thẻ học vấn/ngoại ngữ rỗng ẩn cả thẻ, dải tech ẩn khi rỗng)
 - [ ] Animation khi cuộn (Motion), tôn trọng reduced-motion (chỉ phần cuộn; nền đốm sáng đã làm ở task 6)
 - [ ] Responsive (375px → 1440px)
-- [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
+- [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (PR #31, task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
 - [ ] Vitest + Testing Library cho component chính
 - [ ] Playwright e2e + axe accessibility (bật job e2e trong CI)

@@ -89,7 +89,7 @@ e2e/
     - Khác thiết kế: bỏ nút Zalo (gắn số điện thoại); thêm nút sao chép email + lời mời ngắn; icon lucide chung cho
       LinkedIn/GitHub/Facebook; cỡ h2 giữ như các section khác (thiết kế 36–64px)
 12. Tách 2 PR, làm tuần tự (12a merge xong mới plan 12b):
-    - 12a. `feat/p1-seo-meta` (gộp task 13 cũ): title/description/Open Graph/JSON-LD sinh lúc build
+    - 12a. `feat/p1-seo-meta` (PR #31, xong; gộp task 13 cũ): title/description/Open Graph/JSON-LD sinh lúc build
       (`build/seoPlugin.ts`, URL từ `VITE_SITE_URL`), title + description đổi theo ngôn ngữ, favicon bằng path,
       `site.webmanifest`, `robots.txt` + `sitemap.xml`, ảnh OG + icon PNG vẽ bằng `build/og-image/`, đo Lighthouse
       mobile trước/sau (không cần sửa LCP, xem DECISIONS)
