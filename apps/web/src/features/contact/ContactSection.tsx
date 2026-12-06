@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Section } from '../../components/layout/Section';
 import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
+import { Reveal } from '../../components/ui/Reveal';
 import { SECTION_ID } from '../../content/navigation';
 import type { ContactInfo } from '../../content/profileTypes';
 import { useProfile } from '../../hooks/useProfile';
@@ -61,7 +62,8 @@ function ContactDetails({ contact }: ContactDetailsProps) {
   const links = CONTACT_LINKS.filter((link) => contact[link.field] !== '');
 
   return (
-    <div className={CONTACT_BODY_CLASS}>
+    // One step after the heading (order 1), which reveals with Section.
+    <Reveal order={1} className={CONTACT_BODY_CLASS}>
       {contact.email !== '' && (
         <div className={CONTACT_EMAIL_ROW_CLASS}>
           {/* The visible email is the link's name, so it can also be selected and copied by hand. */}
@@ -96,6 +98,6 @@ function ContactDetails({ contact }: ContactDetailsProps) {
           ))}
         </ul>
       )}
-    </div>
+    </Reveal>
   );
 }

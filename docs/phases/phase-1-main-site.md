@@ -93,7 +93,7 @@ e2e/
       (`build/seoPlugin.ts`, URL từ `VITE_SITE_URL`), title + description đổi theo ngôn ngữ, favicon bằng path,
       `site.webmanifest`, `robots.txt` + `sitemap.xml`, ảnh OG + icon PNG vẽ bằng `build/og-image/`, đo Lighthouse
       mobile trước/sau (không cần sửa LCP, xem DECISIONS)
-    - 12b. `feat/p1-scroll-animations`: chỉ animation khi cuộn (Motion). Nền đốm sáng + lưới chấm đã làm ở task 6
+    - 12b. `feat/p1-scroll-reveal`: chỉ animation khi cuộn (Motion, `Reveal`). Nền đốm sáng + lưới chấm đã làm ở task 6
       (`PageBackground.tsx`)
 13. _(gộp vào 12a)_
 14. `test/p1-playwright-e2e`

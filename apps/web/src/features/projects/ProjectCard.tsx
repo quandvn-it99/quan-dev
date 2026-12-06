@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
 import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
+import { Reveal } from '../../components/ui/Reveal';
 import type { ProjectItem } from '../../content/profileTypes';
 import { cn } from '../../lib/cn';
 import {
@@ -20,17 +21,19 @@ type ProjectCardProps = {
   project: ProjectItem;
   /** Gradient shown when the project has no screenshot; only the gradients declared in PROJECT_BANNERS. */
   bannerClass: (typeof PROJECT_BANNERS)[number];
+  /** Position in the grid (0 first), for the one-by-one scroll reveal. */
+  order: number;
 };
 
 /**
  * One project: screenshot (or a gradient banner with the name) on top, then name, category, description,
  * tech stack and, when there is one, a link to the live project.
  */
-export function ProjectCard({ project, bannerClass }: ProjectCardProps) {
+export function ProjectCard({ project, bannerClass, order }: ProjectCardProps) {
   const { t } = useTranslation();
 
   return (
-    <li className={cn(PROJECT_CARD_CLASS, CARD_HOVER_CLASS)}>
+    <Reveal as="li" order={order} className={cn(PROJECT_CARD_CLASS, CARD_HOVER_CLASS)}>
       {project.imageUrl !== null ? (
         <img
           src={project.imageUrl}
@@ -82,6 +85,6 @@ export function ProjectCard({ project, bannerClass }: ProjectCardProps) {
           </a>
         )}
       </div>
-    </li>
+    </Reveal>
   );
 }

@@ -27,6 +27,7 @@ export function CertificationsSection() {
             <CertificationCard
               key={certification.id}
               certification={certification}
+              order={index}
               accent={
                 CERTIFICATION_ACCENTS[index % CERTIFICATION_ACCENTS.length] ??
                 CERTIFICATION_ACCENTS[0]

@@ -78,6 +78,14 @@ src/
     `--animate-*` + `@keyframes` trong `@theme` của `src/styles/index.css`, dùng trong component **chỉ** với tiền tố
     `motion-safe:` (`motion-safe:animate-fade-up`); hover dịch chuyển cũng vậy (`motion-safe:hover:-translate-y-0.5`).
   - Theo cuộn hoặc theo tương tác cần JS (xuất hiện khi cuộn, kéo, chuyển trạng thái): Motion, kiểm tra `useReducedMotion`.
+    - Xuất hiện khi cuộn: dùng `components/ui/Reveal.tsx` (`as="li"` cho thẻ trong `<ul>`/`<ol>`, `order={index}` cho
+      thẻ cùng hàng), không viết `whileInView` riêng. Chỉ cho nội dung dưới hero, không cho khung xương.
+    - `m.*` và `LazyMotion` chỉ nằm trong `components/ui/RevealMotion.tsx` (chunk lazy, `LazyMotion strict` mỗi phần
+      tử); không import tĩnh `m`/`LazyMotion`/`domAnimation` ở file khác (kéo ~13 kB gzip vào chunk đầu trang, kiểm tra
+      gzip chunk chính khi build); ESLint chặn các import đó ngoài `RevealMotion.tsx` và chặn `motion.*` ở mọi nơi.
+      Đổi luật `no-restricted-imports` thì sửa trong `restrictedImports()` của `eslint.config.js` (block theo file
+      thay toàn bộ options). Chỉ animate `opacity`/`transform` (không CLS). Thẻ có hover nhấc lên vẫn dùng `translate` của Tailwind – cộng dồn với
+      `transform` của Motion, không giành nhau.
   - Nội dung tự chạy quá 5 giây (dải chạy ngang…): có nút tạm dừng (`aria-pressed`, nhãn cố định) – WCAG 2.2.2.
     Dừng bằng `animation-play-state` luôn kèm variant (`motion-safe:hover:`, `motion-safe:group-data-paused:`) để quy
     tắc đứng sau `motion-safe:animate-*` trong CSS (shorthand `animation:` đặt lại `running`). Không dừng theo

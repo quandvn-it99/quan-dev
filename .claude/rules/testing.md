@@ -30,6 +30,17 @@
     'writeText')`. Giả lập trình duyệt không có API: `Reflect.deleteProperty(navigator, 'clipboard')` và assert
     `'clipboard' in navigator` là `false` trước khi render.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
+  - `setup.ts` cũng cài `matchMedia` giả và đặt **giảm chuyển động** trước mỗi test: `Reveal` render phần tử thường, test
+    component không tải chunk `RevealMotion`. Test animation thật: `setPrefersReducedMotion(false)`
+    (`src/test/reducedMotion.ts`) + `stubIntersectionObserver()` (`src/test/intersectionObserver.ts`, jsdom không có
+    IO) + `MotionGlobalConfig.skipAnimations`. Phần tử tạm của `Suspense` được thay bằng phần tử Motion (node mới):
+    tìm lại phần tử và gọi `scrollIntoView` trong `waitFor`. Motion để `opacity: 0.001` lúc ẩn nên `toBeVisible()`
+    không phân biệt được – đọc `element.style.opacity`. Chunk lazy lỗi: `vi.resetModules()` + `vi.doMock('./X', () =>
+    { throw … })` rồi `await import` lại component (`React.lazy` nhớ kết quả theo module); chunk treo: `vi.doMock`
+    trả `new Promise(() => undefined)` + `setupFakeTimers()`. Mẫu: `Reveal.test.tsx`.
+  - Motion giữ **một IntersectionObserver cho cả file test** (theo `document`, không `disconnect`):
+    `stubIntersectionObserver` giữ danh sách observer suốt file, chỉ gỡ global sau mỗi test. Từ test thứ hai chunk lazy
+    đã nạp nên phần tử Motion có thể render ngay (không qua phần tử tạm) – đừng assert phải có bước thay phần tử.
   - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin
@@ -39,6 +50,11 @@
   - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
   - chạy trên Chromium desktop và một kích thước điện thoại
 - Kiểm tra trên trình duyệt (pane của Claude, cấu hình `web-preview` sau khi build):
+  - Pane bị ẩn hoặc cửa sổ app không trong tầm nhìn: rAF chạy ~1 frame/giây hoặc dừng hẳn, IntersectionObserver không
+    báo → animation/reveal trông như "kẹt". Đo trước số frame/giây (rAF trong 1 s). Không đủ thì dùng Edge headless qua
+    CDP (WebSocket của Node, `--remote-debugging-port`, cờ `--disable-renderer-backgrounding`, và
+    `Page.startScreencast` để render đều frame); chuột thật bằng `Input.dispatchMouseEvent`, giảm chuyển động/in bằng
+    `Emulation.setEmulatedMedia`. Không sửa code vì lỗi chỉ thấy trong công cụ đo.
   - Kích thước: 375, 1024, 1280, 1440px; đổi giao diện chữ thì xem **cả EN và VI**. Kiểm tra không có thanh cuộn ngang
     (`scrollWidth > clientWidth`).
   - Pane có thể chạy chậm animation: ảnh chụp ngay sau khi tải có thể trống hoặc chữ còn mờ → chụp lại vài lần.

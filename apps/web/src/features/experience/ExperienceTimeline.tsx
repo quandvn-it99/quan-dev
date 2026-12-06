@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
 import { DateRange } from '../../components/ui/DateRange';
+import { Reveal } from '../../components/ui/Reveal';
 import type { ExperienceItem } from '../../content/profileTypes';
 import { cn } from '../../lib/cn';
 import {
@@ -31,7 +32,8 @@ export function ExperienceTimeline({ jobs }: ExperienceTimelineProps) {
           const accent = TIMELINE_ACCENTS[index % TIMELINE_ACCENTS.length] ?? TIMELINE_ACCENTS[0];
 
           return (
-            <li key={job.id} className={cn(TIMELINE_CARD_CLASS, CARD_HOVER_CLASS)}>
+            // One job per row: each card reveals on its own when it reaches the screen, so no stagger (order).
+            <Reveal as="li" key={job.id} className={cn(TIMELINE_CARD_CLASS, CARD_HOVER_CLASS)}>
               <span aria-hidden="true" className={cn(TIMELINE_DOT_CLASS, accent.dot)} />
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                 <h3 className={JOB_TITLE_CLASS}>{job.role}</h3>
@@ -55,7 +57,7 @@ export function ExperienceTimeline({ jobs }: ExperienceTimelineProps) {
                   ))}
                 </ul>
               )}
-            </li>
+            </Reveal>
           );
         })}
       </ol>

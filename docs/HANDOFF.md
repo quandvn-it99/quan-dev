@@ -5,7 +5,7 @@
 
 **Cập nhật:** 2026-12-06
 **Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
-**Nhánh đang làm:** _chưa có_
+**Nhánh đang làm:** `feat/p1-scroll-reveal`
 **PR đang mở:** _không_
 
 ## Đã xong
@@ -25,18 +25,20 @@
 
 ## Đang dở
 
-_Không có_
+- Task 12b `feat/p1-scroll-reveal`: code + test + tài liệu xong, format/lint/typecheck/test xanh, **chưa commit**.
+  `motion@^15.0.1`, `components/ui/Reveal.tsx` (chunk chính, chỉ `useReducedMotion`) + `RevealMotion.tsx` (chunk lazy,
+  `LazyMotion strict`), ESLint chặn `motion.*`, CSS in. Chunk chính 111.36 kB gzip (main 111.13). Số đo Lighthouse +
+  kiểm tra trình duyệt: DECISIONS mục "Hiện dần khi cuộn (task 12b)".
 
 ## Lưu ý cho task sau
 
 - **Máy local cần `apps/web/.env.local`** có `VITE_LEARN_URL` và `VITE_SITE_URL` (Claude không đọc/ghi `.env*`). Build
   khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev'; $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`.
   Đo Lighthouse/xem bản build trên `web-preview` thì build với `VITE_SITE_URL=http://localhost:4173`.
-- **Task 12b – animation khi cuộn:**
-  - Lighthouse mobile (DECISIONS): 96 / 100 / 100 / 100, LCP 0.8 s. Phần tử LCP là logo header vì `<h1>` và avatar
-    fade-up từ `opacity: 0`. Thêm animation cuộn thì đo lại; Performance < 90 thì preload avatar hoặc bỏ fade-up khối
-    avatar. Máy bận làm TBT tăng (xem `benchmarkIndex` trong JSON trước khi kết luận).
-  - Không làm phần tử phía trên màn hình đầu (hero) phụ thuộc vào cuộn; tôn trọng `useReducedMotion`.
+- **Lighthouse mobile sau 12b** (DECISIONS): mô phỏng (Lantern) trung vị 99, CLS 0, LCP 0.8 s (2/6 lần 1.6 s, không do
+  máy bận hay reveal). Throttling thật (`--throttling-method=devtools`) trước/sau như nhau: Performance 68 → 69, LCP
+  5.3 → 5.2 s – LCP chờ chuỗi chunk chính → `profile.en` (có từ trước); trước deploy cân nhắc `modulepreload` chunk
+  profile. Máy bận làm TBT tăng (xem `benchmarkIndex` trong JSON trước khi kết luận).
 - **Ảnh OG / icon:** đổi tên, chức danh, tech, avatar, tên miền hoặc favicon thì vẽ lại bằng
   `http://localhost:5173/build/og-image/` (README trong thư mục). Gửi ảnh cho người dùng xem trước rồi mới chép vào
   `public/`.
@@ -46,6 +48,9 @@ _Không có_
   - Sao chép email: `context.grantPermissions(['clipboard-read', 'clipboard-write'])`, bấm nút, đọc clipboard, status
     "Email copied".
   - Đổi ngôn ngữ: kiểm tra `document.title` và `<html lang>` đổi theo.
+  - Quét axe với `reducedMotion: 'reduce'` (context/`emulateMedia`): phần chưa cuộn tới đang `opacity: 0.001` (Reveal) có
+    thể làm sai kết quả tương phản. Một test riêng không giảm chuyển động: cuộn hết trang → mọi `[data-reveal]` có
+    opacity 1.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm; kinh nghiệm 2 công việc, 4 dòng highlight;
   dự án 3 thẻ; chứng chỉ 4 thẻ; liên hệ: nút email + sao chép + 3 link. Đổi nội dung thì xem lại.
 - Header cao 82px (desktop) / 73px (mobile), `scroll-padding-top` 96px. Menu mobile chưa đóng khi bấm ra ngoài.
@@ -61,7 +66,7 @@ _Không có_
 
 ## Việc tiếp theo
 
-1. Task 12b: animation khi cuộn (`feat/p1-scroll-animations`) – plan trước, chờ người dùng duyệt
+1. Task 12b: animation khi cuộn (`feat/p1-scroll-reveal`) – xong code, chờ người dùng xem và `/git-commit`
 2. Task 14: Playwright e2e + axe (`test/p1-playwright-e2e`)
 3. Task 15: deploy (`chore/p1-deploy`) – cần người dùng chốt hosting
 

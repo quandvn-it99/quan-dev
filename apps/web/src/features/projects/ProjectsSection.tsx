@@ -27,6 +27,7 @@ export function ProjectsSection() {
             <ProjectCard
               key={project.id}
               project={project}
+              order={index}
               bannerClass={PROJECT_BANNERS[index % PROJECT_BANNERS.length] ?? PROJECT_BANNERS[0]}
             />
           ))}

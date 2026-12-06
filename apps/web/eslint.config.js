@@ -24,6 +24,43 @@ const NO_TEMPLATE_DYNAMIC_IMPORT = {
     'import() with a template literal cannot be checked; use a plain string path (content JSON: useProfile()).',
 };
 
+/**
+ * Motion exports that render or carry Motion's core. A static import of any of them outside RevealMotion.tsx puts
+ * ~13 kB gzip of Motion back into the first JavaScript file (docs/DECISIONS.md, task 12b). `motion` (motion.*) is
+ * blocked everywhere: it brings every feature, and LazyMotion strict only throws outside production.
+ */
+const MOTION_RENDERING_IMPORTS = ['motion', 'm', 'LazyMotion', 'domAnimation', 'domMax'];
+
+const MOTION_MESSAGE =
+  'Animate through <Reveal> (src/components/ui/Reveal.tsx): m.*, LazyMotion and Motion features live only in ' +
+  'RevealMotion.tsx, a lazy chunk. motion.* is never allowed.';
+
+/**
+ * Options for no-restricted-imports. A file-specific block replaces the whole options, so every block builds them
+ * here: the content/data pattern is never lost when only the Motion names change.
+ * Profile content is read only through src/content/profileApi.ts (useProfile in components), so Phase 3 can swap
+ * the JSON files for the API without touching components. no-restricted-imports covers static `import … from`;
+ * NO_DYNAMIC_CONTENT_DATA_IMPORT and NO_TEMPLATE_DYNAMIC_IMPORT cover import().
+ */
+function restrictedImports(motionImportNames) {
+  return [
+    'error',
+    {
+      paths: [
+        { name: 'motion/react', importNames: motionImportNames, message: MOTION_MESSAGE },
+        { name: 'motion/react-client', message: MOTION_MESSAGE },
+        { name: 'framer-motion', message: 'Import from motion/react. ' + MOTION_MESSAGE },
+      ],
+      patterns: [
+        {
+          group: ['**/content/data/*', './data/*'],
+          message: 'Use useProfile() (src/hooks/useProfile.ts) instead of importing content JSON.',
+        },
+      ],
+    },
+  ];
+}
+
 export default defineConfig([
   globalIgnores(['dist', 'coverage']),
 
@@ -63,22 +100,16 @@ export default defineConfig([
         NO_DYNAMIC_CONTENT_DATA_IMPORT,
         NO_TEMPLATE_DYNAMIC_IMPORT,
       ],
-      // Profile content is read only through src/content/profileApi.ts (useProfile in components),
-      // so Phase 3 can swap the JSON files for the API without touching components.
-      // no-restricted-imports covers static `import … from`; NO_DYNAMIC_CONTENT_DATA_IMPORT and
-      // NO_TEMPLATE_DYNAMIC_IMPORT cover import().
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['**/content/data/*', './data/*'],
-              message:
-                'Use useProfile() (src/hooks/useProfile.ts) instead of importing content JSON.',
-            },
-          ],
-        },
-      ],
+      // Content JSON only through useProfile(), Motion only through <Reveal> (see restrictedImports above).
+      'no-restricted-imports': restrictedImports(MOTION_RENDERING_IMPORTS),
+    },
+  },
+
+  {
+    // The lazily loaded animated half of <Reveal>: the one file allowed to import Motion's m, LazyMotion and features.
+    files: ['src/components/ui/RevealMotion.tsx'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['motion']),
     },
   },
 

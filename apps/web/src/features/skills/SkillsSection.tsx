@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Section } from '../../components/layout/Section';
 import { CARD_HOVER_CLASS } from '../../components/ui/cardClasses';
+import { Reveal } from '../../components/ui/Reveal';
 import { SECTION_ID } from '../../content/navigation';
 import type { SkillGroup } from '../../content/profileTypes';
 import { useProfile } from '../../hooks/useProfile';
@@ -45,12 +46,17 @@ type SkillListProps = {
 function SkillList({ skills }: SkillListProps) {
   return (
     <ul role="list" className={SKILL_GRID_CLASS}>
-      {skills.map((skill) => (
-        <li key={skill.id} className={cn(SKILL_CARD_CLASS, CARD_HOVER_CLASS)}>
+      {skills.map((skill, index) => (
+        <Reveal
+          as="li"
+          key={skill.id}
+          order={index}
+          className={cn(SKILL_CARD_CLASS, CARD_HOVER_CLASS)}
+        >
           <SkillIcon skillId={skill.id} />
           <h3 className={SKILL_TITLE_CLASS}>{skill.title}</h3>
           <p className={SKILL_DESCRIPTION_CLASS}>{skill.description}</p>
-        </li>
+        </Reveal>
       ))}
     </ul>
   );
