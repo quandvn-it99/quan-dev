@@ -129,7 +129,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 
 ## 2026-12-05 · URL trang learn qua biến môi trường `VITE_LEARN_URL`, kiểm tra cả lúc build
 
-- **Quyết định:** địa chỉ `learn.xxx.com` không viết trong code. `apps/web/.env.example` (commit) ghi giá trị mẫu; máy local dùng `.env.local` (gitignore); CI đặt `env: VITE_LEARN_URL` ở job `web`; test dùng `test.env` trong `vite.config.ts` (`https://learn.example.test`). `src/lib/parseLearnUrl.ts` (hàm thuần, không dùng `import.meta.env`) kiểm tra URL tuyệt đối `http(s)`, được gọi ở hai nơi: `vite.config.ts` lúc `vite build` (qua `loadEnv`, sai/thiếu thì build dừng) và `src/lib/config.ts` lúc tải trang (bắt cả trường hợp `vite dev`).
+- **Quyết định:** địa chỉ `learn.nhatquan.dev` không viết trong code. `apps/web/.env.example` (commit) ghi giá trị mẫu; máy local dùng `.env.local` (gitignore); CI đặt `env: VITE_LEARN_URL` ở job `web`; test dùng `test.env` trong `vite.config.ts` (`https://learn.example.test`). `src/lib/parseLearnUrl.ts` (hàm thuần, không dùng `import.meta.env`) kiểm tra URL tuyệt đối `http(s)`, được gọi ở hai nơi: `vite.config.ts` lúc `vite build` (qua `loadEnv`, sai/thiếu thì build dừng) và `src/lib/config.ts` lúc tải trang (bắt cả trường hợp `vite dev`).
 - **Lý do:** biến `VITE_*` được Vite chép thẳng vào bundle lúc build, khác `appsettings.json` đọc lúc chạy; nếu chỉ kiểm tra lúc tải trang thì nơi deploy quên đặt biến vẫn build thành công và trang trắng (`/review` phát hiện). Kiểm tra lúc build giống `ValidateOnStart()` bên ASP.NET. URL không phải secret nhưng repo giữ quy tắc chặt cho `.env*` (gitignore, Claude không đọc/ghi), nên không commit `.env.development`/`.env.production`.
 - **Kèm theo:** `vite.config.ts` import `./src/lib/parseLearnUrl.ts` có đuôi file (`allowImportingTsExtensions` trong `tsconfig.node.json`) vì cách nạp cấu hình `native` sắp thành mặc định của Vite không hỗ trợ import thiếu đuôi.
 - **Đã loại:** commit `.env.development`/`.env.production` như `appsettings.{Env}.json` (phải nới quy tắc `.env*` trong `.gitignore` và CLAUDE.md); hằng số trong code; giá trị dự phòng khi thiếu biến (che lỗi cấu hình).
@@ -420,3 +420,104 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   nội dung chuyển động). `<p>` trống tạo khoảng trắng thừa trong thẻ.
 - **Đã loại:** dòng "chưa có dữ liệu"; chỉ ẩn `<ul>` mà giữ h3 của thẻ; cho thẻ còn lại rộng hết hàng khi chỉ còn một
   thẻ (người dùng bỏ qua); bỏ luôn `<div>` bọc rỗng của experience khi cả ba danh sách rỗng (không ảnh hưởng hiển thị).
+
+## 2026-12-06 · SEO: thẻ `<head>` sinh lúc build từ i18n + profile, URL tuyệt đối từ `VITE_SITE_URL`
+
+- **Quyết định:**
+  - Plugin Vite tự viết `apps/web/build/seoPlugin.ts` (không thư viện): `transformIndexHtml` chèn `<title>`, meta
+    description, canonical, Open Graph (`og:image` 1200×630, `og:locale` `en_US` + alternate `vi_VN`),
+    `twitter:card=summary_large_image` và JSON-LD `Person` vào `index.html` (chỉ trang chính, không chèn vào trang
+    công cụ); `generateBundle` sinh `robots.txt` + `sitemap.xml` vào `dist/`. Hàm thuần trong `build/seoDocuments.ts`
+    (có test).
+  - Chữ lấy từ nhóm `meta` của `en.json` (title, description, `ogImageAlt`) và `profile.en.json`; crawler/mạng xã hội
+    không chạy JS nên luôn thấy bản tiếng Anh. Lúc chạy, `src/i18n/documentMeta.ts` (gọi trong `languageChanged`) đổi
+    `<html lang>`, `document.title` và meta description theo ngôn ngữ.
+  - JSON-LD `Person`: `name`, `alternateName`, `url`, `image` (avatar), `jobTitle` + `worksFor` từ công việc có
+    `endDate: null` đầu tiên, `knowsAbout` = `techStack`, `sameAs` = LinkedIn/GitHub/Facebook khác rỗng. Không email,
+    không số điện thoại. Ký tự `<` trong JSON được thay bằng chuỗi escape `\u003c` (`serializeJsonLd` trong
+    `seoDocuments.ts`), để dữ liệu không đóng được thẻ `<script>`.
+  - `VITE_SITE_URL` (chỉ origin, `parseSiteUrl` trả về có `/` cuối): kiểm tra lúc `vite build` và mỗi khi plugin tạo
+    trang (`vite dev`), không vào bundle nên không có trong `config.ts`. `parseLearnUrl` tổng quát thành
+    `parseEnvUrl(tên biến, giá trị)` cho cả hai biến. CI đặt `VITE_SITE_URL: https://nhatquan.dev`.
+  - `build/` chỉ được đọc thẳng `content/data` (ngoại lệ ESLint); `src/` không import gì từ `build/`.
+  - Sitemap một URL, không `lastmod` (ngày build không phải ngày nội dung đổi).
+- **Lý do:** một nguồn cho mỗi chữ (i18n, profile) thay vì chép vào `index.html`; URL tuyệt đối chỉ đến từ biến build
+  (đổi tên miền hoặc build bản thử cổng 4173 không phải sửa code). Trang chỉ một URL nên plugin sitemap/SEO bên
+  ngoài là thừa.
+- **Đã loại:** `vite-plugin-sitemap`, `react-helmet` (đổi `<head>` bằng JS – crawler mạng xã hội không thấy); viết
+  tay meta trong `index.html` (lặp chữ của `en.json`, URL viết cứng); `twitter:title/description/image` riêng (X đọc
+  `og:*`); `favicon.ico` (đã có `<link rel="icon">` SVG).
+
+## 2026-12-06 · Không làm hreflang
+
+- **Quyết định:** không có thẻ `<link rel="alternate" hreflang>`.
+- **Lý do:** trang có một URL phục vụ cả hai ngôn ngữ (chọn bằng localStorage, mặc định `en`). hreflang yêu cầu mỗi
+  ngôn ngữ một URL riêng; trỏ cả `en` và `vi` về cùng một URL là sai chuẩn và Google bỏ qua. Google index bản tiếng Anh
+  (bản có trong HTML lúc tải).
+- **Xem lại khi:** có URL theo ngôn ngữ (`/vi/`, `?lang=vi`) – cùng điều kiện với mục "Tự đọc localStorage…".
+
+## 2026-12-06 · Favicon vẽ bằng path; ảnh OG + icon PNG vẽ bằng công cụ canvas trong repo (`build/og-image/`)
+
+- **Quyết định:**
+  - `public/favicon.svg`: ô bo góc nền `#0b0f14`, monogram **NQ** (Nhật Quân) dạng nét (nét 5/64) màu teal, chỉ `<path>` (đổi từ
+    chữ Q ngày 2026-12-06, xem mục "Tên miền nhatquan.dev"). Đã xem ở 16/32/64px: 32px đọc rõ, 16px vẫn nhận ra.
+    Comment trong SVG không được chứa `--` (XML cấm, ảnh không giải mã được).
+  - `apps/web/build/og-image/` (commit, theo yêu cầu người dùng): `index.html` + `drawImages.ts` vẽ `og-image.jpg`
+    (1200×630, JPEG 0.88 ≈ 90 KB) và `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` (vẽ từ
+    `favicon.svg`, nền đặc). Nội dung lấy từ `profile.en.json` + avatar, tên miền từ `VITE_SITE_URL` (sửa được trên
+    trang). Font qua `@fontsource`, chờ `document.fonts.load` trước khi vẽ.
+  - Lưu file: nút "Save all to apps/web/public/" gọi endpoint `/__image-tool/save` của `build/imageToolPlugin.ts`
+    (`apply: 'serve'`, chỉ có khi `vite dev`, chỉ nhận 4 tên file trong `imageFiles.ts`, tối đa 5 MB); hoặc tải từng
+    file bằng link "Download".
+  - `site.webmanifest` tối thiểu (`display: browser`, icon 192/512), `theme-color` `#0b0f14`.
+- **Cách chạy lại** (đổi tên/chức danh/tech, avatar, tên miền hoặc favicon): `pnpm --filter web dev` → mở
+  `http://localhost:5173/build/og-image/` → kiểm tra ảnh → "Save all…" → build lại. Chi tiết: `build/og-image/README.md`.
+  Sau deploy: Facebook Sharing Debugger / LinkedIn Post Inspector để xoá cache ảnh cũ.
+- **Lý do:** không có công cụ thì lần sau phải làm lại từ đầu. Canvas trong trình duyệt dùng đúng font và màu của trang,
+  không cần thêm thư viện (sharp, ImageMagick, Playwright). Ảnh OG có ảnh chụp nên PNG ~900 KB, JPEG nhẹ hơn 10 lần.
+  `image.decode()` không trả kết quả với ảnh đã cache trong pane của Claude → chờ sự kiện `load`.
+- **Đã loại:** script vẽ để ngoài repo; ảnh OG PNG; ảnh OG không có ảnh đại diện; `<text>` trong favicon (font khác
+  nhau trên mỗi máy); xuất base64 qua console rồi giải mã bằng shell (nút lưu đơn giản hơn).
+
+## 2026-12-06 · Lighthouse mobile trước/sau task 12a: không cần sửa LCP
+
+- **Cách đo:** `pnpm dlx lighthouse` (không thêm vào `package.json`) với Edge headless (`CHROME_PATH`, `--port` cố định,
+  `--user-data-dir` riêng – để mặc định thì lỗi "waiting for dynamic debugging port"), `--form-factor=mobile`, bản build
+  qua `vite preview` cổng 4173, 3 lần lấy trung vị.
+- **Kết quả** (Performance / Accessibility / Best Practices / SEO):
+  - Trước (`main`): 99 / 100 / 100 / 83 – SEO thiếu meta description, `robots.txt` (trả `index.html`).
+  - Sau: 96 / 100 / 100 / 100 (Performance 82 / 99 / 96; lần 82 do TBT 730 ms khi máy bận, LCP vẫn 0.8 s).
+  - LCP 0.8 s cả trước lẫn sau; phần tử LCP Lighthouse chọn là logo header, vì `<h1>` và avatar bắt đầu ở
+    `opacity: 0` (fade-up).
+- **Quyết định:** Performance ≥ 90 nên chưa preload avatar, chưa bỏ fade-up.
+- **Xem lại khi:** đo trên tên miền thật (mạng, CDN) hoặc task 12b thêm animation khi cuộn; LCP thật của người dùng có
+  thể muộn hơn 0.8 s vì h1/avatar hiện sau fade-up.
+
+## 2026-12-06 · Tên miền nhatquan.dev, thương hiệu `<nhatquan.dev />`, icon NQ
+
+- **Quyết định:**
+  - Tên miền chốt: trang chính `nhatquan.dev`, trang luyện tiếng Anh `learn.nhatquan.dev` (Phase 3–4 theo cùng mẫu:
+    `learn-api.`, `admin.`). Thay mọi chỗ `xxx.com` trong CLAUDE.md, docs, rules và CI (`VITE_SITE_URL`,
+    `VITE_LEARN_URL`). Code vẫn không viết cứng tên miền: URL chỉ đến từ biến build (`.env.example` do người dùng sửa).
+  - Thương hiệu hiển thị đổi từ `quan.dev` sang `nhatquan.dev`, giữ dạng logo `<… />`: header, `og:site_name`,
+    `site.webmanifest`, logo trên ảnh OG. 4 chỗ này ghi chú chéo trong comment của `SITE_NAME` (`build/seoDocuments.ts`).
+  - Favicon và icon PNG: monogram **NQ** (xem mục favicon ở trên), ảnh OG vẽ lại với avatar mới và tên miền thật.
+- **Lý do:** tên miền đã mua/chốt nên ảnh OG, CI và tài liệu phải in đúng; giữ dạng `<… />` cho đồng bộ với thiết kế.
+  NQ ở 32px vẫn đọc rõ nên không cần bản đậm hơn.
+- **Đã loại:** logo chữ thay cho `<nhatquan.dev />` trên header (người dùng chọn giữ dạng cũ); monogram QD (người dùng đổi sang NQ – viết tắt của Nhật Quân, thống nhất với tên); subdomain
+  `learning.` (người dùng chốt `learn.`).
+
+## 2026-12-06 · Công cụ vẽ ảnh: chỉ lưu khi vẽ xong không lỗi, endpoint lưu kiểm tra `Origin` (sau `/review`)
+
+- **Quyết định:**
+  - Logic trang tách ra `build/og-image/imageToolPage.ts` (`mountImageTool`), có test jsdom. Nút Save từ chối lưu
+    ("Nothing saved: <lỗi>") khi lần vẽ cuối lỗi (thiếu `VITE_SITE_URL`, avatar không tải được) hoặc chưa vẽ; ô URL và
+    nút Save bị `disabled` trong lúc vẽ hoặc lưu.
+  - `build/imageToolPlugin.ts`: header `Origin` phải cùng host với dev server, khác thì 403 (`isSameOrigin`, có test);
+    body vượt 5 MB thì dừng đọc ngay (`request.destroy()`, 413), có `request.on('error')`.
+  - `parseSiteUrl` trả `${url.origin}/` thay vì `href`: bỏ `?`/`#` rỗng và `user:pass@`.
+- **Lý do:** trước đó lỗi vẽ bị nuốt trong `catch` nên Save vẫn ghi 4 khung trống 300×150 đè ảnh thật. Endpoint ghi
+  file không kiểm tra nguồn thì mọi trang web đang mở có thể POST tới (Blob không có Content-Type không cần CORS
+  preflight), giống form POST thiếu `[ValidateAntiForgeryToken]` bên ASP.NET.
+- **Đã loại:** token chống giả mạo riêng (Origin là đủ cho endpoint chỉ chạy lúc dev); khoá cả nút Save khi vẽ lỗi
+  (người dùng muốn bấm vẫn được báo lý do).

@@ -106,7 +106,7 @@ describe('Header', () => {
     render(<Header />);
 
     await user.click(getMenuButton());
-    await user.click(screen.getByRole('link', { name: 'quan.dev' }));
+    await user.click(screen.getByRole('link', { name: 'nhatquan.dev' }));
 
     expect(getMenuButton()).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getAllByRole('navigation')).toHaveLength(1);

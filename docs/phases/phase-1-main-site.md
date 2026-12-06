@@ -1,4 +1,4 @@
-# Phase 1 – Trang chính tĩnh (xxx.com)
+# Phase 1 – Trang chính tĩnh (nhatquan.dev)
 
 ## Mục tiêu
 
@@ -9,7 +9,7 @@ Trang profile song ngữ VI/EN dùng làm CV online, nhìn chuyên nghiệp, nha
 - Tất cả section trong ROADMAP Phase 1 hoàn thành, nội dung thật (không còn placeholder `[...]`)
 - Chạy tốt từ 375px đến 1440px
 - Lighthouse ≥ 90 ở cả 4 mục; Playwright + axe xanh
-- CI xanh trên `main`; đã deploy lên xxx.com
+- CI xanh trên `main`; đã deploy lên nhatquan.dev
 
 ## Thiết kế tham chiếu
 
@@ -18,7 +18,7 @@ Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFB
 - Đọc mã nguồn: công cụ claude-artifacts `read_file`, slug `e993573f-6da3-4aa6-9028-81b3c4ff14b4`,
   path `project/Main.dc.html` (HTML + CSS của mọi section; text VI/EN trong object `T` ở cuối file)
 - Khác biệt đã chốt so với bản thiết kế: nút ngôn ngữ ghi `VI` (thiết kế ghi `VN`), vùng bấm 44px (thiết kế 40px),
-  link luyện tiếng Anh là `learn.xxx.com` (thiết kế ghi `english.[TÊN-MIỀN]`)
+  link luyện tiếng Anh là `learn.nhatquan.dev` (thiết kế ghi `english.[TÊN-MIỀN]`)
 - Khác biệt về nội dung (2026-12-05):
   - **Không hiển thị số điện thoại** (hero `{{t.phone}}` và mọi chỗ khác): web và repo đều public
   - Bỏ dự án Chùa Online, mọi chỗ nhắc Unity/game (tech strip, kỹ năng "Khác", kinh nghiệm freelance);
@@ -53,7 +53,8 @@ Bản thiết kế trên Claude: https://claude.ai/artifact/VqtXpjJprBxczYy3TcFB
 ```
 apps/web/
   index.html
-  public/            favicon, og-image, robots.txt, sitemap.xml, cv.pdf
+  build/             seoPlugin.ts, seoDocuments.ts, imageToolPlugin.ts, og-image/ (công cụ vẽ ảnh, ngoài bundle)
+  public/            favicon.svg, og-image.jpg, icon PNG, site.webmanifest, cv.pdf (robots.txt, sitemap.xml sinh lúc build)
   src/
     app/                 App.tsx, ProfileProvider.tsx
     components/layout/   Header.tsx, Footer.tsx, Section.tsx
@@ -75,7 +76,7 @@ e2e/
 2. `ci/p1-github-actions` – `.github/workflows/ci.yml` (nguồn duy nhất của CI; job `e2e` tạm comment), bật branch protection cho `main`
 3. `chore/p1-tailwind-setup` – Tailwind v4, font, màu, `cn()`
 4. `feat/p1-i18n-setup` – i18next, `LanguageSwitcher` có cờ, lưu localStorage
-5. `feat/p1-header-footer` – header dính, menu, link learn.xxx.com
+5. `feat/p1-header-footer` – header dính, menu, link learn.nhatquan.dev
    - Thêm trước task 6: `feat/p1-profile-content` (PR #12, xong) – lớp dữ liệu nội dung (`profile.<lang>.json`,
      `getProfile`, `ProfileProvider` + `useProfile`); các section từ task 6 lấy nội dung qua `useProfile()`
 6. `feat/p1-hero-section`
@@ -87,11 +88,14 @@ e2e/
 11. `feat/p1-contact-section` (PR #27, xong)
     - Khác thiết kế: bỏ nút Zalo (gắn số điện thoại); thêm nút sao chép email + lời mời ngắn; icon lucide chung cho
       LinkedIn/GitHub/Facebook; cỡ h2 giữ như các section khác (thiết kế 36–64px)
-12. `feat/p1-scroll-animations`
-    - Chỉ animation khi cuộn (Motion). Nền đốm sáng + lưới chấm đã làm ở task 6 (`PageBackground.tsx`)
-13. `feat/p1-seo-meta`
-    - Thêm `<meta name="description">` vào `apps/web/index.html` (nội dung theo ngôn ngữ, lấy từ i18n)
-    - Thay `apps/web/public/favicon.svg`: chữ "Q" đang dùng `font-family="monospace"` nên mỗi máy hiển thị khác → đổi sang `<path>`
+12. Tách 2 PR, làm tuần tự (12a merge xong mới plan 12b):
+    - 12a. `feat/p1-seo-meta` (gộp task 13 cũ): title/description/Open Graph/JSON-LD sinh lúc build
+      (`build/seoPlugin.ts`, URL từ `VITE_SITE_URL`), title + description đổi theo ngôn ngữ, favicon bằng path,
+      `site.webmanifest`, `robots.txt` + `sitemap.xml`, ảnh OG + icon PNG vẽ bằng `build/og-image/`, đo Lighthouse
+      mobile trước/sau (không cần sửa LCP, xem DECISIONS)
+    - 12b. `feat/p1-scroll-animations`: chỉ animation khi cuộn (Motion). Nền đốm sáng + lưới chấm đã làm ở task 6
+      (`PageBackground.tsx`)
+13. _(gộp vào 12a)_
 14. `test/p1-playwright-e2e`
     - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
     - Thêm check `E2E – Playwright + axe` vào branch protection của `main`

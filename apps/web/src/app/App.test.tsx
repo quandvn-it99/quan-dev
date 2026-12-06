@@ -71,7 +71,7 @@ describe('App', () => {
   it('links the header logo to the hero', () => {
     render(<App />);
 
-    expect(screen.getByRole('link', { name: 'quan.dev' })).toHaveAttribute('href', '#top');
+    expect(screen.getByRole('link', { name: 'nhatquan.dev' })).toHaveAttribute('href', '#top');
     expect(document.getElementById('top')).toBeInstanceOf(HTMLElement);
   });
 

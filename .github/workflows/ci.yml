@@ -23,7 +23,9 @@ jobs:
     timeout-minutes: 10
     env:
       # Public URL baked into the bundle at build time (see apps/web/.env.example); not a secret.
-      VITE_LEARN_URL: https://learn.xxx.com
+      VITE_LEARN_URL: https://learn.nhatquan.dev
+      # Site origin for canonical, Open Graph, robots.txt and sitemap.xml (build only, see apps/web/build/seoPlugin.ts).
+      VITE_SITE_URL: https://nhatquan.dev
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

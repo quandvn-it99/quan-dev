@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { applyDocumentMeta } from './documentMeta';
 import {
   DEFAULT_LANGUAGE,
   getInitialLanguage,
@@ -16,9 +17,9 @@ const resources = {
   vi: { translation: vi satisfies typeof en },
 };
 
-// Registered before init so the initial language (from localStorage) also reaches <html lang>.
+// Registered before init so the initial language (from localStorage) also reaches <html lang> and the title.
 i18n.on('languageChanged', (language) => {
-  document.documentElement.lang = language;
+  applyDocumentMeta(i18n, language);
 });
 
 void i18n.use(initReactI18next).init({

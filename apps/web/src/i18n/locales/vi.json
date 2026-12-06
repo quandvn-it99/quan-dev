@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Đào Văn Nhật Quân · Kỹ sư phần mềm (.NET, React)",
+    "description": "Software Engineer tại FPT Software Đà Nẵng, xây website và ứng dụng bằng ASP.NET Core, React, TypeScript và AI agent. Xem kinh nghiệm và dự án của tôi.",
+    "ogImageAlt": "Đào Văn Nhật Quân, Software Engineer tại FPT Software"
+  },
   "languageSwitcher": {
     "label": "Ngôn ngữ"
   },

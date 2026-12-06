@@ -4,7 +4,7 @@ import type { ContactInfo } from '../../content/profileTypes';
 export type ContactLink = {
   /** Field of ContactInfo that holds the profile URL; an empty value hides the link. */
   field: Exclude<keyof ContactInfo, 'email'>;
-  /** Brand name, never translated (like the <quan.dev /> logo). */
+  /** Brand name, never translated (like the <nhatquan.dev /> logo). */
   name: string;
   icon: LucideIcon;
 };
