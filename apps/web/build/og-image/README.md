@@ -14,7 +14,7 @@ Không nằm trong bundle của trang: `vite build` chỉ lấy `apps/web/index.
 ## Khi nào phải vẽ lại
 
 - Đổi `hero.fullName`, `hero.displayName`, `hero.headline` hoặc `techStack` trong `src/content/data/profile.en.json`
-- Thay ảnh đại diện `public/images/avatar.webp`
+- Thay ảnh đại diện `public/images/avatar.webp` (vuông 720×720 WebP, chất lượng ~0.8, dưới 80 KB)
 - Đổi tên miền (`VITE_SITE_URL`, hiện ở góc dưới ảnh OG)
 - Sửa `public/favicon.svg` (icon PNG vẽ từ file này)
 

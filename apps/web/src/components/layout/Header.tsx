@@ -53,9 +53,9 @@ export function Header() {
           href={`#${SECTION_ID.top}`}
           onClick={handleNavigate}
           className={cn(
-            // 15px only from 1024 to 1279px: with the full menu in Vietnamese the 17px logo leaves the links ~7px short
-            // and they wrap onto 2 lines (measured at 1024px).
-            'flex min-h-11 shrink-0 items-center rounded-md font-mono text-[17px] font-medium text-foreground lg:text-[15px] xl:text-[17px]',
+            // text-sm only from 1024 to 1279px: with the full menu in Vietnamese the 17px logo leaves the links ~7px
+            // short and they wrap onto 2 lines (measured at 1024px).
+            'flex min-h-11 shrink-0 items-center rounded-md font-mono text-[17px] font-medium text-foreground lg:text-sm xl:text-[17px]',
             FOCUS_RING_CLASS,
           )}
         >

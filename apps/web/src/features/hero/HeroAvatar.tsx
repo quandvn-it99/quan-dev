@@ -66,11 +66,13 @@ export function HeroAvatar({
         ) : (
           // The first image a visitor sees (likely the Largest Contentful Paint): no lazy loading, and
           // fetchPriority="high" asks the browser to download it before other images.
+          // 720×720 WebP: the photo is shown at most 348 CSS px (lg) and 244 px on a 375px phone, so 720 covers
+          // 2× screens on desktop and 3× phones; a larger file would only slow the first screen down.
           <img
             src={avatarUrl}
             alt={t('hero.avatarAlt', { name: fullName })}
-            width={800}
-            height={800}
+            width={720}
+            height={720}
             fetchPriority="high"
             className="size-full object-cover"
           />

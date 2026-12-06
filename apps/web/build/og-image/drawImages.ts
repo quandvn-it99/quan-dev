@@ -223,7 +223,13 @@ async function drawOgImage(canvas: HTMLCanvasElement, siteUrl: string): Promise<
 
 /** The favicon at `size` px on a solid background (iOS fills transparent corners with black). */
 async function drawIcon(canvas: HTMLCanvasElement, size: number): Promise<void> {
-  const svg = await (await fetch('/favicon.svg')).text();
+  const response = await fetch('/favicon.svg');
+  if (!response.ok) {
+    throw new Error(
+      `Could not fetch /favicon.svg (${String(response.status)} ${response.statusText})`,
+    );
+  }
+  const svg = await response.text();
   // Explicit width/height so the browser rasterizes the vector at the target size.
   const sized = svg.replace('<svg ', `<svg width="${String(size)}" height="${String(size)}" `);
   const url = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));

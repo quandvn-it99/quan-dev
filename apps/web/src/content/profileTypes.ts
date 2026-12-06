@@ -30,7 +30,7 @@ export type HeroContent = {
   bio: string;
   location: string;
   isOpenToWork: boolean;
-  /** null = no photo yet; the UI shows the initials of displayName instead. */
+  /** Square 720×720 WebP; null = no photo yet, the UI shows the initials of displayName instead. */
   avatarUrl: string | null;
   /** PDF of the CV; null = no file yet, so the hero hides its "Download CV" button. */
   cvUrl: string | null;

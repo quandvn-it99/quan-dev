@@ -113,7 +113,9 @@ src/
   - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
     không có profile để đọc `displayName`. Mọi trạng thái khác lấy tên qua `useProfile()`.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
-  - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage + cập nhật `<html lang>`), không gọi thẳng `i18n.changeLanguage`.
+  - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage; handler `languageChanged` gọi
+    `applyDocumentMeta()` trong `documentMeta.ts` để đổi `<html lang>`, `document.title` và meta description), không
+    gọi thẳng `i18n.changeLanguage`.
 - Cấu hình công khai (URL…) lấy từ biến `VITE_*` qua `src/lib/config.ts`, không viết cứng trong component. Mỗi biến được kiểm tra hai lần: lúc build (`vite.config.ts`, build hỏng nếu thiếu) và lúc tải trang (`config.ts`). Biến mới: thêm vào `.env.example`, `src/env.d.ts`, kiểm tra build trong `vite.config.ts`, `test.env` và `env:` của CI. Không bao giờ đặt secret trong `VITE_*` (bị nhúng vào JS gửi cho trình duyệt).
   - Claude không đọc/ghi được mọi file `.env*`, kể cả `.env.example` (quy tắc deny trong `.claude/settings.json`): biến mới thì đưa nội dung dòng cần thêm để người dùng tự sửa, không tìm cách khác để ghi.
   - `vite.config.ts` và `build/*.ts` chạy trong Node: chỉ import file không dùng `import.meta.env`/DOM, và viết đủ

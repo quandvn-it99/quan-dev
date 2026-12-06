@@ -197,7 +197,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Quyết định:**
   - `HeroContent` thêm `cvUrl: string | null` (`null` = chưa có PDF → ẩn nút "Tải CV") và `floatingTags: string[]` (hai thẻ trôi quanh avatar, giống nhau ở mọi ngôn ngữ). Thẻ thứ ba "Claude Certified ×N" đếm `certifications` có `earnedDate`, không lưu.
   - `content/navigation.ts` có `SECTION_ID` (object `as const`: `top`, `skills`, …, `contact`); `NAV_ITEMS` dựng từ đó, bỏ `CONTACT_SECTION_ID`. Hero mang `id="top"` (logo header trỏ tới, trước đây chưa có phần tử nào có id này).
-  - Avatar: `/images/avatar.webp` (`public/`), `width`/`height` 800, cắt tròn bằng `object-cover`, không lazy, `fetchPriority="high"`. `avatarUrl: null` → khung tròn chữ cái đầu của `displayName` (`lib/getInitials.ts`). Thẻ trôi `aria-hidden` (trang trí, nội dung có ở section kỹ năng/chứng chỉ).
+  - Avatar: `/images/avatar.webp` (`public/`), `width`/`height` 720 (ảnh vuông 720×720 WebP chất lượng 0.8, ~62 KB: khung ảnh lớn nhất 348px CSS ở `lg`, 244px ở 375px → đủ cho màn 2× desktop và 3× điện thoại), cắt tròn bằng `object-cover`, không lazy, `fetchPriority="high"`. `avatarUrl: null` → khung tròn chữ cái đầu của `displayName` (`lib/getInitials.ts`). Thẻ trôi `aria-hidden` (trang trí, nội dung có ở section kỹ năng/chứng chỉ).
   - Trạng thái tải: khung xương cùng kích thước nội dung thật (class dùng chung trong `features/hero/heroClasses.ts`); `<h1>` có ngay từ đầu nên trang luôn có đúng một h1. Lỗi: `role="alert"` với chữ từ `t()` + nút tải lại trang.
 - **Lý do:** nhãn công nghệ là dữ liệu CV (Phase 3 trả từ API), không phải chữ giao diện; lấy hai mục đầu `techStack` sẽ ra "C#", "ASP.NET Core", khác bản thiết kế. Một object id dùng chung tránh `NAV_ITEMS.find()` trả `undefined`.
 - **Đã loại:** viết cứng nhãn thẻ trong component; nút "Tải CV" trỏ `#contact` như bản thiết kế (nhãn nói tải file nhưng không tải gì).
@@ -489,6 +489,9 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Sau: 96 / 100 / 100 / 100 (Performance 82 / 99 / 96; lần 82 do TBT 730 ms khi máy bận, LCP vẫn 0.8 s).
   - LCP 0.8 s cả trước lẫn sau; phần tử LCP Lighthouse chọn là logo header, vì `<h1>` và avatar bắt đầu ở
     `opacity: 0` (fade-up).
+  - Sau khi nén avatar 800×800 (134 KB) xuống 720×720 (62 KB): LCP vẫn 0.8 s (6 lần đo). Performance 80–82 vì TBT
+    740–950 ms, nhưng `benchmarkIndex` của máy lúc đó chỉ 932 (lần đo "sau" ở trên: 1791), mọi nhóm việc trên main
+    thread tăng gấp đôi như nhau → do máy bận, bundle JS không đổi.
 - **Quyết định:** Performance ≥ 90 nên chưa preload avatar, chưa bỏ fade-up.
 - **Xem lại khi:** đo trên tên miền thật (mạng, CDN) hoặc task 12b thêm animation khi cuộn; LCP thật của người dùng có
   thể muộn hơn 0.8 s vì h1/avatar hiện sau fade-up.
@@ -515,6 +518,12 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     nút Save bị `disabled` trong lúc vẽ hoặc lưu.
   - `build/imageToolPlugin.ts`: header `Origin` phải cùng host với dev server, khác thì 403 (`isSameOrigin`, có test);
     body vượt 5 MB thì dừng đọc ngay (`request.destroy()`, 413), có `request.on('error')`.
+  - Sau `/review` lần 2: thêm `isLocalRequest` – địa chỉ socket phải là loopback và Host phải là `localhost` /
+    `127.0.0.1` / `[::1]`, sai thì 403. Middleware chạy trước kiểm tra host của Vite, nên `vite --host` (máy khác trong
+    mạng) hoặc DNS rebinding (`evil.com` trỏ về 127.0.0.1, Origin và Host khớp nhau) đều lọt qua nếu chỉ so Origin.
+    Body rỗng → 400; byte đầu không khớp đuôi file (JPEG `FF D8 FF`, PNG `89 50 4E 47`) → 415; 413 gửi xong mới đóng
+    kết nối (`response.once('finish', …)`), để trang thấy thông báo thay vì "Failed to fetch". `handleSave` có test
+    với server `node:http` thật (200, 403, 400, 413, 415).
   - `parseSiteUrl` trả `${url.origin}/` thay vì `href`: bỏ `?`/`#` rỗng và `user:pass@`.
 - **Lý do:** trước đó lỗi vẽ bị nuốt trong `catch` nên Save vẫn ghi 4 khung trống 300×150 đè ảnh thật. Endpoint ghi
   file không kiểm tra nguồn thì mọi trang web đang mở có thể POST tới (Blob không có Content-Type không cần CORS
