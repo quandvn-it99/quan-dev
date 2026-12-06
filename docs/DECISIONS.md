@@ -652,7 +652,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     khi người dùng đổi cài đặt lúc trang đang mở: phần chưa cuộn tới vẫn trồi lên 24px. Nếu cần theo thời gian thực
     thì viết hook riêng bằng `useSyncExternalStore` + `matchMedia('(prefers-reduced-motion: reduce)')`.
 
-## 2026-12-06 · Playwright e2e + axe (task 14): Chromium headless shell, 5 test trên bản build, axe chặn `serious`/`critical`
+## 2026-12-06 · Playwright e2e + axe (task 14, PR #35): Chromium headless shell, 8 test trên bản build, axe chặn `serious`/`critical`
 
 - **Quyết định:**
   - Cài `@playwright/test@^1.65.2` (bộ chạy e2e, `expect` tự chờ, `webServer`, trace) và `@axe-core/playwright@^4.14.1`

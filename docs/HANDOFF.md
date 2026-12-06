@@ -5,25 +5,22 @@
 
 **Cập nhật:** 2026-12-06
 **Phase:** 1 – Trang chính tĩnh (nhatquan.dev)
-**Nhánh đang làm:** _không_ (bắt đầu task 14 từ `main`)
+**Nhánh đang làm:** _không_ (bắt đầu task 15 từ `main`)
 **PR đang mở:** _không_
 
 ## Đã xong
 
-- Task 1–11 + PR #29 (PR #1–#30): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc
-  định `en`), header + footer, `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section` dùng chung, kỹ năng +
-  dải tech, kinh nghiệm, dự án, chứng chỉ, liên hệ (sao chép email), không render danh sách rỗng.
-- Task 12a SEO (PR #31): meta/Open Graph/JSON-LD sinh lúc build (`build/seoPlugin.ts`), `robots.txt`, `sitemap.xml`,
-  `VITE_SITE_URL`, `documentMeta.ts` (lang/title/description theo ngôn ngữ), favicon + icon + `og-image.jpg` vẽ bằng
-  `build/og-image/`.
-- Task 12b hiện dần khi cuộn (PR #33, `ebc3c13`):
-  - `motion@^15.0.1`. `components/ui/Reveal.tsx` (chunk chính, chỉ `useReducedMotion`) + `RevealMotion.tsx` (chunk
-    lazy 32.87 kB gzip, `m.*` + `LazyMotion strict` mỗi phần tử). Chunk chính 111.44 kB gzip (main trước đó 111.13).
-  - Giảm chuyển động → phần tử thường, không tải chunk. Chunk lỗi hoặc quá 4 s → phần tử thường, cả phiên không
-    animation. CSS in hiện mọi `[data-reveal]`.
-  - ESLint chặn `motion.*` ở mọi nơi và `m`/`LazyMotion`/`domAnimation`/`domMax` ngoài `RevealMotion.tsx`
-    (`restrictedImports()` trong `eslint.config.js`).
-  - Test helper: `src/test/reducedMotion.ts`, `src/test/intersectionObserver.ts` (giữ observer suốt file test).
+- Task 1–12 (PR #1–#34): monorepo, CI + ruleset `protect-main`, Tailwind v4 + token + font, i18n VI/EN (mặc định
+  `en`), header + footer, `profile.<lang>.json` + `useProfile()`, hero + nền trang, `Section`, kỹ năng + dải tech, kinh
+  nghiệm, dự án, chứng chỉ, liên hệ, không render danh sách rỗng, SEO sinh lúc build (12a), hiện dần khi cuộn với chunk
+  lazy `RevealMotion` (12b, chunk chính ~111.4 kB gzip).
+- Task 14 Playwright e2e + axe (PR #35, `ebccd55`):
+  - `@playwright/test@^1.65.2`, `@axe-core/playwright@^4.14.1`; Chromium Headless Shell (`playwright install
+    --only-shell chromium`, ~124 MB, máy này lưu ở `D:\DevCache\ms-playwright` qua `PLAYWRIGHT_BROWSERS_PATH`).
+  - `apps/web/e2e/` 8 test, chạy trên bản build ở cổng 4174: tải trang, menu cuộn, đổi ngôn ngữ, dải tech (nút + rê
+    chuột), axe cả trang EN/VI (giảm chuyển động) + dải tech (có chuyển động). `pnpm --filter web test:e2e` / `pnpm e2e`.
+  - Axe tìm ra lỗi thật: nút ngôn ngữ giờ có tên `EN (English)` / `VI (Tiếng Việt)` (WCAG 2.5.3).
+  - CI: job `E2E – Playwright + axe` sau job `web` (~1 phút), cache trình duyệt theo phiên bản Playwright.
 
 ## Đang dở
 
@@ -31,23 +28,18 @@ _Không có._
 
 ## Lưu ý cho task sau
 
-- **Máy local cần `apps/web/.env.local`** có `VITE_LEARN_URL` và `VITE_SITE_URL` (Claude không đọc/ghi `.env*`). Build
-  khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev'; $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`.
-  Đo Lighthouse/xem bản build trên `web-preview` thì build với `VITE_SITE_URL=http://localhost:4173`.
-- **Lighthouse mobile** (DECISIONS, task 12b): mô phỏng trung vị 99, CLS 0. Throttling thật (`--throttling-method=devtools`)
-  Performance ~69, LCP ~5.2 s, như trước 12b: LCP chờ chunk chính → `profile.en` → hero. Trước deploy cân nhắc
-  `modulepreload` chunk profile ngôn ngữ mặc định. Máy bận làm TBT tăng (xem `benchmarkIndex`).
+- **Máy local cần `apps/web/.env.local`** có `VITE_LEARN_URL` và `VITE_SITE_URL` (Claude không đọc/ghi `.env*`; cả e2e
+  cũng build bằng file này). Build khi chưa có file: `$env:VITE_LEARN_URL='https://learn.nhatquan.dev';
+  $env:VITE_SITE_URL='https://nhatquan.dev'; pnpm --filter web build`. Đo Lighthouse/xem bản build trên `web-preview`
+  thì build với `VITE_SITE_URL=http://localhost:4173`.
+- **Lighthouse mobile** (DECISIONS, task 12b): mô phỏng trung vị 99, CLS 0. Throttling thật Performance ~69, LCP
+  ~5.2 s: LCP chờ chunk chính → `profile.en` → hero. Trước deploy cân nhắc `modulepreload` chunk profile ngôn ngữ mặc
+  định. Máy bận làm TBT tăng (xem `benchmarkIndex`).
 - **Ảnh OG / icon:** đổi tên, chức danh, tech, avatar, tên miền hoặc favicon thì vẽ lại bằng
   `http://localhost:5173/build/og-image/` (README). Gửi ảnh cho người dùng xem trước rồi mới chép vào `public/`.
-- **Task 14 – Playwright:**
-  - Dải tech: rê chuột lên chữ → `animationPlayState === 'paused'`, rời → `'running'`; bấm Tạm dừng rồi Chạy khi chuột
-    vẫn trên nút → `'running'`.
-  - Sao chép email: `context.grantPermissions(['clipboard-read', 'clipboard-write'])`, đọc clipboard, status "Email copied".
-  - Đổi ngôn ngữ: `document.title` và `<html lang>` đổi theo.
-  - Reveal: quét axe với `reducedMotion: 'reduce'` (phần chưa cuộn tới đang `opacity: 0.001` làm sai tương phản). Test
-    riêng không giảm chuyển động: cuộn hết trang → mọi `[data-reveal]` opacity 1; chặn `**/RevealMotion-*.js`
-    (`page.route` abort) → không còn `[data-reveal]`, nội dung hiện, console không lỗi. Focus bằng Tab khi chunk tới
-    muộn: phần tử con mount lại một lần (focus có thể rơi về `body`) – kiểm tra nếu dễ.
+- **E2E phụ thuộc bố cục:** axe dải tech chọn vùng bằng `#top + div` (dải nằm ngay sau hero trong `<main>`); test menu
+  cần trang đủ cao để `certifications` cuộn tới `scroll-padding-top` ở 1280×720; chờ tải bằng tên trong
+  `profile.<lang>.json` (`hero.displayName`). Đổi các chỗ này thì chạy lại `pnpm e2e`.
 - **Khung xương:** hero giả định `isOpenToWork: true` + 2 nút; kỹ năng 4 nhóm; kinh nghiệm 2 công việc, 4 dòng highlight;
   dự án 3 thẻ; chứng chỉ 4 thẻ; liên hệ: nút email + sao chép + 3 link. Đổi nội dung thì xem lại.
 - Header cao 82px (desktop) / 73px (mobile), `scroll-padding-top` 96px. Menu mobile chưa đóng khi bấm ra ngoài.
@@ -57,20 +49,26 @@ _Không có._
   - Test 413 của `handleSave` vẫn xanh nếu đóng kết nối ngay.
   - `RevealMotion`: `amount: 0.2` → phần tử cao hơn 5 lần màn hình không bao giờ hiện (chưa có); `as` thêm giá trị mới
     thì sửa `as === 'li' ? m.li : m.div`; `useReducedMotion` chỉ đọc lúc mount.
+  - E2E không có (người dùng chọn bỏ, đã có test unit): reveal trên trình duyệt thật (cuộn hết trang, chặn chunk
+    `RevealMotion-*.js`, focus khi chunk tới muộn), sao chép email, link "Luyện tiếng Anh", kích thước điện thoại.
 - Phase 3 (`getProfile` gọi API): lệch `lang` lúc đổi ngôn ngữ (thêm `language`/`isStale`); `error` chỉ thoát khi đổi
   ngôn ngữ (`retry()`). `techStack` ngắn hơn thì xem lại `COPY_COUNT` của `TechMarquee`. `seoPlugin` đọc
   `profile.en.json` lúc build: nội dung lên API thì xem lại nguồn JSON-LD.
-- Kiểm tra trình duyệt: cách đo trong `.claude/rules/testing.md` (pane ẩn → Edge headless qua CDP). Chưa cài Playwright.
-- Phase 2 (`apps/learn`): `.prettierrc.json` trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`.
+- Kiểm tra trình duyệt bằng tay: cách đo trong `.claude/rules/testing.md` (pane ẩn → Edge headless qua CDP).
+- Phase 2 (`apps/learn`): `.prettierrc.json` trỏ `tailwindStylesheet` cứng vào `apps/web` → thêm `overrides`; e2e
+  riêng trong `apps/learn/e2e`.
 
 ## Việc tiếp theo
 
-1. Task 14: Playwright e2e + axe (`test/p1-playwright-e2e`), bật job e2e trong CI (nhắc cập nhật ruleset)
+1. Người dùng thêm check `E2E – Playwright + axe` vào ruleset `protect-main` → ghi vào DECISIONS (mục ruleset) và
+   `.claude/rules/git.md` (danh sách check bắt buộc)
 2. Task 15: deploy (`chore/p1-deploy`) – cần người dùng chốt hosting
 3. Trước/sau deploy: `modulepreload` chunk profile nếu LCP thật cao; đo lại Lighthouse trên tên miền thật
 
 ## Còn treo / cần người dùng cung cấp
 
+- Cập nhật ruleset `protect-main`: Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add
+  checks → `E2E – Playwright + axe` → Save changes. Chưa thêm thì merge không chờ job e2e.
 - Nơi deploy (hosting) cho `nhatquan.dev`. Sau deploy: Facebook Sharing Debugger / LinkedIn Post Inspector, đo lại
   Lighthouse trên tên miền thật.
 - Thử nút "Sao chép email" trên Chrome thật (dán ra kiểm tra đúng email)
