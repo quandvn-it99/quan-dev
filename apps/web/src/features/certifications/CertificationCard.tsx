@@ -50,9 +50,9 @@ export function CertificationCard({ certification, accent, order }: Certificatio
       <div className={CERTIFICATION_TOP_ROW_CLASS}>
         <span className={cn(CERTIFICATION_ICON_BOX_CLASS, colors.iconBox)}>
           {isEarned ? (
-            <BadgeCheck aria-hidden="true" className="size-6" />
+            <BadgeCheck aria-hidden="true" className="size-scaled-6" />
           ) : (
-            <Hourglass aria-hidden="true" className="size-6" />
+            <Hourglass aria-hidden="true" className="size-scaled-6" />
           )}
         </span>
         {/* Exam code: never translated. */}

@@ -7,6 +7,9 @@
 @import '@fontsource/be-vietnam-pro/700.css';
 @import '@fontsource-variable/jetbrains-mono';
 
+/* Page width, side padding, section spacing, display text sizes (shared with the learn app later). */
+@import './layout.css';
+
 /* Design tokens: each variable becomes Tailwind utilities, e.g. --color-accent-teal -> bg-accent-teal. */
 @theme {
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
@@ -219,9 +222,10 @@
   html {
     color-scheme: dark;
     @apply bg-background font-sans text-foreground antialiased;
-    /* In-page links (#skills…) stop 96px below the top so the sticky header (73px mobile, 82px desktop)
-       never covers the section. Smooth scrolling only when the visitor has not asked for reduced motion. */
-    @apply scroll-pt-24 motion-safe:scroll-smooth;
+    /* In-page links (#skills…) stop below the sticky header so it never covers the section: 96px under the
+       73px phone header, 88px from lg under the 74px desktop header. Smooth scrolling only when the visitor
+       has not asked for reduced motion. */
+    @apply scroll-pt-24 motion-safe:scroll-smooth lg:scroll-pt-22;
   }
 
   /* Printing the CV: content revealed on scroll (components/ui/Reveal.tsx) that was never scrolled to still has

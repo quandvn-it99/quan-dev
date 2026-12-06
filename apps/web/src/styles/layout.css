@@ -1,0 +1,124 @@
+/* Shared page layout: page width, side padding, section spacing and the display text sizes.
+   Written without anything specific to this app, so the learn app (Phase 2) can import the same file: move it to
+   packages/ when apps/learn starts (see docs/DECISIONS.md, "Bố cục gọn hơn ở 100%").
+
+   Desktop (from lg, 1024px) is 90% of the first design: the site looked right at browser zoom 90%, so the
+   container, gaps and text are about 0.9 of their old values there. Phones and tablets keep the full sizes. */
+
+@theme {
+  /* max-w-page: 1152px = 90% of the old max-w-7xl (1280px). */
+  --container-page: 72rem;
+
+  /* Side padding of the page (page-container) and vertical space of a section (page-section). Responsive
+     values below; these are the phone values. */
+  --spacing-page-gutter: 1rem;
+  --spacing-section: 6rem;
+
+  /* text-display: <h1> of a page. 6.5vw keeps the old size up to ~1230px; the cap (80px) is 90% of the old 88px. */
+  --text-display: clamp(2.5rem, 6.5vw, 5rem);
+  --text-display--line-height: 1.1;
+
+  /* text-body-sm: secondary body text a little under text-base (skill descriptions, status lines): 15px, 13.5px
+     from lg. Mono labels keep text-sm / text-xs. */
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.5;
+
+  /* text-banner: big decorative text on a banner (project cards without a screenshot): 36px phones, 48px from
+     sm, 50.4px from lg (90% of the first 56px, like the 198px banner it sits on). */
+  --text-banner: 2.25rem;
+  --text-banner--line-height: calc(2.5 / 2.25);
+
+  /* text-section-title: <h2> of a section (36px phones, 44px from sm, 40px from lg). */
+  --text-section-title: 2.25rem;
+  --text-section-title--line-height: calc(2.5 / 2.25);
+}
+
+/* Responsive values of the tokens above. Each utility reads the variable (var(--…)), so changing the variable
+   here changes every place that uses it. In @layer base, which comes after the theme layer, so it wins. */
+@layer base {
+  :root {
+    @variant sm {
+      --spacing-page-gutter: 1.5rem;
+      --text-section-title: 2.75rem;
+      --text-banner: 3rem;
+      --text-banner--line-height: 1;
+    }
+
+    @variant lg {
+      --spacing-section: 5.5rem;
+      --text-section-title: 2.5rem;
+      --text-banner: 3.15rem;
+      /* Body text at 90%: 15 → 13.5px, 16 → 14.4px, 18 → 16.2px, 20 → 18px. text-sm / text-xs stay (12.6px /
+         10.8px would be too small to read); px sizes (header links, logo) stay too. */
+      --text-body-sm: 0.84375rem;
+      --text-base: 0.9rem;
+      --text-lg: 1.0125rem;
+      --text-xl: 1.125rem;
+    }
+
+    @variant xl {
+      --spacing-page-gutter: 1.75rem;
+    }
+
+    /* Unit of the *-scaled-* utilities below: the Tailwind spacing step (4px) on phones and tablets, 90% of it
+       (3.6px) from lg. Not in @theme, so it adds no p-scaled / gap-scaled utility of its own. */
+    --spacing-scaled: var(--spacing);
+
+    @variant lg {
+      --spacing-scaled: calc(var(--spacing) * 0.9);
+    }
+  }
+
+  /* Text without a size class follows text-base, so it shrinks with it from lg. Not on html: that would change
+     rem and with it every spacing, including the 44px tap targets. */
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+}
+
+/* The page-wide box of the header, footer, hero and every section: centered, at most max-w-page, side padding
+   from the gutter token. */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-page-gutter);
+}
+
+/* Vertical space above and below a content section. */
+@utility page-section {
+  padding-block: var(--spacing-section);
+}
+
+/* Spacing that shrinks to 90% from lg, on the same scale as Tailwind's: p-scaled-7.5 is p-7.5 (30px) below lg and
+   27px from lg. For cards (padding, icon boxes, icons, the gaps between them, the project banner) and the tech
+   strip. Not for tap targets (min-h-11, size-11 stay 44px). */
+@utility p-scaled-* {
+  padding: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility px-scaled-* {
+  padding-inline: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility py-scaled-* {
+  padding-block: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility gap-scaled-* {
+  gap: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility h-scaled-* {
+  height: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility top-scaled-* {
+  top: calc(var(--spacing-scaled) * --value(number));
+}
+
+@utility size-scaled-* {
+  width: calc(var(--spacing-scaled) * --value(number));
+  height: calc(var(--spacing-scaled) * --value(number));
+}

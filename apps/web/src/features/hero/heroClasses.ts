@@ -7,22 +7,24 @@
 // leaves vertical overflow visible, so the glow may still spread above and below the section.
 export const HERO_SECTION_CLASS = 'overflow-x-clip';
 
-// Fixed top padding (48px phones, 64px from lg) under the sticky header; the hero is not stretched to the
-// screen height, so the gap does not depend on it.
+// Fixed top padding (48px phones, 56px from lg) under the sticky header; the hero is not stretched to the
+// screen height, so the gap does not depend on it. From lg the gaps are 90% of the first design (see
+// styles/layout.css): 64 → 56px between the columns, 112 → 100px below.
 export const HERO_CONTAINER_CLASS =
-  'mx-auto grid max-w-7xl items-center gap-16 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-16 lg:pb-28 xl:px-8';
+  'page-container grid items-center gap-16 pt-12 pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:pt-14 lg:pb-25';
 
 export const HERO_TEXT_COLUMN_CLASS = 'flex min-w-0 flex-col gap-7';
 
 export const HERO_TITLE_ID = 'hero-title';
 
-export const HERO_TITLE_CLASS =
-  'text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[1.1] font-bold tracking-[-0.03em]';
+/** text-display: 40px on phones, 6.5vw in between, at most 80px (styles/layout.css). */
+export const HERO_TITLE_CLASS = 'text-display font-bold tracking-[-0.03em]';
 
-export const HERO_BIO_CLASS = 'max-w-[600px] text-lg leading-[1.65] sm:text-xl';
+/** text-xl is 18px from lg (styles/layout.css); the line length shrinks with it (600 → 540px). */
+export const HERO_BIO_CLASS = 'max-w-[600px] text-lg leading-[1.65] sm:text-xl lg:max-w-[540px]';
 
-/** 256px on phones, 320px from sm, 360px from lg. */
-export const HERO_AVATAR_SIZE_CLASS = 'size-64 sm:size-80 lg:size-90';
+/** 256px on phones, 320px from sm, 324px from lg (90% of the first 360px). */
+export const HERO_AVATAR_SIZE_CLASS = 'size-64 sm:size-80 lg:size-81';
 
 // Page-load animation, only when the visitor has not asked for reduced motion (motion-safe:).
 export const FADE_UP_CLASS = 'motion-safe:animate-fade-up';

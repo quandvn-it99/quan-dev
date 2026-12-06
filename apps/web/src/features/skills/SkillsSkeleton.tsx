@@ -12,10 +12,16 @@ import {
 const CARD_COUNT = 4;
 
 // Description lines per card (the longest description of today's content, both languages): 2 on phones (1
-// column), 3 at sm (2 narrow columns), 2 at lg (2 wide columns), 3 from xl (4 columns). Measured at 375, 640,
-// 1024, 1280 and 1440px. A shorter description (VI "Khác": 1 line at 375px) makes that card a little shorter
+// column), 3 at sm (2 narrow columns), 1 at lg (2 wide columns, text 13.5px from lg), 3 from xl (4 columns).
+// Measured at 375, 640, 1024, 1060, 1100, 1150, 1279, 1280 and 1440px. Exception at lg: the EN "AI & Agents"
+// card takes 2 lines below ~1100px (VI below ~1060px), so the 2nd row grows by one line there (below the first
+// screen at those sizes). A shorter description (VI "Khác": 1 line at 375px) makes that card a little shorter
 // than its bone.
-const DESCRIPTION_LINE_WIDTHS = ['w-full', 'w-11/12', 'hidden w-2/3 sm:block lg:hidden xl:block'];
+const DESCRIPTION_LINE_WIDTHS = [
+  'w-full',
+  'w-11/12 lg:hidden xl:block',
+  'hidden w-2/3 sm:block lg:hidden xl:block',
+];
 
 /**
  * Skill cards while the profile loads: grey blocks with the sizes of the real cards (same classes for the

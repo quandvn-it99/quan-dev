@@ -11,7 +11,10 @@ import {
 
 const BIO_LINE_WIDTHS = ['w-full', 'w-full', 'w-11/12', 'w-full sm:hidden', 'w-1/2 sm:hidden'];
 
-const DETAIL_WIDTHS = ['w-40', 'w-64', 'w-52'];
+// Widths of today's EN details (160, 286, 210px; the default language, so the one a first visit loads). They
+// set where the row wraps: 712px with the gaps. VI is narrower (168, 244, 210px = 678px), so with a column of
+// 678–712px (about 1100–1140px and 730–760px screens) the VI row stays on one line while the bars wrap.
+const DETAIL_WIDTHS = ['w-40', 'w-72', 'w-52'];
 
 /**
  * Hero while the profile loads: grey blocks with the sizes of the real content (badge, name, headline,
@@ -45,8 +48,15 @@ export function HeroSkeleton() {
             className={cn(SKELETON_BONE_CLASS, 'block h-[1.1em] w-[5.5em]')}
           />
         </h1>
-        {/* Headline: one line of text-base / sm:text-lg mono. */}
-        <div aria-hidden="true" className={cn(SKELETON_BONE_CLASS, 'h-6 w-72 max-w-full sm:h-7')} />
+        {/* Headline: one line of text-base / sm:text-lg mono. Same text classes and a 1lh bar, so it follows
+            the line height when the text sizes change (smaller from lg, styles/layout.css). */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            SKELETON_BONE_CLASS,
+            'h-[1lh] w-72 max-w-full font-mono text-base sm:text-lg',
+          )}
+        />
         {/* Bio: 5 lines at 375px, 3 from sm (measured with today's bio in both languages). Each bar is one
             line: 1em bar + 0.325em above and below = the bio's 1.65 line height. */}
         <div aria-hidden="true" className={cn(HERO_BIO_CLASS, 'flex flex-col')}>

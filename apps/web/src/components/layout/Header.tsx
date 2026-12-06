@@ -47,7 +47,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/6 bg-background/60 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 xl:px-8">
+      {/* Height: 72px + 1px border on phones (44px menu button + py-3.5), 74px + 1px border from lg (54px language
+          switcher + py-2.5). */}
+      <div className="page-container flex items-center justify-between gap-4 py-3.5 lg:py-2.5">
         {/* Brand mark, not translated (see .claude/rules/frontend.md). Accessible name: "nhatquan.dev". */}
         <a
           href={`#${SECTION_ID.top}`}
@@ -100,7 +102,7 @@ export function Header() {
           id={MOBILE_MENU_ID}
           className="absolute inset-x-0 top-full border-b border-foreground/6 bg-background shadow-2xl shadow-background lg:hidden"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6">
+          <div className="page-container flex flex-col gap-4 py-4">
             <nav aria-label={t('nav.label')}>
               <NavLinks layout="column" onNavigate={handleNavigate} />
             </nav>

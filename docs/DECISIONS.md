@@ -754,3 +754,65 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   dẫn lạ; `<project>.pages.dev` (production) có thể không có `noindex` – canonical trỏ về `nhatquan.dev`.
 - **Xem lại khi:** Phase 2 (`VITE_LEARN_URL`, project/tên miền `learn.` riêng); đổi `packageManager` thì đổi
   `PNPM_VERSION`; đo Lighthouse trên tên miền thật sau deploy.
+
+## 2026-12-06 · Bố cục gọn hơn ở 100%: desktop bằng 90% bản đầu, token dùng chung trong `styles/layout.css`
+
+- **Quyết định:** từ `lg` (≥1024px) mọi kích thước bố cục và chữ thân bài bằng khoảng 0.9 bản đầu, vì trang trông vừa
+  mắt khi người dùng xem ở zoom 90%. Điện thoại và tablet giữ nguyên.
+  - Đo trước khi sửa (1440px): production 100% và localhost (viewport 1600 = cửa sổ 1440 zoom 90%) có **cùng mọi giá
+    trị CSS** (container chặn ở 1280px, h1 chạm trần 88px), nên bản 90% chỉ là mọi thứ ×0.9 trên màn hình.
+  - Giá trị mới (cũ → mới, từ `lg` trừ khi ghi khác): container 1280 → **1152** (`72rem`); padding ngang `xl` 32 →
+    **28**; nội dung ở 1440px 1216 → **1096**; header 82 → **74** (`lg:py-2.5`, nút vẫn 44px); `scroll-padding-top`
+    96 → **88**; h1 hero 88 → **80** (`clamp(2.5rem, 6.5vw, 5rem)`, dưới ~1230px không đổi); avatar 360 → **324**;
+    hero `gap` 64 → 56, padding trên/dưới 64/112 → 56/100; bio max 600 → 540px; padding section 96 → **88**; h2
+    44 → **40**; tiêu đề → nội dung 44 → 40.
+  - Chữ thân bài ×0.9 (người dùng chọn): `--text-body-sm` 15 → 13.5, `--text-base` 16 → 14.4, `--text-lg` 18 → 16.2,
+    `--text-xl` 20 → 18 (đổi biến của Tailwind trong media query; `body` dùng `--text-base`). **Không** co:
+    `text-sm`/`text-xs` (12.6/10.8px quá nhỏ), chữ `px` của header/logo/nút ngôn ngữ, `rem` (vùng bấm 44px, spacing).
+  - Token trong `apps/web/src/styles/layout.css` (import trong `index.css`): `--container-page` (`max-w-page`),
+    `--spacing-page-gutter`, `--spacing-section`, `--text-display`, `--text-section-title`, `--text-body-sm`; giá trị
+    theo breakpoint đặt trong `@layer base` bằng `@variant sm|lg|xl` trên `:root`. Utility `page-container` (header,
+    menu mobile, footer, hero, mọi `Section`) và `page-section`.
+  - Đo lại sau khi sửa: số dòng mô tả kỹ năng lớn nhất 2/3/2/3/3 ở 375/640/1024/1280/1440 (EN và VI), bio 5/3/3, h1 2
+    dòng → khung xương giữ số dòng cũ; dòng headline của khung xương hero đổi sang `h-[1lh]` cùng class chữ. Không có
+    thanh cuộn ngang. Trang ở 1440px cao 5043 → 4767px (padding thẻ, ô icon, dải tech `py-5.5` không co).
+- **Lý do:** gom chiều rộng/lề/khoảng cách section vào token thay vì viết lại `max-w-7xl px-4 sm:px-6 xl:px-8` ở 5
+  chỗ; app learn (Phase 2) import cùng file là có cùng bố cục. File nằm trong `apps/web` vì CLAUDE.md chỉ cho tạo
+  `packages/` khi đã có 2 app cần – **khi bắt đầu `apps/learn` chuyển nguyên file sang `packages/`**.
+- **Đã loại:** `html { font-size: 90% }` (một dòng nhưng không co giá trị `px`, vùng bấm còn 40px, không có token rõ
+  ràng cho app khác); co cả điện thoại (đã gọn, cần chữ ≥16px và vùng bấm 44px); giữ chữ thân bài 16/18px (người
+  dùng chọn co).
+- **Bổ sung (cùng nhánh):** padding thẻ, ô icon, dải tech cũng co ×0.9 từ `lg` bằng đơn vị `--spacing-scaled`
+  (`layout.css`: bằng `--spacing` dưới `lg`, `× 0.9` từ `lg`) và utility `p-scaled-*`, `px-scaled-*`, `py-scaled-*`,
+  `top-scaled-*`, `size-scaled-*` (cùng thang số với Tailwind: `p-scaled-7.5` = 30px dưới `lg`, 27px từ `lg`).
+  - Áp dụng: padding thẻ kỹ năng, chứng chỉ, timeline, học vấn/ngoại ngữ, thân thẻ dự án, panel liên hệ (64/48 →
+    57.6/43.2); ô icon 48 → 43.2 và icon 24 → 21.6 (kỹ năng, chứng chỉ); chấm timeline `top-scaled-*` theo padding
+    (lệch tiêu đề < 1px); dải tech `py-scaled-5.5` (22 → 19.8) và khoảng chữ `px-scaled-7`.
+  - Giữ nguyên: vùng bấm (`min-h-11`, `min-h-12`, `size-11`), nhãn mono, badge, bo góc `rounded-[14px]`/`[20px]`,
+    khoảng cách giữa thẻ (`gap-*` của lưới), chiều cao banner dự án `h-55` (220px).
+  - Đo lại: khung xương kỹ năng vẫn đúng (VI lớn nhất 2/3/3 ở 1024/1280/1440), 375px không đổi, không cuộn ngang.
+    Trang ở 1440px 4767 → 4689px; phần còn chênh so với bản 90% chủ yếu do banner dự án và `gap` lưới.
+  - Đã loại: đổi `--spacing` từ `lg` (co cả vùng bấm 44px và mọi khoảng cách); thêm biến riêng cho từng thẻ (nhiều
+    tên, cùng một tỉ lệ).
+- **Bổ sung 2 (cùng nhánh):** `gap` lưới và banner dự án cũng co ×0.9 từ `lg`.
+  - `gap-scaled-*`: lưới kỹ năng, chứng chỉ, học vấn/ngoại ngữ 20 → **18**; lưới dự án và timeline 28 → **25.2**;
+    timeline ↔ thẻ học vấn 40 → **36**.
+  - Banner dự án `h-scaled-55`: 220 → **198px**; chữ trong banner token `--text-banner` 36 / 48 (sm) / 56 → **50.4px**
+    (lg). Ở 1440px khung 533×198 (tỉ lệ 2.69, trước 594×220 = 2.70). Ảnh chụp dự án vẫn `object-cover` trong khung.
+  - **tailwind-merge** (`lib/cn.ts`) phải biết token mới: chữ `text-*` lạ bị coi là MÀU, `cn("text-body-sm text-muted")`
+    xoá mất cỡ chữ → khung xương kỹ năng/chứng chỉ mất 13.5px (cao hơn bản thật 5px ở 1440). `extendTailwindMerge`:
+    nhóm `font-size` thêm `display`, `section-title`, `body-sm`, `banner`; nhóm `p`, `px`, `py`, `gap`, `h`, `top`, `size`
+    thêm `*-scaled-<số>`. Test trong `cn.test.ts`. Thêm token/utility mới vào `layout.css` thì thêm vào đây.
+    Chunk chính 111.44 → **112.03 kB** gzip (+0.6 kB, phần `extendTailwindMerge`), chấp nhận.
+  - Khung xương đo lại bằng độ trễ tạm 4 s trong `getProfile` (đã hoàn tác), cao khung xương = cao bản thật:
+    - 1440px EN/VI: hero 724, dải tech 66/67, kỹ năng 514, liên hệ 602/628 khớp; kinh nghiệm lệch 1–2px; dự án +30
+      (EN) / +6 (VI) và chứng chỉ +34/+36 là khung xương **gần đúng** dưới màn hình đầu (chứng chỉ: tên 1 dòng, thật
+      2 dòng – có từ trước).
+    - Kỹ năng ở `lg` (1024–1279px, 2 cột): chữ 13.5px nên mô tả còn **1 dòng** → khung xương 1 dòng ở `lg` (trước
+      2). Ngoại lệ: thẻ EN "AI & Agents" 2 dòng dưới ~1100px (VI dưới ~1060px) → ở 1024px bản thật cao hơn 23px
+      (section nằm dưới màn hình đầu ở kích thước này).
+    - Hero: dòng chi tiết (địa điểm, kinh nghiệm, email) xuống hàng ở cột 712px (EN) / 678px (VI); thanh khung
+      xương đổi theo EN (`w-40 w-72 w-52` = 712px, ngôn ngữ mặc định) → EN khớp ở 1024/1120/1150/1440; VI lệch 44px
+      trong dải cột 678–712px (màn ~1100–1140px và ~730–760px).
+- **Xem lại khi:** thêm app/trang mới (dùng `page-container`, phần bên trong thẻ dùng `*-scaled-*`); đổi nội dung
+  hero/kỹ năng thì đo lại khung xương như trên.
