@@ -47,9 +47,11 @@
     gọi thẳng (`plugin.transformIndexHtml`, `generateBundle.call(fakeContext, …)`), xem `build/seoPlugin.test.ts`.
 - E2E: Playwright trong `apps/<app>/e2e/` (cấu hình `apps/<app>/playwright.config.ts`, tsconfig riêng
   `tsconfig.e2e.json`), chạy `pnpm --filter web test:e2e` (hoặc `pnpm e2e`). Chi tiết và lý do: DECISIONS (task 14).
-  - Chỉ Chromium desktop (1 project), ít test, chỉ luồng chính; phần test unit đã kiểm tra được (reveal, sao chép
-    email, `href` link ngoài) không viết lại ở e2e. E2E dành cho thứ jsdom không làm được: CSS thật (hover,
-    `animation-play-state`), cuộn, axe. Không screenshot trong test, `retries: 0` (test chập chờn phải lộ ra).
+  - Luồng chính: tải trang, menu cuộn tới section, đổi VI/EN, dải tech (nút Tạm dừng + rê chuột), axe – trên
+    Chromium desktop 1280×720 (1 project). **Chưa có** (lý do: DECISIONS task 14, mục "Đã loại"): kích thước điện
+    thoại, link "Luyện tiếng Anh" mở đúng địa chỉ; reveal và sao chép email chỉ có test unit.
+  - E2E dành cho thứ jsdom không làm được: CSS thật (hover, `animation-play-state`), cuộn, axe. Không screenshot trong
+    test, `retries: 0` (test chập chờn phải lộ ra).
   - Test chạy trên bản build (`pnpm exec vite build && pnpm exec vite preview`, cổng **4174**, `--strictPort`, không
     dùng lại server có sẵn). Vitest bỏ qua `e2e/**` (`exclude` trong `vite.config.ts`) vì trùng đuôi `.spec.ts`.
   - Phần tử đang chạy animation (dải tech): `locator.hover()`/`click()` chờ phần tử đứng yên nên treo → dùng

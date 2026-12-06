@@ -7,7 +7,7 @@ Trạng thái: ⬜ Chưa làm · 🟦 Đang làm · ✅ Xong
 Chi tiết: `docs/phases/phase-1-main-site.md`
 
 - [x] Khởi tạo monorepo pnpm + `apps/web` (Vite, React, TS strict, ESLint, Prettier)
-- [x] GitHub Actions CI chạy trên mọi PR (PR #2; job e2e bật ở task Playwright)
+- [x] GitHub Actions CI chạy trên mọi PR (PR #2; job e2e bật ở PR #35)
 - [x] Branch protection cho `main`: bắt buộc CI xanh, không bắt buộc approve (ruleset `protect-main`, repo public)
 - [x] Tailwind CSS v4, font Be Vietnam Pro + JetBrains Mono, design token màu (PR #5; font tự host bằng `@fontsource`)
 - [x] i18n VI/EN (react-i18next), nút đổi ngôn ngữ có cờ SVG (EN / VI), lưu localStorage, mặc định `en` (PR #8)
@@ -26,8 +26,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] Responsive (375px → 1440px)
 - [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (PR #31, task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
-- [ ] Vitest + Testing Library cho component chính
-- [ ] Playwright e2e + axe accessibility (bật job e2e trong CI)
+- [x] Vitest + Testing Library cho component chính (làm cùng từng task: 17 file test component cho mọi section, header, footer, `Section`, `App`; 36 file / 279 test lúc PR #35)
+- [x] Playwright e2e + axe accessibility (PR #35, task 14; 8 test Chromium trên bản build, axe chặn `serious`/`critical`, job `E2E – Playwright + axe` trong CI)
 - [ ] Lighthouse ≥ 90 cả 4 mục
 - [ ] Deploy nhatquan.dev
 
