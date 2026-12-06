@@ -29,7 +29,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [ ] File CV PDF cho nút "Tải CV"
 - [x] Vitest + Testing Library cho component chính (làm cùng từng task: 17 file test component cho mọi section, header, footer, `Section`, `App`; 36 file / 279 test lúc PR #35)
 - [x] Playwright e2e + axe accessibility (PR #35, task 14; 8 test Chromium trên bản build, axe chặn `serious`/`critical`, job `E2E – Playwright + axe` trong CI)
-- [x] Lighthouse ≥ 90 cả 4 mục (mobile trên `https://nhatquan.dev` 2026-12-06, 3 lần, trung vị Performance / Accessibility / Best Practices / SEO = 96 / 100 / 100 / 100)
+- [x] Lighthouse ≥ 90 cả 4 mục (PR #44; mobile trên `https://nhatquan.dev` 2026-12-06, Lantern 3 lần, trung vị 96 / 100 / 100 / 100; chi tiết: DECISIONS "Hosting")
 - [x] Deploy nhatquan.dev (task 15: Cloudflare Pages tự build từ `main`, cấu hình trong DECISIONS "Hosting"; phần repo PR #40; production đã lên 2026-12-06; Facebook Sharing Debugger / LinkedIn Post Inspector do người dùng kiểm tra)
 
 ## Phase 2 – Luyện tiếng Anh (learn.nhatquan.dev) ⬜

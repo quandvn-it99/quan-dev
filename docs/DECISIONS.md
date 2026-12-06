@@ -497,7 +497,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     thread tăng gấp đôi như nhau → do máy bận, bundle JS không đổi.
 - **Quyết định:** Performance ≥ 90 nên chưa preload avatar, chưa bỏ fade-up.
 - **Xem lại khi:** đo trên tên miền thật (mạng, CDN) hoặc task 12b thêm animation khi cuộn; LCP thật của người dùng có
-  thể muộn hơn 0.8 s vì h1/avatar hiện sau fade-up.
+  thể muộn hơn 0.8 s vì h1/avatar hiện sau fade-up. → Đã đo trên tên miền thật 2026-12-06 (Lantern), xem mục
+  "Hosting"; số devtools trên production chưa đo.
 
 ## 2026-12-06 · Tên miền nhatquan.dev, thương hiệu `<nhatquan.dev />`, icon NQ
 

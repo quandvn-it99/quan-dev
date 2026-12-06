@@ -102,11 +102,10 @@ apps/web/
     - Bỏ comment job `e2e` trong `.github/workflows/ci.yml`
     - Thêm check `E2E – Playwright + axe` vào ruleset `protect-main` của `main` (đã làm 2026-12-06)
 15. `chore/p1-deploy` – Cloudflare Pages (cấu hình: DECISIONS "Hosting: Cloudflare Pages"; phần repo PR #40, xong;
-    production đã lên 2026-12-06, xong; Facebook/LinkedIn do người dùng kiểm tra)
-    - Lighthouse mobile trên `https://nhatquan.dev` (2026-12-06, 3 lần): trung vị 96 / 100 / 100 / 100 (Performance /
-      Accessibility / Best Practices / SEO); Performance 96 / 97 / 83, lần 83 có LCP mô phỏng 3.4 s (hai lần kia
-      1.0–1.1 s), CLS 0, `benchmarkIndex` 1796–1839
-    - Responsive: đã kiểm tra 375, 640, 1024, 1280, 1440px, cả EN và VI
+    production đã lên 2026-12-06; kiểm tra sau deploy PR #44, xong; Facebook/LinkedIn do người dùng kiểm tra)
+    - Lighthouse mobile trên `https://nhatquan.dev` (Lantern, 3 lần): trung vị 96 / 100 / 100 / 100; từng lần và lần
+      lệch LCP 3.4 s: DECISIONS "Hosting"
+    - Responsive: đã kiểm tra 375, 640, 1024, 1280, 1440px, cả EN và VI, trên production
     - Trong repo: `VITE_LEARN_URL` tuỳ chọn, trống thì Header ẩn link "Practice English" (production ẩn tới Phase 2);
       ghi DECISIONS, comment `ci.yml`, ROADMAP, HANDOFF, CLAUDE.md
     - Người dùng (sau khi PR merge): tạo project Pages nối repo, preview = None, biến môi trường, gắn `nhatquan.dev`
