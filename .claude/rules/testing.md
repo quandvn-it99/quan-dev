@@ -54,6 +54,8 @@
     test, `retries: 0` (test chập chờn phải lộ ra).
   - Test chạy trên bản build (`pnpm exec vite build && pnpm exec vite preview`, cổng **4174**, `--strictPort`, không
     dùng lại server có sẵn). Vitest bỏ qua `e2e/**` (`exclude` trong `vite.config.ts`) vì trùng đuôi `.spec.ts`.
+  - Trước `pnpm e2e` tắt `web-preview` (4173) do Claude mở: Vite chỉ cho một tiến trình `vite preview` mỗi project
+    (`vite:command-lock`), e2e dừng ngay khi đang có preview khác.
   - Phần tử đang chạy animation (dải tech): `locator.hover()`/`click()` chờ phần tử đứng yên nên treo → dùng
     `page.mouse.move(x, y)` với toạ độ lấy từ phần tử đứng yên bên cạnh (nút Tạm dừng).
   - Nhiều ngôn ngữ/biến thể: mỗi giá trị một `test(...)` trong vòng `for` (như `[Theory]` xUnit), không gộp bằng
