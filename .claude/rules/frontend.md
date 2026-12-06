@@ -99,6 +99,8 @@ src/
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
   - Ảnh nội dung có kích thước quy ước, ghi trong comment của field và kiểm tra đường dẫn trong `profileData.test.ts`
     (ảnh dự án: 1280×720 WebP, `/images/projects/<id>.webp`); `width`/`height` lấy từ hằng theo quy ước đó.
+  - Avatar: vuông 720×720 WebP chất lượng ~0.8, dưới 80 KB (khung lớn nhất 348px CSS → đủ màn 2×/3×). Kích thước ảnh
+    chọn theo kích thước hiển thị đo trên trình duyệt × mật độ điểm ảnh, không theo file gốc.
 - Danh sách nội dung có thể rỗng (Phase 3, API): không render `<ul>`/`<ol>` rỗng. Mặc định ẩn lưới
   (`… && list.length > 0 && <ul>`), không thêm dòng báo trống; test với mảng `[]`: không có list, h2 vẫn có. Mẫu:
   `CertificationsSection`, `ProjectsSection`, `BackgroundCards`.
@@ -127,7 +129,8 @@ src/
   tay trong `index.html`. Chữ ở nhóm `meta` của i18n; `src/i18n/documentMeta.ts` đổi `lang`, title, description khi
   đổi ngôn ngữ. Ảnh xem trước là `public/og-image.jpg` (1200×630, JPEG vì có ảnh chụp;
   tên file ở `build/og-image/imageFiles.ts`). Đổi tên/chức danh/avatar/tên miền/favicon thì vẽ lại ảnh OG và icon PNG
-  bằng `build/og-image/` (README trong đó).
+  bằng `build/og-image/` (README trong đó). Ảnh vẽ lại: gửi người dùng xem trước (bản trong scratchpad) rồi mới ghi đè
+  vào `public/`.
   - Comment trong file SVG/XML không được chứa `--` (ảnh không giải mã được).
 - Ngôn ngữ chọn được lưu localStorage. Thứ tự ưu tiên khi tải trang: **localStorage > mặc định `en`** (không tự nhận theo ngôn ngữ trình duyệt). Tiếng Việt chọn bằng nút cờ. Lý do: `docs/DECISIONS.md`.
 

@@ -30,6 +30,10 @@
     'writeText')`. Giả lập trình duyệt không có API: `Reflect.deleteProperty(navigator, 'clipboard')` và assert
     `'clipboard' in navigator` là `false` trước khi render.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
+  - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
+    `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
+    `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin
+    gọi thẳng (`plugin.transformIndexHtml`, `generateBundle.call(fakeContext, …)`), xem `build/seoPlugin.test.ts`.
 - E2E: Playwright trong `e2e/`, mỗi luồng chính một file `.spec.ts`:
   - trang tải được, menu cuộn tới đúng section, đổi ngôn ngữ VI/EN, link "Luyện tiếng Anh" mở đúng địa chỉ
   - quét accessibility bằng `@axe-core/playwright`, không cho phép lỗi mức `serious`/`critical`
@@ -56,5 +60,8 @@
     `http://localhost:4173/?v=<số mới>#…` bằng `preview_start { url }` (query mới để trình duyệt không dùng `index.html`
     cũ trong cache; kiểm tra `document.scripts` khớp tên chunk vừa build). Cấu hình `web` (dev server) có thể cũng bị
     khoá cổng 5173 tương tự.
+- Lighthouse: cách đo (Edge headless, `--port`, `--user-data-dir` riêng, 3 lần lấy trung vị) ở mục Lighthouse của
+  `docs/DECISIONS.md`. Build với `VITE_SITE_URL=http://localhost:4173`. Điểm Performance tụt mà LCP không đổi: so
+  `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code.
 - Backend (Phase 3+): xUnit. Unit test cho service; integration test cho API với SQL Server thật (Testcontainers nếu có Docker, nếu không thì LocalDB).
 - Trước khi báo xong việc: `format:check`, lint, typecheck, test đều phải xanh (giống CI). Test lỗi thì sửa code, không sửa test cho qua trừ khi test sai.
