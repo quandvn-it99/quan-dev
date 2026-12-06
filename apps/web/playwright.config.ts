@@ -38,8 +38,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // `vite build` only (no `tsc -b`): type checking has its own CI step.
-    command: `vite build && vite preview --port ${String(PORT)} --strictPort`,
+    // `vite build` only (no `tsc -b`): type checking has its own CI step. `pnpm exec` finds vite in node_modules/.bin
+    // even when Playwright is started without it on PATH (e.g. the VS Code extension).
+    command: `pnpm exec vite build && pnpm exec vite preview --port ${String(PORT)} --strictPort`,
     url: BASE_URL,
     // Never reuse a server already on the port: it could be serving an older build.
     reuseExistingServer: false,

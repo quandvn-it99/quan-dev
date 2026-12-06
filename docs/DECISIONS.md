@@ -663,13 +663,22 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Test đặt trong `apps/web/e2e/` (không ở gốc repo như kế hoạch ban đầu), cấu hình `apps/web/playwright.config.ts`,
     `tsconfig.e2e.json` trong references của `tsconfig.json`. Lệnh `pnpm --filter web test:e2e`; `pnpm e2e` ở gốc là
     lối tắt.
-  - Server: `vite build && vite preview --port 4174 --strictPort`, `reuseExistingServer: false`. Biến `VITE_*` lấy từ
+  - Server: `pnpm exec vite build && pnpm exec vite preview --port 4174 --strictPort` (`pnpm exec` để chạy được cả khi
+    PATH không có `node_modules/.bin`, vd extension VS Code), `reuseExistingServer: false`. Biến `VITE_*` lấy từ
     `.env.local` (máy) hoặc `env:` cấp workflow (CI, dùng chung cho job `web` và `e2e`).
-  - 5 test, 1 project Chromium desktop (1280×720): tải trang (1 h1, thứ tự section, không lỗi console), menu header
+  - 8 test, 1 project Chromium desktop (1280×720): tải trang (1 h1, thứ tự section, không lỗi console), menu header
     cuộn tới section (đỉnh section = `scroll-padding-top`, header không che), đổi ngôn ngữ (lang/title/description),
-    nút tạm dừng dải tech (`animationPlayState`), axe EN + VI. `retries: 0`, không screenshot, trace khi lỗi.
+    dải tech: nút tạm dừng + rê chuột lên chữ thì dừng, rời thì chạy (`animationPlayState`), axe cả trang EN và VI
+    (mỗi ngôn ngữ một test), axe riêng dải tech khi **không** giảm chuyển động. `retries: 0`, không screenshot, trace
+    khi lỗi. Kế hoạch đầu là tối đa 5 test; tăng lên sau `/review` (dừng khi rê chuột, tách axe theo ngôn ngữ, quét nút
+    Tạm dừng).
   - **Axe:** tag WCAG 2.1 A + AA. Lỗi `serious`/`critical` làm test đỏ; `minor`/`moderate` ghi thành annotation
-    `warning` trong HTML report, kết quả đầy đủ đính kèm `axe-<lang>.json`.
+    `warning` trong HTML report, kết quả đầy đủ đính kèm `axe-<tên lần quét>.json`.
+  - Dừng khi rê chuột chỉ có trong CSS (`motion-safe:hover:` trên track): jsdom không áp class Tailwind nên test unit
+    không kiểm tra được, chỉ e2e làm được. `locator.hover()` chờ phần tử đứng yên (track không bao giờ đứng yên) → test
+    dùng `page.mouse.move` tới phần bên trái dải (nút Tạm dừng che đầu bên phải), ngang hàng nút.
+  - Quét riêng dải tech không giảm chuyển động: khi giảm chuyển động nút Tạm dừng bị ẩn, lần quét cả trang không thấy
+    nó. Selector `#top + div` (dải không có id/landmark) – test kiểm tra nút nằm trong vùng đó trước khi quét.
   - CI: job `E2E – Playwright + axe` chạy sau job `web` (`needs`), cache `~/.cache/ms-playwright` theo phiên bản
     Playwright (`actions/cache@v6`, v6.1.0 là bản Latest trên Marketplace ngày 2026-12-06), cache trúng thì chỉ chạy
     `install-deps` (gói apt không cache được); lỗi thì tải lên `playwright-report/` + `test-results/` (7 ngày,
@@ -677,7 +686,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Sửa nhãn nút ngôn ngữ do axe tìm ra (`label-content-name-mismatch`, mức `serious`, WCAG 2.5.3 Label in Name): tên
     đọc là `English`/`Tiếng Việt` trong khi chữ hiển thị là `EN`/`VI` → đổi thành `EN (English)` / `VI (Tiếng Việt)`
     (bắt đầu bằng chữ hiển thị, người dùng điều khiển bằng giọng nói nói "click EN" vẫn bấm được).
-  - Kết quả cục bộ: 5/5 xanh, chạy lặp `--repeat-each=3` 15/15 xanh; axe không còn vi phạm nào ở cả 4 mức.
+  - Kết quả cục bộ: 8/8 xanh, chạy lặp `--repeat-each=3` 24/24 xanh; axe (cả trang EN, VI và dải tech có chuyển
+    động) không còn vi phạm nào ở cả 4 mức.
 - **Lý do:**
   - Axe chặn `serious`/`critical`: đó là lỗi làm người dùng công nghệ hỗ trợ không dùng được trang (tương phản, tên
     nút, nhãn). `minor`/`moderate` có nhiều mục mang tính khuyến nghị hoặc dễ báo nhầm theo bối cảnh; làm đỏ CI vì
@@ -688,7 +698,9 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Bản build thay vì dev server: giống trang thật (chunk lazy, meta sinh lúc build).
 - **Đã loại:** Edge có sẵn trên máy (`channel: 'msedge'`, không phải tải) – khác phiên bản với Chromium trên CI;
   chặn mọi mức axe – xem lý do trên; test điện thoại + nhiều trình duyệt – giữ CI nhanh, giao diện hẹp đã đo tay
-  (testing.md); kiểm tra reveal và sao chép email ở e2e – đã có test unit.
+  (testing.md); kiểm tra reveal và sao chép email ở e2e – đã có test unit; link "Luyện tiếng Anh" mở đúng địa chỉ –
+  `Header.test.tsx` đã kiểm tra `href` (lấy từ `VITE_LEARN_URL` qua `test.env`), `target="_blank"` và `rel`; e2e chỉ
+  thêm được việc mở tab mới tới tên miền ngoài (learn.nhatquan.dev chưa có, test sẽ phụ thuộc mạng).
 - **Xem lại khi:**
   - Job e2e chạy xanh lần đầu trên PR → người dùng thêm check `E2E – Playwright + axe` vào ruleset `protect-main`
     (chưa làm; cập nhật mục ruleset ở trên khi xong).

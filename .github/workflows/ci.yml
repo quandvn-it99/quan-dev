@@ -60,7 +60,11 @@ jobs:
       # Browsers are cached per Playwright version: a new version downloads its own Chromium.
       - name: Read Playwright version
         id: playwright
-        run: echo "version=$(pnpm --filter web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+        # An empty version would give a cache key that never changes, so a Playwright upgrade would reuse old browsers.
+        run: |
+          version=$(pnpm --filter web exec playwright --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v6
         id: playwright-cache
         with:

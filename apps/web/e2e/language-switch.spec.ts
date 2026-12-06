@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import type { Language } from '../src/i18n/languages';
+import { LANGUAGE_NAMES, type Language } from '../src/i18n/languages';
 import { LOCALES, openHomePage } from './homePage';
 
 async function expectDocumentIn(page: Page, language: Language) {
@@ -21,14 +21,15 @@ test('switching EN ↔ VI changes lang, title and meta description', async ({ pa
 
   await expectDocumentIn(page, 'en');
 
-  await languageGroup.getByRole('button', { name: 'Tiếng Việt' }).click();
+  // Button names are "VI (Tiếng Việt)" / "EN (English)": the language name is matched as part of the name.
+  await languageGroup.getByRole('button', { name: LANGUAGE_NAMES.vi }).click();
   await expectDocumentIn(page, 'vi');
 
   // The group is named in the current language.
   await page
     .getByRole('banner')
     .getByRole('group', { name: LOCALES.vi.languageSwitcher.label })
-    .getByRole('button', { name: 'English' })
+    .getByRole('button', { name: LANGUAGE_NAMES.en })
     .click();
   await expectDocumentIn(page, 'en');
 });
