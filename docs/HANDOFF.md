@@ -33,8 +33,9 @@
 ## Việc tiếp theo
 
 1. Chờ người dùng báo kết quả Facebook Sharing Debugger / LinkedIn Post Inspector (mục "Đang dở")
-2. `modulepreload` chunk profile ngôn ngữ mặc định (nhánh riêng) nếu LCP đo thật cao (Lighthouse production: LCP mô
-   phỏng 1.0–1.1 s ở 2/3 lần, 3.4 s ở 1 lần – xem lại khi đo thêm)
+2. `modulepreload` chunk profile ngôn ngữ mặc định (nhánh riêng): số production hiện có chỉ là **Lantern (mô phỏng)**
+   – LCP 1.0–1.1 s ở 2/3 lần, 3.4 s ở 1 lần – **chưa có số `--throttling-method=devtools` trên production**. Trước khi
+   quyết định: đo 3 lần devtools trên `https://nhatquan.dev`, so với 12b (~5.2 s local), ghi vào DECISIONS "Hosting".
 3. Để sau, không bắt buộc: khai báo token chữ bằng `theme.text` của tailwind-merge thay cho `classGroups`
 
 ## Lưu ý cho task sau

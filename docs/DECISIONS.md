@@ -759,6 +759,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - `canonical` và `og:url` đúng tên miền; `og-image.jpg` 200, 1200×630.
   - `http://` → `https://` bằng 301.
   - Link "Practice English" ẩn ở menu desktop và mobile (không đặt `VITE_LEARN_URL`).
+  - Bố cục 90% (PR #41) đã lên production; responsive 375/640/1024/1280/1440px EN + VI kiểm tra trên production.
   - Facebook Sharing Debugger / LinkedIn Post Inspector: người dùng kiểm tra.
 - **Lighthouse mobile trên `https://nhatquan.dev`** (2026-12-06, 3 lần, cách đo như mục 12a, Performance /
   Accessibility / Best Practices / SEO):
@@ -767,6 +768,11 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - **Trung vị 96 / 100 / 100 / 100** – đạt mục tiêu ≥ 90 cả 4 mục. CLS 0 cả 3 lần.
   - Lần 3 lệch (LCP mô phỏng 3.4 s so với 1.0–1.1 s), **nguyên nhân chưa rõ**: máy không bận (`benchmarkIndex`
     1796–1839 cả 3 lần), FCP 1.0 s như hai lần kia.
+  - Phần tử LCP (audit `lcp-breakdown-insight` trong JSON) **khác nhau mỗi lần**: lần 1 `h1#hero-title` chỉ có
+    "Hi, I'm"; lần 2 logo header `<nhatquan.dev />`; lần 3 (lệch) `h1#hero-title` đủ cả tên "Hi, I'm Nhật Quân",
+    tức vẽ sau khi profile tải xong. Thời gian thật (không giả lập) lần 3: TTFB 268 ms, render delay 831 ms (lần 1–2:
+    TTFB 207–262 ms, render delay 457–468 ms). Chưa xác định vì sao lần 3 Lighthouse chọn h1 đủ tên; cần số devtools
+    trước khi kết luận (HANDOFF "Việc tiếp theo").
 - **Xem lại khi:** Phase 2 (`VITE_LEARN_URL`, project/tên miền `learn.` riêng); đổi `packageManager` thì đổi
   `PNPM_VERSION`; LCP production lại lệch như lần 3 thì tìm nguyên nhân trước khi làm `modulepreload`.
 
