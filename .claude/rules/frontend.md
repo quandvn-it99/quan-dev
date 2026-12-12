@@ -46,7 +46,7 @@ src/
   là `<p>` với `t('section.loadError')` (không `role="alert"`), loading không thêm vùng `role="status"` – hero đã thông
   báo cho cả trang.
 - Component lấy nội dung **chỉ qua `useProfile()`** (xử lý `status`: `loading` / `error` / `success`). `useProfile()` đọc Context do `app/ProfileProvider.tsx` cung cấp (bọc toàn trang trong `App.tsx`): cả trang tải profile **một lần** mỗi ngôn ngữ, mọi section dùng chung; gọi ngoài provider thì báo lỗi. Không gọi `getProfile` trong section.
-- Không import JSON trong `content/data/`: ESLint chặn cả import tĩnh (`no-restricted-imports`) lẫn `import()` động (`no-restricted-syntax`); chỉ `content/profileApi.ts` được `import()` và test trong `content/` được import tĩnh. Chỉ `profileApi.ts` biết dữ liệu đến từ đâu.
+- Không import JSON trong `content/data/`: ESLint chặn cả import tĩnh (`no-restricted-imports`) lẫn `import()` động (`no-restricted-syntax`); chỉ `content/profileApi.ts` được `import()` và test trong `content/` được import tĩnh. Chỉ `profileApi.ts` biết dữ liệu đến từ đâu. `apps/learn` có luật tương tự cho `content/data/` (chỉ `contentApi.ts`, qua `getVocabulary()`…).
 - Quy ước dữ liệu:
   - Ngày là dữ liệu: `"YYYY-MM"` (học vấn `"YYYY"`), hiển thị bằng `components/ui/DateRange.tsx` (mỗi ngày là
     `<time dateTime>`, định dạng qua `lib/formatContentDate.ts`); chữ như "Hiện tại" truyền từ `t('period.present')`.
@@ -108,6 +108,7 @@ src/
       Đổi luật `no-restricted-imports` thì sửa trong `restrictedImports()` của `eslint.config.js` (block theo file
       thay toàn bộ options). Chỉ animate `opacity`/`transform` (không CLS). Thẻ có hover nhấc lên vẫn dùng `translate` của Tailwind – cộng dồn với
       `transform` của Motion, không giành nhau.
+  - `apps/learn` (task 6): Motion chỉ dùng cho thẻ vào/ra ở `features/cards/CardTransition.tsx` (kiểm tra `useReducedMotion`, `domAnimation` nạp động qua `motionFeatures.ts`); **không** có luật ESLint chặn import Motion như web. Lý do: DECISIONS 2026-12-12 "Task 6".
   - Nội dung tự chạy quá 5 giây (dải chạy ngang…): có nút tạm dừng (`aria-pressed`, nhãn cố định) – WCAG 2.2.2.
     Dừng bằng `animation-play-state` luôn kèm variant (`motion-safe:hover:`, `motion-safe:group-data-paused:`) để quy
     tắc đứng sau `motion-safe:animate-*` trong CSS (shorthand `animation:` đặt lại `running`). Không dừng theo
@@ -174,6 +175,7 @@ src/
 - Nút/link có chữ hiển thị mà vẫn đặt `aria-label`: tên phải **bắt đầu bằng** chữ hiển thị (WCAG 2.5.3 Label in Name,
   axe `label-content-name-mismatch`), vd nút ngôn ngữ `EN` → `EN (English)`.
 - Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
+- Phím tắt một phím (Space, Enter, 1–4…): gắn `onKeyDown` trên vùng bọc (`role="group"` có tên, `tabIndex={-1}`), **không** gắn `document`; bỏ qua `event.repeat` và phím có Ctrl/Meta/Alt; phần tử `button` đang focus giữ Space/Enter của nó; ngoài vùng không `preventDefault` (Space vẫn cuộn trang, WCAG 2.1.4). Khi một màn hình thay thế phần đang focus (nút bị gỡ), chuyển focus vào tiêu đề của màn hình mới (`tabIndex={-1}` + `ref`). Mẫu: `features/cards/StudySession.tsx`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
   - Thông báo tạm (vd "Đã sao chép email"): hết thời gian thì **xoá chữ về rỗng, không gỡ phần tử**, để lần sau vẫn được
