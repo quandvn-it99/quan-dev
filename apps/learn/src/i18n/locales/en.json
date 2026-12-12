@@ -1,9 +1,6 @@
 {
-  "app": {
-    "title": "Learn English"
-  },
   "meta": {
-    "title": "Learn English"
+    "title": "EnglishUp · Learn English"
   },
   "languageSwitcher": {
     "label": "Language"
@@ -17,8 +14,34 @@
     "progress": "Progress"
   },
   "home": {
-    "title": "Learn English, a little every day",
-    "description": "Flashcards with spaced repetition, grammar by unit and short quizzes. Your progress stays in this browser."
+    "title": {
+      "highlight": "Learn English,",
+      "rest": "a little every day"
+    },
+    "description": "Flashcards with spaced repetition, grammar by unit and short quizzes. Your progress stays in this browser.",
+    "typing": {
+      "pause": "Pause typing",
+      "phrases": {
+        "cards": "Flashcards with spaced repetition.",
+        "grammar": "Grammar by level and unit.",
+        "practice": "Quizzes with instant explanations."
+      }
+    },
+    "tip": {
+      "title": "Tip of the day",
+      "items": {
+        "shortDaily": "Ten minutes every day works better than two hours once a week.",
+        "readAloud": "Read the example sentence aloud to remember how the word sounds.",
+        "reviewOnTime": "Reviewing a hard card just before you forget it makes it stick longer.",
+        "writeSentence": "Write one new sentence a day with a word you just learned."
+      }
+    },
+    "features": {
+      "cards": "Spaced repetition: hard cards come back sooner.",
+      "grammar": "Grammar by level, A1 to C1, one unit at a time.",
+      "practice": "Several question types, each with an explanation.",
+      "progress": "Your results and the skills to review."
+    }
   },
   "cards": {
     "title": "Flashcards",

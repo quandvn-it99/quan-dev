@@ -3,17 +3,188 @@
 /* Page width, side padding, section spacing, display text sizes (shared with apps/web, packages/ui). */
 @import '@quandev/ui/layout.css';
 
-/* Colors, same values as apps/web (declared here for now: only the layout tokens are shared yet). */
-@theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+/* Design tokens of apps/learn, from the prototype (docs/design/prototype/index.html): dark "neon" palette, glass
+   cards, gradient buttons. Only learn uses them; packages/ui keeps the layout tokens shared with apps/web.
+   `static`: every variable is in the CSS even if no class uses it, because the confetti canvas
+   (components/ui/ConfettiBurst.tsx) reads the accent colors with getComputedStyle. */
+@theme static {
+  /* System font stack of the prototype (Segoe UI on Windows). No web font: nothing to download. */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 
-  --color-background: #0b0f14;
-  --color-foreground: #e6e8eb;
-  --color-muted: #a9b1ba;
+  --color-background: #0b0d1f;
+  --color-foreground: #eef0ff;
+  --color-muted: #9aa3d1;
+
+  /* Glass surface of cards and the header. The prototype uses white at 6% on the page; this is a dark see-through
+     color that looks the same on the plain background (about #13152f) but stays dark over the colored glows, so
+     muted text on a card keeps at least 5.8:1 even where a glow is brightest. */
+  --color-surface: rgb(22 24 52 / 0.75);
+  --color-surface-border: rgb(255 255 255 / 0.12);
+
+  /* Accents: decoration (glows, borders, focus ring, gradient text on large headings, confetti). */
+  --color-accent-pink: #ff5ec4;
+  --color-accent-violet: #7c5cff;
+  --color-accent-cyan: #22d3ee;
+  --color-success: #34d399;
+  --color-danger: #fb7185;
+  --color-warning: #fbbf24;
+
+  /* Darker pink and violet for gradients under white text (buttons, active tab, back of the flashcard). White on
+     the prototype's #ff5ec4 is only 2.7:1; on these two stops it is 4.8:1 and 4.8:1. */
+  --color-accent-pink-strong: #cc2f98;
+  --color-accent-violet-strong: #7652ff;
+
+  /* Rating buttons of the flashcards (Again, Hard, Good, Easy), start and end of each gradient as in the prototype.
+     The label is dark (--color-background): white would be under 3:1 on all of them, dark is at least 5.2:1. */
+  --color-rating-again-start: #fb7185;
+  --color-rating-again-end: #f97316;
+  --color-rating-hard-start: #fbbf24;
+  --color-rating-hard-end: #f59e0b;
+  --color-rating-good-start: #22d3ee;
+  --color-rating-good-end: #3b82f6;
+  --color-rating-easy-start: #34d399;
+  --color-rating-easy-end: #10b981;
+
+  /* Corners: header 22px, cards 24px, the flashcard 28px (prototype values). */
+  --radius-header: 1.375rem;
+  --radius-card: 1.5rem;
+  --radius-panel: 1.75rem;
+
+  /* Soft violet glow around glass cards and the header, and the shadow under gradient buttons. */
+  --shadow-glow: 0 0 30px rgb(124 92 255 / 0.35);
+  --shadow-button: 0 10px 26px rgb(124 92 255 / 0.35);
+
+  /* Animations, used only behind `motion-safe:` (see .claude/rules/frontend.md). */
+  --animate-float: float 12s ease-in-out infinite;
+  --animate-shine: shine 5s linear infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-blink: blink 0.8s steps(1) infinite;
+
+  /* Background glow drifting around (transform only, no blur: see DECISIONS "Nền toàn trang bằng radial-gradient"). */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(40px, -30px) scale(1.1);
+    }
+  }
+
+  /* Gradient text moving sideways (logo, hero title). */
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  /* Blocks of a page coming up when the page opens. The prototype also blurs them in; left out (filter is costly). */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Caret of the typing line on the home page. */
+  @keyframes blink {
+    50% {
+      border-color: transparent;
+    }
+  }
+}
+
+/* Inner padding of a glass card: 24px, 21.6px from lg (built on --spacing-scaled of packages/ui/layout.css, like
+   the cards of apps/web). Written as utilities, not @theme spacing, so they shrink with the scaled unit. */
+@utility p-card {
+  padding: calc(var(--spacing-scaled) * 6);
+}
+
+@utility p-panel {
+  padding: calc(var(--spacing-scaled) * 7);
+}
+
+/* Gradient text. Large headings only: the violet stop is 4.4:1 on the background, enough for large text (3:1). */
+@utility text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-pink),
+    var(--color-accent-violet),
+    var(--color-accent-cyan),
+    var(--color-accent-pink)
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient text of the logo (small, so pink to cyan only: at least 6.6:1 on the header). */
+@utility text-gradient-logo {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-pink),
+    var(--color-accent-cyan),
+    var(--color-accent-pink)
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glows of the page background (fixed, behind everything): the prototype's three radial gradients. At 18% instead
+   of the prototype's 25-30%, so muted text straight on the page keeps 4.5:1 where a glow and a floating blob
+   overlap. */
+@utility bg-page-glow {
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--color-accent-pink) 18%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      color-mix(in srgb, var(--color-accent-cyan) 18%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      color-mix(in srgb, var(--color-accent-violet) 18%, transparent),
+      transparent 45%
+    );
+}
+
+/* Soft light that follows the mouse over a card (home page). The card sets --spotlight-x / --spotlight-y on mouse
+   move; its content sits above the layer (`relative`). White at 10% only, so muted text under it keeps 5:1. */
+@utility card-spotlight {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      300px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      color-mix(in srgb, white 10%, transparent),
+      transparent 40%
+    );
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  line-height: 1.55;
 }

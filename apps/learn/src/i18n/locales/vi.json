@@ -1,9 +1,6 @@
 {
-  "app": {
-    "title": "Luyện tiếng Anh"
-  },
   "meta": {
-    "title": "Luyện tiếng Anh"
+    "title": "EnglishUp · Luyện tiếng Anh"
   },
   "languageSwitcher": {
     "label": "Ngôn ngữ"
@@ -17,8 +14,34 @@
     "progress": "Tiến độ"
   },
   "home": {
-    "title": "Học tiếng Anh, mỗi ngày một chút",
-    "description": "Thẻ từ có lặp lại ngắt quãng, ngữ pháp theo unit và bài trắc nghiệm ngắn. Tiến độ được lưu ngay trên trình duyệt này."
+    "title": {
+      "highlight": "Học tiếng Anh,",
+      "rest": "mỗi ngày một chút"
+    },
+    "description": "Thẻ từ có lặp lại ngắt quãng, ngữ pháp theo unit và bài trắc nghiệm ngắn. Tiến độ được lưu ngay trên trình duyệt này.",
+    "typing": {
+      "pause": "Tạm dừng chữ chạy",
+      "phrases": {
+        "cards": "Thẻ từ lặp lại ngắt quãng.",
+        "grammar": "Ngữ pháp theo trình độ và unit.",
+        "practice": "Trắc nghiệm có giải thích ngay."
+      }
+    },
+    "tip": {
+      "title": "Mẹo hôm nay",
+      "items": {
+        "shortDaily": "Học 10 phút mỗi ngày hiệu quả hơn học 2 tiếng một lần mỗi tuần.",
+        "readAloud": "Hãy đọc to câu ví dụ để nhớ cả cách phát âm.",
+        "reviewOnTime": "Ôn lại thẻ khó đúng lúc sắp quên sẽ giúp nhớ lâu hơn.",
+        "writeSentence": "Viết một câu mới mỗi ngày bằng từ vừa học."
+      }
+    },
+    "features": {
+      "cards": "Lặp lại ngắt quãng: thẻ khó sẽ quay lại sớm hơn.",
+      "grammar": "Ngữ pháp theo trình độ A1 đến C1, từng unit một.",
+      "practice": "Nhiều dạng câu hỏi, có giải thích ngay.",
+      "progress": "Kết quả của bạn và kỹ năng cần ôn."
+    }
   },
   "cards": {
     "title": "Thẻ từ",
