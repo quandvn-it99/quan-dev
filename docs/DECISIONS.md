@@ -921,3 +921,21 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     hệt nhau.
   - Task 1 ("task 3 thêm `lang` và `title` theo ngôn ngữ") và task 2 ("learn thêm `cn()` (task 3)") đã xong ở đây
     (2026-12-12, PR #49).
+
+
+## 2026-12-12 · Task 4: nội dung học mẫu của learn – kiểu, JSON, `contentApi.ts`, test dữ liệu (Phase 2, PR #51)
+
+- **Quyết định:**
+  - `apps/learn/src/content/`: `contentTypes.ts` (kiểu, chỉ `type`), `contentApi.ts` (`getVocabulary`, `getGrammarUnits`, `getStructurePatterns`, `getQuestions`, mỗi hàm `import()` động một file JSON như `getProfile` của web), `data/{vocabulary,grammar,structures,questions}.json`, `contentData.test.ts`.
+  - Số lượng: 50 từ (10/level), 15 unit (3/level A1–C1, mỗi unit 2 điểm × 2 ví dụ), 25 mẫu cấu trúc (V-ing, to V, V nguyên mẫu, giới từ), 30 câu hỏi (12 chọn đáp án, 10 điền từ, 8 sắp xếp câu; 6/level). `structures.json` là phần thêm so với kế hoạch task 4 (người dùng yêu cầu mẫu V-ing/to V/giới từ).
+  - Nội dung **không phụ thuộc ngôn ngữ giao diện**: từ/ví dụ tiếng Anh, giải thích tiếng Việt nằm ngay trong dữ liệu, field có hậu tố `Vi` (`meaningVi`, `explanationVi`). Khác profile của web (mỗi ngôn ngữ một file) vì người học là người Việt; chữ giao diện vẫn qua i18n, task này không thêm khoá i18n.
+  - Câu hỏi là union phân biệt theo `kind` (`multiple-choice` | `fill-in` | `sentence-order`) + `skill` (`grammar` | `vocabulary` | `structure`, để thống kê task 9). Điền từ: đúng một `___`, nhiều đáp án chấp nhận được; sắp xếp câu lưu `correctWords` theo thứ tự đúng, màn hình tự xáo.
+  - **Lệch quy tắc "không union chuỗi trong dữ liệu JSON"** (`frontend.md`): kiểu dùng union nên `contentApi.ts` ép bằng `as`; `contentData.test.ts` bù bằng kiểm giá trị thật (level, kind, `answerIndex`, số chỗ trống…) và kiểu runtime của `options`, `acceptedAnswers`, `trigger`, `example.en`. Rule đã thêm ngoại lệ.
+  - Không có phiên âm IPA (tránh sai; phát âm dùng `speechSynthesis`).
+  - Sau `/review`: tách `bare-letmake` thành `bare-let` và `bare-make` (mỗi mẫu một trigger, ví dụ chứa trigger, có test); gợi ý fill-in `q-017`, `q-029` đổi sang động từ gốc tiếng Anh (`experience`, `mitigate`) cho giống các câu khác; test ví dụ-chứa-từ có comment về từ chia thể.
+- **Lý do:** tách nội dung khỏi giao diện từ đầu để Phase 3 chỉ đổi thân `getX()` thành `fetch`. Test dữ liệu giống kiểm tra seed data bên .NET: nội dung tăng lên mà id trùng, thiếu unit hay đáp án sai sẽ báo ngay.
+- **Phương án đã loại:** `zod` kiểm dữ liệu lúc chạy (chưa dùng thêm thư viện, dữ liệu nằm trong repo); chép luật ESLint chặn import `content/data/` từ web (ngoài phạm vi task 4); mỗi ngôn ngữ một file nội dung (nhân đôi công viết, không cần cho người học Việt).
+- **Xem lại khi:**
+  - Phase 3 nối API: response từ mạng không được TypeScript đảm bảo, cân nhắc kiểm schema lúc chạy (bỏ `as`) và thêm test cho hành vi `getX()`.
+  - Hai gợi ý fill-in `q-017`, `q-029` trùng đúng đáp án nên gần như không phải suy nghĩ; cân nhắc gợi ý khác (chữ cái đầu) khi người dùng đọc lại nội dung.
+  - Thêm luật ESLint chặn import `content/data/` cho learn (chỉ `contentApi.ts` được `import()`, test trong `content/` được import tĩnh) khi có component đầu tiên dùng nội dung (task 6).

@@ -48,6 +48,7 @@
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin
     gọi thẳng (`plugin.transformIndexHtml`, `generateBundle.call(fakeContext, …)`), xem `build/seoPlugin.test.ts`.
+  - Test dữ liệu nội dung (`apps/learn/src/content/contentData.test.ts`): đọc qua `getX()` của `contentApi.ts`, kiểm id không trùng, giá trị union (`CEFR_LEVELS`…), đáp án hợp lệ từng loại câu hỏi và kiểu runtime của field chính (`as` trong `contentApi.ts` không được compiler kiểm). Thêm loại nội dung hoặc từ chia thể (go/went) thì sửa test tương ứng.
 - E2E: Playwright trong `apps/<app>/e2e/` (cấu hình `apps/<app>/playwright.config.ts`, tsconfig riêng
   `tsconfig.e2e.json`), chạy `pnpm --filter web test:e2e` (hoặc `pnpm e2e`). Chi tiết và lý do: DECISIONS (task 14).
   - Luồng chính: tải trang, menu cuộn tới section, đổi VI/EN, dải tech (nút Tạm dừng + rê chuột), axe – trên
