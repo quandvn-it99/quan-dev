@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PAGE_DESCRIPTION_CLASS, PAGE_TITLE_CLASS } from './pageClasses';
 
 type PageIntroProps = {
   title: string;
@@ -7,12 +8,12 @@ type PageIntroProps = {
   children?: ReactNode;
 };
 
-/** The single <h1> of a page with a short description, shared by the home page and the temporary pages. */
+/** The single <h1> of a page with a short description, shared by the temporary pages and the not-found page. */
 export function PageIntro({ title, description, children }: PageIntroProps) {
   return (
-    <div className="max-w-3xl">
-      <h1 className="text-display font-semibold tracking-tight">{title}</h1>
-      <p className="mt-4 text-lg text-muted">{description}</p>
+    <div className="motion-safe:animate-rise max-w-3xl">
+      <h1 className={PAGE_TITLE_CLASS}>{title}</h1>
+      <p className={PAGE_DESCRIPTION_CLASS}>{description}</p>
       {children}
     </div>
   );

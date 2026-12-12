@@ -34,7 +34,7 @@ describe('LanguageSwitcher', () => {
     );
     expect(screen.getByRole('group', { name: 'Ngôn ngữ' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('vi');
-    expect(document.title).toBe('Luyện tiếng Anh');
+    expect(document.title).toBe('EnglishUp · Luyện tiếng Anh');
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('vi');
   });
 

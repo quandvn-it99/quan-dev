@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VocabularyWord } from '../../content/contentTypes';
 import { BackHomeLink } from '../../components/layout/BackHomeLink';
+import { PAGE_DESCRIPTION_CLASS, PAGE_TITLE_CLASS } from '../../components/layout/pageClasses';
+import { cn } from '../../lib/cn';
 import { SESSION_CARD_LIMIT } from './flashcardSession';
 import { CardsMessage } from './CardsMessage';
 import { StudySession } from './StudySession';
@@ -22,10 +24,10 @@ export function CardsPage() {
 
   return (
     <div>
-      <h1 className="text-display font-semibold tracking-tight">{t('cards.title')}</h1>
+      <h1 className={cn(PAGE_TITLE_CLASS, 'motion-safe:animate-rise')}>{t('cards.title')}</h1>
 
       {/* Always in the page, only its text changes (a live region added together with its text is often not read). */}
-      <p role="status" className="mt-4 text-lg text-muted">
+      <p role="status" className={PAGE_DESCRIPTION_CLASS}>
         {vocabulary.status === 'loading' ? t('cards.loading') : ''}
       </p>
 

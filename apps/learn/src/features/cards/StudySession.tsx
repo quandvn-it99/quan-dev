@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FOCUS_RING_CLASS } from '../../components/ui/focusClasses';
+import { PRIMARY_BUTTON_CLASS } from '../../components/ui/buttonClasses';
+import { ConfettiBurst } from '../../components/ui/ConfettiBurst';
 import type { VocabularyWord } from '../../content/contentTypes';
 import { cn } from '../../lib/cn';
 import type { SrsRating } from '../../lib/srs';
@@ -90,22 +91,35 @@ export function StudySession({ words, startedAt, onRestart }: StudySessionProps)
     }
   }
 
+  const learnedCount = getLearnedCount(state);
+  const learnedPercent = state.cards.length > 0 ? (learnedCount / state.cards.length) * 100 : 0;
+  // The sentence says the numbers; the bar under it is the same thing drawn, so it is hidden from screen readers.
   const progress = (
-    <p className="mt-2 text-body-sm text-muted">
-      {t('cards.progress', { learned: getLearnedCount(state), total: state.cards.length })}
-    </p>
+    <div className="mx-auto mt-6 max-w-xl">
+      <p className="text-body-sm text-muted">
+        {t('cards.progress', { learned: learnedCount, total: state.cards.length })}
+      </p>
+      <div aria-hidden="true" className="bg-surface-border mt-2 h-2.5 overflow-hidden rounded-full">
+        <div
+          className="from-accent-cyan to-accent-pink h-full rounded-full bg-linear-90 via-accent-violet motion-safe:transition-[width] motion-safe:duration-700"
+          style={{ width: `${String(learnedPercent)}%` }}
+        />
+      </div>
+    </div>
   );
 
   if (view.status === 'complete') {
     return (
       <>
         {progress}
+        {/* Fires once when the session becomes complete (mount); nothing with reduced motion. */}
+        <ConfettiBurst />
         <CardsMessage
           headingRef={messageHeadingRef}
           title={t('cards.complete.title')}
           description={t('cards.complete.description')}
           detail={t('cards.complete.summary', {
-            learned: getLearnedCount(state),
+            learned: learnedCount,
             answers: state.answerCount,
           })}
         >
@@ -156,7 +170,7 @@ export function StudySession({ words, startedAt, onRestart }: StudySessionProps)
         aria-label={t('cards.studyArea')}
         tabIndex={-1}
         onKeyDown={handleStudyAreaKeyDown}
-        className="mt-8 max-w-xl space-y-6 focus:outline-none"
+        className="mx-auto mt-6 max-w-xl space-y-5 focus:outline-none"
       >
         {/* Polite live region: the new word is read out when the next card comes. */}
         <div aria-live="polite">
@@ -170,17 +184,14 @@ export function StudySession({ words, startedAt, onRestart }: StudySessionProps)
           type="button"
           aria-keyshortcuts="Space"
           onClick={flipCard}
-          className={cn(
-            'flex min-h-11 w-full items-center justify-center rounded-full bg-foreground px-5 text-body-sm font-semibold text-background transition-opacity hover:opacity-90',
-            FOCUS_RING_CLASS,
-          )}
+          className={cn(PRIMARY_BUTTON_CLASS, 'flex w-full')}
         >
           {state.isFlipped ? t('cards.flip.showWord') : t('cards.flip.showAnswer')}
         </button>
 
         <RatingBar isEnabled={state.isFlipped} onRate={rateCard} />
 
-        <p className="text-body-sm text-muted">
+        <p className="text-center text-body-sm text-muted">
           {state.isFlipped ? t('cards.rateHint') : t('cards.flipHint')}
         </p>
       </div>

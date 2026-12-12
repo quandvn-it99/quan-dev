@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('languageSwitcher.label')}
-      className="flex gap-0.5 rounded-full border border-foreground/12 bg-foreground/4 p-1"
+      className="border-surface-border flex gap-0.5 rounded-full border bg-foreground/4 p-1"
     >
       {LANGUAGE_OPTIONS.map((option) => {
         const isSelected = option.language === i18n.resolvedLanguage;
@@ -46,7 +46,9 @@ export function LanguageSwitcher() {
             className={cn(
               'flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full px-3 font-mono text-[13px] font-semibold transition-colors',
               FOCUS_RING_CLASS,
-              isSelected ? 'bg-foreground text-background' : 'text-muted hover:text-foreground',
+              isSelected
+                ? 'from-accent-pink-strong to-accent-violet-strong bg-linear-135 text-white'
+                : 'text-muted hover:text-foreground',
             )}
           >
             {option.code}

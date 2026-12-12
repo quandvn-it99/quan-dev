@@ -1,4 +1,6 @@
 import type { ReactNode, Ref } from 'react';
+import { CARD_CLASS } from '../../components/ui/cardClasses';
+import { cn } from '../../lib/cn';
 
 type CardsMessageProps = {
   title: string;
@@ -20,11 +22,16 @@ export function CardsMessage({
   children,
 }: CardsMessageProps) {
   return (
-    <section className="mt-8 max-w-xl rounded-2xl border border-foreground/12 bg-foreground/4 p-6 sm:p-8">
+    <section
+      className={cn(
+        CARD_CLASS,
+        'p-panel shadow-glow motion-safe:animate-rise mx-auto mt-8 max-w-xl text-center',
+      )}
+    >
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="text-2xl font-semibold tracking-tight focus:outline-none"
+        className="text-2xl font-black tracking-tight focus:outline-none"
       >
         {title}
       </h2>

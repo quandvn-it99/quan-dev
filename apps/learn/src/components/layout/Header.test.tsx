@@ -56,13 +56,10 @@ describe('Header', () => {
 
     const banner = screen.getByRole('banner');
 
-    expect(within(banner).getByRole('link', { name: 'Learn English' })).toHaveAttribute(
-      'href',
-      '/',
-    );
+    expect(within(banner).getByRole('link', { name: 'EnglishUp' })).toHaveAttribute('href', '/');
   });
 
-  it('translates the app name and the tabs when the language changes', async () => {
+  it('translates the tabs but keeps the brand name when the language changes', async () => {
     const user = userEvent.setup();
     renderRoute(ROUTE_PATH.home);
 
@@ -74,7 +71,7 @@ describe('Header', () => {
 
     expect(tabNames).toEqual(['Trang chủ', 'Thẻ từ', 'Ngữ pháp', 'Luyện tập', 'Tiến độ']);
     expect(
-      within(screen.getByRole('banner')).getByRole('link', { name: 'Luyện tiếng Anh' }),
+      within(screen.getByRole('banner')).getByRole('link', { name: 'EnglishUp' }),
     ).toBeInTheDocument();
   });
 });
