@@ -1,0 +1,508 @@
+[
+  {
+    "id": "vocab-family",
+    "word": "family",
+    "partOfSpeech": "noun",
+    "level": "a1",
+    "meaningVi": "gia đình",
+    "example": { "en": "My family lives in Da Nang.", "vi": "Gia đình tôi sống ở Đà Nẵng." }
+  },
+  {
+    "id": "vocab-friend",
+    "word": "friend",
+    "partOfSpeech": "noun",
+    "level": "a1",
+    "meaningVi": "bạn bè",
+    "example": { "en": "She is my best friend.", "vi": "Cô ấy là bạn thân nhất của tôi." }
+  },
+  {
+    "id": "vocab-breakfast",
+    "word": "breakfast",
+    "partOfSpeech": "noun",
+    "level": "a1",
+    "meaningVi": "bữa sáng",
+    "example": { "en": "I have breakfast at seven.", "vi": "Tôi ăn sáng lúc bảy giờ." }
+  },
+  {
+    "id": "vocab-school",
+    "word": "school",
+    "partOfSpeech": "noun",
+    "level": "a1",
+    "meaningVi": "trường học",
+    "example": {
+      "en": "The children go to school by bus.",
+      "vi": "Bọn trẻ đến trường bằng xe buýt."
+    }
+  },
+  {
+    "id": "vocab-happy",
+    "word": "happy",
+    "partOfSpeech": "adjective",
+    "level": "a1",
+    "meaningVi": "vui, hạnh phúc",
+    "example": { "en": "I am happy to see you.", "vi": "Tôi rất vui khi gặp bạn." }
+  },
+  {
+    "id": "vocab-big",
+    "word": "big",
+    "partOfSpeech": "adjective",
+    "level": "a1",
+    "meaningVi": "to, lớn",
+    "example": { "en": "They have a big house.", "vi": "Họ có một căn nhà lớn." }
+  },
+  {
+    "id": "vocab-drink",
+    "word": "drink",
+    "partOfSpeech": "verb",
+    "level": "a1",
+    "meaningVi": "uống",
+    "example": { "en": "I drink coffee every morning.", "vi": "Tôi uống cà phê mỗi sáng." }
+  },
+  {
+    "id": "vocab-open",
+    "word": "open",
+    "partOfSpeech": "verb",
+    "level": "a1",
+    "meaningVi": "mở",
+    "example": { "en": "Please open the window.", "vi": "Làm ơn mở cửa sổ ra." }
+  },
+  {
+    "id": "vocab-always",
+    "word": "always",
+    "partOfSpeech": "adverb",
+    "level": "a1",
+    "meaningVi": "luôn luôn",
+    "example": { "en": "He always arrives on time.", "vi": "Anh ấy luôn đến đúng giờ." }
+  },
+  {
+    "id": "vocab-near",
+    "word": "near",
+    "partOfSpeech": "preposition",
+    "level": "a1",
+    "meaningVi": "gần",
+    "example": { "en": "The station is near my office.", "vi": "Nhà ga ở gần văn phòng của tôi." }
+  },
+
+  {
+    "id": "vocab-holiday",
+    "word": "holiday",
+    "partOfSpeech": "noun",
+    "level": "a2",
+    "meaningVi": "kỳ nghỉ, ngày lễ",
+    "example": {
+      "en": "We spent our holiday at the beach.",
+      "vi": "Chúng tôi nghỉ mát ở bãi biển."
+    }
+  },
+  {
+    "id": "vocab-weather",
+    "word": "weather",
+    "partOfSpeech": "noun",
+    "level": "a2",
+    "meaningVi": "thời tiết",
+    "example": { "en": "The weather is cold today.", "vi": "Hôm nay trời lạnh." }
+  },
+  {
+    "id": "vocab-ticket",
+    "word": "ticket",
+    "partOfSpeech": "noun",
+    "level": "a2",
+    "meaningVi": "vé",
+    "example": {
+      "en": "I bought two tickets for the concert.",
+      "vi": "Tôi đã mua hai vé xem buổi hòa nhạc."
+    }
+  },
+  {
+    "id": "vocab-borrow",
+    "word": "borrow",
+    "partOfSpeech": "verb",
+    "level": "a2",
+    "meaningVi": "mượn",
+    "example": { "en": "Can I borrow your pen?", "vi": "Tôi mượn bút của bạn được không?" }
+  },
+  {
+    "id": "vocab-invite",
+    "word": "invite",
+    "partOfSpeech": "verb",
+    "level": "a2",
+    "meaningVi": "mời",
+    "example": { "en": "They invited us to dinner.", "vi": "Họ mời chúng tôi đi ăn tối." }
+  },
+  {
+    "id": "vocab-enough",
+    "word": "enough",
+    "partOfSpeech": "adverb",
+    "level": "a2",
+    "meaningVi": "đủ",
+    "example": { "en": "I do not have enough time.", "vi": "Tôi không có đủ thời gian." }
+  },
+  {
+    "id": "vocab-early",
+    "word": "early",
+    "partOfSpeech": "adverb",
+    "level": "a2",
+    "meaningVi": "sớm",
+    "example": { "en": "She gets up early on Sundays.", "vi": "Cô ấy dậy sớm vào Chủ nhật." }
+  },
+  {
+    "id": "vocab-dangerous",
+    "word": "dangerous",
+    "partOfSpeech": "adjective",
+    "level": "a2",
+    "meaningVi": "nguy hiểm",
+    "example": { "en": "It is dangerous to swim here.", "vi": "Bơi ở đây rất nguy hiểm." }
+  },
+  {
+    "id": "vocab-between",
+    "word": "between",
+    "partOfSpeech": "preposition",
+    "level": "a2",
+    "meaningVi": "ở giữa (hai người, hai vật)",
+    "example": {
+      "en": "The bank is between the café and the library.",
+      "vi": "Ngân hàng nằm giữa quán cà phê và thư viện."
+    }
+  },
+  {
+    "id": "vocab-probably",
+    "word": "probably",
+    "partOfSpeech": "adverb",
+    "level": "a2",
+    "meaningVi": "có lẽ, nhiều khả năng",
+    "example": {
+      "en": "It will probably rain tomorrow.",
+      "vi": "Ngày mai nhiều khả năng trời sẽ mưa."
+    }
+  },
+
+  {
+    "id": "vocab-environment",
+    "word": "environment",
+    "partOfSpeech": "noun",
+    "level": "b1",
+    "meaningVi": "môi trường",
+    "example": {
+      "en": "Plastic bags harm the environment.",
+      "vi": "Túi ni lông gây hại cho môi trường."
+    }
+  },
+  {
+    "id": "vocab-experience",
+    "word": "experience",
+    "partOfSpeech": "noun",
+    "level": "b1",
+    "meaningVi": "kinh nghiệm, trải nghiệm",
+    "example": {
+      "en": "She has five years of experience in teaching.",
+      "vi": "Cô ấy có năm năm kinh nghiệm giảng dạy."
+    }
+  },
+  {
+    "id": "vocab-improve",
+    "word": "improve",
+    "partOfSpeech": "verb",
+    "level": "b1",
+    "meaningVi": "cải thiện",
+    "example": {
+      "en": "I want to improve my English.",
+      "vi": "Tôi muốn cải thiện tiếng Anh của mình."
+    }
+  },
+  {
+    "id": "vocab-opportunity",
+    "word": "opportunity",
+    "partOfSpeech": "noun",
+    "level": "b1",
+    "meaningVi": "cơ hội",
+    "example": {
+      "en": "This job is a great opportunity.",
+      "vi": "Công việc này là một cơ hội tuyệt vời."
+    }
+  },
+  {
+    "id": "vocab-suggest",
+    "word": "suggest",
+    "partOfSpeech": "verb",
+    "level": "b1",
+    "meaningVi": "gợi ý, đề xuất",
+    "example": {
+      "en": "I suggest taking a short break.",
+      "vi": "Tôi đề nghị nghỉ giải lao một lát."
+    }
+  },
+  {
+    "id": "vocab-available",
+    "word": "available",
+    "partOfSpeech": "adjective",
+    "level": "b1",
+    "meaningVi": "có sẵn, rảnh",
+    "example": {
+      "en": "Is the manager available this afternoon?",
+      "vi": "Chiều nay quản lý có rảnh không?"
+    }
+  },
+  {
+    "id": "vocab-advantage",
+    "word": "advantage",
+    "partOfSpeech": "noun",
+    "level": "b1",
+    "meaningVi": "lợi thế",
+    "example": {
+      "en": "Speaking two languages is an advantage.",
+      "vi": "Nói được hai ngôn ngữ là một lợi thế."
+    }
+  },
+  {
+    "id": "vocab-decide",
+    "word": "decide",
+    "partOfSpeech": "verb",
+    "level": "b1",
+    "meaningVi": "quyết định",
+    "example": {
+      "en": "We decided to move to a new city.",
+      "vi": "Chúng tôi quyết định chuyển đến một thành phố mới."
+    }
+  },
+  {
+    "id": "vocab-recently",
+    "word": "recently",
+    "partOfSpeech": "adverb",
+    "level": "b1",
+    "meaningVi": "gần đây",
+    "example": {
+      "en": "I have recently started a new course.",
+      "vi": "Gần đây tôi mới bắt đầu một khoá học mới."
+    }
+  },
+  {
+    "id": "vocab-responsible",
+    "word": "responsible",
+    "partOfSpeech": "adjective",
+    "level": "b1",
+    "meaningVi": "chịu trách nhiệm",
+    "example": {
+      "en": "He is responsible for the whole project.",
+      "vi": "Anh ấy chịu trách nhiệm cho toàn bộ dự án."
+    }
+  },
+
+  {
+    "id": "vocab-achieve",
+    "word": "achieve",
+    "partOfSpeech": "verb",
+    "level": "b2",
+    "meaningVi": "đạt được",
+    "example": {
+      "en": "She worked hard to achieve her goals.",
+      "vi": "Cô ấy làm việc chăm chỉ để đạt được mục tiêu."
+    }
+  },
+  {
+    "id": "vocab-require",
+    "word": "require",
+    "partOfSpeech": "verb",
+    "level": "b2",
+    "meaningVi": "đòi hỏi, yêu cầu",
+    "example": {
+      "en": "This position requires strong communication skills.",
+      "vi": "Vị trí này đòi hỏi kỹ năng giao tiếp tốt."
+    }
+  },
+  {
+    "id": "vocab-challenge",
+    "word": "challenge",
+    "partOfSpeech": "noun",
+    "level": "b2",
+    "meaningVi": "thử thách",
+    "example": {
+      "en": "Learning a new language is a real challenge.",
+      "vi": "Học một ngôn ngữ mới là một thử thách thực sự."
+    }
+  },
+  {
+    "id": "vocab-efficient",
+    "word": "efficient",
+    "partOfSpeech": "adjective",
+    "level": "b2",
+    "meaningVi": "hiệu quả (ít tốn công, tài nguyên)",
+    "example": {
+      "en": "The new system is more efficient than the old one.",
+      "vi": "Hệ thống mới hiệu quả hơn hệ thống cũ."
+    }
+  },
+  {
+    "id": "vocab-reliable",
+    "word": "reliable",
+    "partOfSpeech": "adjective",
+    "level": "b2",
+    "meaningVi": "đáng tin cậy",
+    "example": {
+      "en": "We need a reliable internet connection.",
+      "vi": "Chúng ta cần một kết nối internet đáng tin cậy."
+    }
+  },
+  {
+    "id": "vocab-deadline",
+    "word": "deadline",
+    "partOfSpeech": "noun",
+    "level": "b2",
+    "meaningVi": "hạn chót",
+    "example": {
+      "en": "The deadline for the report is Friday.",
+      "vi": "Hạn chót nộp báo cáo là thứ Sáu."
+    }
+  },
+  {
+    "id": "vocab-maintain",
+    "word": "maintain",
+    "partOfSpeech": "verb",
+    "level": "b2",
+    "meaningVi": "duy trì, bảo trì",
+    "example": { "en": "It is hard to maintain old code.", "vi": "Rất khó để bảo trì mã nguồn cũ." }
+  },
+  {
+    "id": "vocab-significant",
+    "word": "significant",
+    "partOfSpeech": "adjective",
+    "level": "b2",
+    "meaningVi": "đáng kể, quan trọng",
+    "example": {
+      "en": "There was a significant increase in sales.",
+      "vi": "Doanh số đã tăng đáng kể."
+    }
+  },
+  {
+    "id": "vocab-consequently",
+    "word": "consequently",
+    "partOfSpeech": "adverb",
+    "level": "b2",
+    "meaningVi": "do đó, vì vậy",
+    "example": {
+      "en": "He missed the bus; consequently, he was late.",
+      "vi": "Anh ấy lỡ xe buýt, do đó anh ấy đến muộn."
+    }
+  },
+  {
+    "id": "vocab-feedback",
+    "word": "feedback",
+    "partOfSpeech": "noun",
+    "level": "b2",
+    "meaningVi": "phản hồi, góp ý",
+    "example": {
+      "en": "Thank you for your honest feedback.",
+      "vi": "Cảm ơn bạn đã góp ý thẳng thắn."
+    }
+  },
+
+  {
+    "id": "vocab-mitigate",
+    "word": "mitigate",
+    "partOfSpeech": "verb",
+    "level": "c1",
+    "meaningVi": "giảm nhẹ (rủi ro, tác hại)",
+    "example": {
+      "en": "Regular backups mitigate the risk of data loss.",
+      "vi": "Sao lưu thường xuyên làm giảm rủi ro mất dữ liệu."
+    }
+  },
+  {
+    "id": "vocab-scrutinize",
+    "word": "scrutinize",
+    "partOfSpeech": "verb",
+    "level": "c1",
+    "meaningVi": "xem xét kỹ lưỡng",
+    "example": {
+      "en": "Auditors scrutinize every transaction.",
+      "vi": "Kiểm toán viên xem xét kỹ từng giao dịch."
+    }
+  },
+  {
+    "id": "vocab-ubiquitous",
+    "word": "ubiquitous",
+    "partOfSpeech": "adjective",
+    "level": "c1",
+    "meaningVi": "có mặt khắp nơi",
+    "example": {
+      "en": "Smartphones have become ubiquitous.",
+      "vi": "Điện thoại thông minh đã có mặt khắp nơi."
+    }
+  },
+  {
+    "id": "vocab-meticulous",
+    "word": "meticulous",
+    "partOfSpeech": "adjective",
+    "level": "c1",
+    "meaningVi": "tỉ mỉ, cẩn thận từng chi tiết",
+    "example": {
+      "en": "She is meticulous about checking her work.",
+      "vi": "Cô ấy rất tỉ mỉ khi kiểm tra công việc của mình."
+    }
+  },
+  {
+    "id": "vocab-inevitable",
+    "word": "inevitable",
+    "partOfSpeech": "adjective",
+    "level": "c1",
+    "meaningVi": "không thể tránh khỏi",
+    "example": {
+      "en": "Some delays are inevitable in large projects.",
+      "vi": "Một vài chậm trễ là không thể tránh khỏi trong các dự án lớn."
+    }
+  },
+  {
+    "id": "vocab-compelling",
+    "word": "compelling",
+    "partOfSpeech": "adjective",
+    "level": "c1",
+    "meaningVi": "thuyết phục, hấp dẫn",
+    "example": {
+      "en": "He gave a compelling reason for the change.",
+      "vi": "Anh ấy đưa ra một lý do thuyết phục cho sự thay đổi."
+    }
+  },
+  {
+    "id": "vocab-albeit",
+    "word": "albeit",
+    "partOfSpeech": "phrase",
+    "level": "c1",
+    "meaningVi": "mặc dù (dùng trước tính từ, trạng từ)",
+    "example": {
+      "en": "The plan worked, albeit slowly.",
+      "vi": "Kế hoạch đã có hiệu quả, dù hơi chậm."
+    }
+  },
+  {
+    "id": "vocab-pragmatic",
+    "word": "pragmatic",
+    "partOfSpeech": "adjective",
+    "level": "c1",
+    "meaningVi": "thực tế, thiết thực",
+    "example": {
+      "en": "We need a pragmatic solution, not a perfect one.",
+      "vi": "Chúng ta cần một giải pháp thực tế chứ không phải một giải pháp hoàn hảo."
+    }
+  },
+  {
+    "id": "vocab-nuance",
+    "word": "nuance",
+    "partOfSpeech": "noun",
+    "level": "c1",
+    "meaningVi": "sắc thái, khác biệt tinh tế",
+    "example": {
+      "en": "Translation often loses the nuance of the original.",
+      "vi": "Bản dịch thường làm mất sắc thái của bản gốc."
+    }
+  },
+  {
+    "id": "vocab-exacerbate",
+    "word": "exacerbate",
+    "partOfSpeech": "verb",
+    "level": "c1",
+    "meaningVi": "làm trầm trọng thêm",
+    "example": {
+      "en": "Stress can exacerbate health problems.",
+      "vi": "Căng thẳng có thể làm các vấn đề sức khoẻ trầm trọng thêm."
+    }
+  }
+]
