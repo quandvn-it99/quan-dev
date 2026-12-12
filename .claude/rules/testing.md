@@ -51,6 +51,10 @@
     (không có canvas, không gọi `getContext`). Mẫu: `lib/confetti.test.ts`, `lib/soundEffects.test.ts`,
     `components/ui/ConfettiBurst.test.tsx`. Learn có `src/test/fakeTimers.ts` chép từ web.
   - Test trang có phím tắt (`apps/learn`, `features/cards/CardsPage.test.tsx`): mock `content/contentApi` bằng `vi.mock` + `mockResolvedValue`; bọc hàm thuần cần kiểm lời gọi bằng `vi.fn(original)` trong `vi.mock(..., importOriginal)` (logic thật vẫn chạy). Phím chỉ chạy khi focus trong vùng học: `focusStudyArea()`; cần biết handler có `preventDefault` không thì `dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true }))` rồi đọc `event.defaultPrevented`. Space trên nút đang focus: nhấn giữ `user.keyboard('[Space>]')` – thẻ chưa lật lúc nhấn, chỉ lật khi nhả; test `{Enter}`/`' '` một lần không phân biệt được lật một hay hai lần. Test bảo vệ một guard thì thử phá guard (mutation) để chắc test đỏ. `setup.ts` của learn đặt giảm chuyển động mặc định (như web): animation Motion không chạy trong test trừ khi `setPrefersReducedMotion(false)`.
+  - Trang đọc nhiều loại nội dung (`apps/learn`, `features/grammar/`): dữ liệu giả đặt trong `<feature>TestData.ts`
+    cạnh test, cố ý lộn thứ tự và có trường hợp biên (trình độ không có unit, unit `points: []`) để test sắp xếp và
+    trạng thái trống; test router (`router.test.tsx`) dùng dữ liệu thật nên assert giả định (`getGrammarUnits()` có
+    `a1-unit-1`…) trước khi render. Giá trị URL có thể khác hoa thường thì `it.each(['b1', 'B1'])`.
   - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin

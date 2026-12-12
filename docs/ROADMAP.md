@@ -44,7 +44,8 @@ Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt q
 - [x] Thẻ từ: thẻ lật 3D, 4 mức đánh giá, hàng đợi thẻ đến hạn, màn hình chờ/trống/hoàn thành (task 6, PR #55; chưa lưu localStorage, "thêm từ của riêng bạn" chuyển sang task 9)
 - [x] Giao diện theo bản mẫu: token màu/bo góc/bóng riêng của learn, header kính + viên tab trượt, thương hiệu EnglishUp, trang chủ hero + mẹo hôm nay + 4 thẻ, confetti canvas khi xong phiên thẻ, âm thanh Web Audio (lib + hook, chưa nối) (PR #57, ngoài danh sách task; chỉ các trang đã có)
 - [x] Màn rộng (từ 768px): blur cho khối nền nổi, header, thẻ và mặt trước thẻ từ, quầng nền 25% (điện thoại giữ bản nhẹ: không blur, 18%); tương phản muted ≥ 4.52:1 (PR #59, ngoài danh sách task)
-- [ ] Ngữ pháp theo unit, trắc nghiệm nhiều dạng (task 7–8)
+- [x] Ngữ pháp theo unit: tab trình độ A1–C1 (`?level=`), trang unit `/grammar/:level/:unit`, mục "Cấu trúc đi kèm" có tìm kiếm (bỏ dấu tiếng Việt) và lọc theo loại (task 7, PR #61)
+- [ ] Trắc nghiệm nhiều dạng (task 8)
 - [ ] Tiến độ, cài đặt trình độ, mục tiêu, thêm từ của riêng bạn (task 9)
 - [ ] e2e + axe, deploy learn.nhatquan.dev (task 10–11)
 

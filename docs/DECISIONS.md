@@ -972,7 +972,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** reducer thuần giống state machine/service không có clock bên C#: logic hàng đợi, chờ, hoàn thành test không cần render. Gắn phím tắt vào vùng học thay vì `document` (người dùng chốt sau `/review`) để Space ngoài vùng vẫn cuộn trang và phím đơn không bắt nhầm (WCAG 2.1.4: phím chỉ hoạt động khi component có focus). CSS lo phần lật vì không phụ thuộc state phức tạp; Motion chỉ cho phần cần `AnimatePresence` (animation thoát).
 - **Phương án đã loại:** `document.addEventListener('keydown')` (Space không cuộn, bắt nhầm khi focus ở nơi khác, giữ phím lật liên tục); đồng hồ tự chuyển màn hình chờ sang thẻ khi đến hạn (thêm timer + action `tick`, chưa cần); chép `Reveal`/`RevealMotion` và luật ESLint Motion của web cho learn; `React.lazy` cho cả route `/cards` (`router.test` kiểm h1 đồng bộ ở mọi route); làm `document.title` + focus `<h1>` theo route ngay (đụng mọi trang và `documentMeta.ts`, ngoài phạm vi task).
 - **Xem lại khi:**
-  - Làm `document.title` theo route và chuyển focus vào `<h1>` (WCAG 2.4.2) ở task 7–9 hoặc nhánh riêng; `/cards` hiện vẫn title "Learn English".
+  - Làm `document.title` theo route và chuyển focus vào `<h1>` (WCAG 2.4.2) ở task 8–9 hoặc nhánh riêng (task 7 chưa làm); `/cards`, `/grammar` hiện vẫn title chung của app.
   - Task 9 có `lib/storage.ts`: phiên lấy thẻ đến hạn từ dữ liệu đã lưu thay vì tạo mới; cân nhắc chọn trình độ để lọc từ; thêm `AddWordForm`.
   - Gợi ý bàn phím trên trang nên nói rõ cần click vào thẻ hoặc Tab tới nút lật trước; `aria-live` bọc cả hai mặt thẻ có thể đọc lặp: thử với NVDA (chưa thử).
   - Màn hình chờ không tự cập nhật: thêm timer nếu người dùng thấy bất tiện.
@@ -994,7 +994,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - **Tương phản (đo lại, nền `#0b0d1f`):** chữ trắng trên hồng bản mẫu `#ff5ec4` chỉ 2.75:1, trên `#7c5cff` 4.35:1 → nút/mặt sau thẻ dùng `accent-pink-strong` `#cc2f98` (4.74:1) và `accent-violet-strong` `#7652ff` (4.75:1). Nút đánh giá: chữ trắng chỉ 1.67–3.68:1 → chữ màu nền, điểm thấp nhất 5.23:1 (`#3b82f6`). `muted` trên nền 7.82:1, chữ chính 16.99:1. Quầng sáng 18%, mặt kính là màu tối trong suốt (bản mẫu: trắng 6%) để số đo không đổi theo vị trí.
   - **Khác bản mẫu:** không xoay màu nền liên tục (quy tắc quầng bằng radial-gradient, DECISIONS 2026-12-06); không `filter: blur` (ở PR #57; từ PR #59 có blur từ 768px, xem cuối mục này); logo nhỏ dùng gradient hồng→cyan cho đủ tương phản.
   - **Kích thước:** chunk chính 148.6 → 152.4 kB gzip (đo bằng build có sourcemap so với `main`). Test 158 → 194.
-  - **Chức năng của bản mẫu chưa làm (ngoài kế hoạch MVP, người dùng quyết định sau):** bài xếp trình độ + huy hiệu trình độ trên header; tab Nghe & Đọc (nghe, đọc hiểu, nói theo mẫu); thi thử 15 câu có đồng hồ; mục "Cấu trúc đi kèm" có tìm kiếm và bộ lọc; XP/cấp, chuỗi ngày, huy hiệu, toast; 4 vòng tiến độ + mục tiêu thi + đếm ngược ở trang chủ; biểu đồ điểm và thanh kỹ năng (một phần thuộc task 9); giao diện sáng/tối; sao lưu/khôi phục bằng mã + xoá dữ liệu; thẻ từ: nút "🔊 Nghe" (`speechSynthesis`), "Ôn thêm", chữ cái hiện dần; footer.
+  - **Chức năng của bản mẫu chưa làm (ngoài kế hoạch MVP, người dùng quyết định sau):** bài xếp trình độ + huy hiệu trình độ trên header; tab Nghe & Đọc (nghe, đọc hiểu, nói theo mẫu); thi thử 15 câu có đồng hồ; ~~mục "Cấu trúc đi kèm" có tìm kiếm và bộ lọc~~ (đã làm ở task 7, PR #61); XP/cấp, chuỗi ngày, huy hiệu, toast; 4 vòng tiến độ + mục tiêu thi + đếm ngược ở trang chủ; biểu đồ điểm và thanh kỹ năng (một phần thuộc task 9); giao diện sáng/tối; sao lưu/khôi phục bằng mã + xoá dữ liệu; thẻ từ: nút "🔊 Nghe" (`speechSynthesis`), "Ôn thêm", chữ cái hiện dần; footer.
 - **Lý do:** gom màu, bo góc, bóng, animation vào token như gom hằng cấu hình bên C#, component chỉ gọi tên class. Confetti và âm thanh tách hàm thuần nhận phụ thuộc tiêm vào (giống service nhận clock/factory) nên test bằng canvas giả, `AudioContext` giả, frame chạy tay; component/hook chỉ nối vào React. Bản mẫu làm cho màn hình lớn và không đo tương phản, nên đổi màu ở chỗ chữ nằm trên màu.
 - **Phương án đã loại:** thư viện confetti/âm thanh (không cần, hỏi trước khi cài); `<Trans>` cho tiêu đề; gắn âm thanh vào thẻ từ ngay (chưa có nút tắt); làm luôn các trang task 7–9 theo bản mẫu; chép HTML bản mẫu vào repo.
 - **Xem lại khi:**
@@ -1017,3 +1017,50 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Phương án đã loại:** giữ nguyên không blur ở mọi cỡ (kết quả nhạt hơn bản mẫu); blur cả trên điện thoại; đổi màu chữ để bù tương phản (người dùng cấm đổi màu chữ).
 - **Chưa đo:** hiệu năng thật (fps, CPU/GPU) với blur trên máy yếu cỡ tablet 768px; Lighthouse của learn (chưa deploy). Kiểm bằng preview 1024px (blur bật, lật thẻ không lộ mặt sau) và ảnh chụp 1280/375; chưa kiểm Safari/Firefox (`backdrop-filter` trên mặt có `backface-hidden` của thẻ lật có thể hiển thị khác Chromium).
 - **Xem lại khi:** deploy learn (task 11): đo Lighthouse/Performance ở mobile và desktop; nếu tablet giật thì nâng ngưỡng blur lên `lg`. Safari: thử lật thẻ từ, nếu thấy mặt sau lộ thì bỏ `backdrop-blur` khỏi mặt trước.
+
+## 2026-12-12 · Task 7: trang ngữ pháp – tab trình độ, trang unit, tìm và lọc cấu trúc (Phase 2, PR #61)
+
+- **Quyết định:**
+  - **Trang `/grammar`** (`features/grammar/`): h1 + mô tả, tab A1–C1, danh sách unit của trình độ đang chọn (thẻ
+    `Link`, sắp theo `order`), rồi mục "Cấu trúc đi kèm". `useGrammarContent` tải unit và mẫu cấu trúc một lần bằng
+    `Promise.all` (cờ `isCancelled` bỏ kết quả về muộn), trạng thái `loading` / `error` / `success` như `useProfile`.
+  - **Trình độ nằm trong URL** `?level=b1` (`grammarPaths.ts`): đổi tab bằng `setSearchParams(…, { replace: true,
+    preventScrollReset: true })` nên nút Back không đi qua từng tab và trang không nhảy lên đầu. `parseCefrLevel` không
+    phân biệt hoa thường (`?level=B1` chạy, sửa sau `/review`); giá trị lạ thì về A1.
+  - **Tab theo mẫu WAI-ARIA** (`LevelTabs.tsx`): `role="tablist"` / `tab` / `tabpanel`, id nối nhau bằng `useId`;
+    roving tabindex (chỉ tab đang chọn có `tabIndex=0`); ←/→ vòng quanh, Home/End tới đầu/cuối, chọn ngay khi đổi
+    focus; bỏ qua phím có Alt/Ctrl/Meta. Mỗi trình độ một tabpanel, panel ẩn có `hidden`. Panel chỉ có `tabIndex=0`
+    khi trình độ chưa có unit (không có link nào để Tab tới; sửa sau `/review`). Tên tab đọc được là "A1 Beginner"
+    (khoảng trắng `{' '}` giữa hai `<span>`, không thì trình đọc màn hình ghép thành "A1Beginner").
+  - **Trang unit `/grammar/:level/:unit`** (`GrammarUnitPage.tsx`): unit phải khớp **cả** `id` và `level` trong URL,
+    sai một trong hai là "không tìm thấy". Quy tắc là `<ol>` thẻ, mỗi thẻ có h2 "Quy tắc N" và ví dụ (`lang="en"` /
+    `lang="vi"`). Unit có `points` rỗng hiện thông báo i18n "chưa có nội dung"; link "Quay lại danh sách unit" về đúng tab
+    trình độ.
+  - **"Cấu trúc đi kèm" có tìm kiếm và lọc (người dùng yêu cầu trong task 7):** mục này trước đó nằm trong danh sách
+    "chức năng bản mẫu chưa làm" (mục "Giao diện learn theo bản mẫu"). Lọc chạy trên dữ liệu đã tải, không gọi API.
+    `structureFilter.ts` là hàm thuần: tìm trong trigger, mẫu, ví dụ EN/VI và ghi chú, **bỏ dấu tiếng Việt** (NFD, bỏ
+    `\p{Diacritic}`, đ→d) nên "gioi tu" tìm ra "giới từ". Bộ lọc có **4 loại** + "Tất cả" (dữ liệu có `bare-verb`, kế
+    hoạch chỉ nói 3), nút dùng `aria-pressed`. Dòng `role="status"` luôn có trong DOM, chỉ đổi chữ (số kết quả hoặc
+    "không có kết quả").
+  - **Khoá i18n camelCase dù giá trị dữ liệu là kebab-case** (sửa sau `/review`): `FORM_LABEL_KEY` ánh xạ `verb-ing` →
+    `grammar.structures.forms.verbIng`, khai báo `as const satisfies Record<StructureFormFilter, string>`: thêm loại
+    mẫu mới mà quên nhãn thì typecheck báo lỗi (đã thử xoá một dòng).
+  - Router: `BUILT_PATHS` thêm `/grammar`, thêm route con `/grammar/:level/:unit`; còn `/practice`, `/progress` là trang
+    tạm.
+  - **Số đo:** test 194 → 238 (thêm `GrammarPage`, `GrammarUnitPage`, `structureFilter`, router); chunk chính 155.85 kB
+    gzip (PR #57 là 152.4; trang ngữ pháp không lazy). Kiểm trên bản build: tab cao 44px, không cuộn ngang ở 375 và
+    1024px, phím mũi tên đổi URL, "gioi tu" ra 2 mẫu.
+- **Lý do:** trình độ trong URL thì chia sẻ link và F5 vẫn đúng tab, giống query string của một action ASP.NET. Lọc
+  bằng hàm thuần trên dữ liệu đã có nên test không cần render, và Phase 3 có thể chuyển sang query API mà component không
+  đổi. `satisfies Record<…>` giống `switch` trên enum C# có kiểm đủ nhánh.
+- **Phương án đã loại:** dùng thẳng giá trị dữ liệu làm khoá i18n (`forms.verb-ing`, sai quy tắc camelCase); lưu trình
+  độ trong state (mất khi F5, không chia sẻ được); route riêng `/grammar/:level` (thêm một trang chỉ để chọn tab); tab
+  chọn khi nhấn Enter thay vì khi đổi focus (mẫu "manual activation", cần thêm một bước mà danh sách unit hiện ngay
+  không đắt); lọc cấu trúc theo trình độ (dữ liệu mẫu ít, chưa cần); `document.title` + focus `<h1>` theo route (vẫn
+  ngoài phạm vi task).
+- **Xem lại khi:**
+  - Task 9 có chọn trình độ: mở `/grammar` ở trình độ của người dùng thay vì A1 khi URL không có `?level=`.
+  - Phase 3: `filterStructurePatterns` thành tham số query của API nếu số mẫu lớn.
+  - `document.title` + focus `<h1>` theo route (WCAG 2.4.2) vẫn chưa làm: task 8–9 hoặc nhánh riêng.
+  - Hai comment cũ (review chỉ ra, chưa sửa vì ngoài phạm vi): `content/contentTypes.ts` ghi URL `/grammar/:level/:unit`
+    "later", `content/navigation.ts` ghi "cards, grammar… show a placeholder"; sửa kèm task 8.
