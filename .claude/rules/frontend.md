@@ -55,6 +55,7 @@ src/
   - Chưa có dữ liệu → chuỗi placeholder `"[...]"` (ngày: `"[YYYY-MM]"`), hiển thị nguyên văn; hết placeholder trước khi deploy.
   - Không bịa dữ liệu CV (ngày, địa điểm, thành tích): không biết thì dùng placeholder hoặc hỏi.
   - Chỉ dùng string/number/boolean/null/mảng/object; không dùng union chuỗi (`'a' | 'b'`) vì import JSON suy ra `string`.
+    Ngoại lệ có chủ ý: nội dung học của `apps/learn` (`content/contentTypes.ts`) dùng union (`CefrLevel`, `kind`…), `contentApi.ts` ép kiểu bằng `as` và `contentData.test.ts` kiểm giá trị thật. Lý do: DECISIONS 2026-12-12 "Task 4".
 - Thêm/đổi field: sửa `profileTypes.ts` và **cả hai** file JSON cùng lúc; `profileData.test.ts` kiểm tra cùng cấu trúc, giá trị không phụ thuộc ngôn ngữ (id, ngày, link, tech) giống nhau, ngày đúng định dạng.
 
 ## Code
