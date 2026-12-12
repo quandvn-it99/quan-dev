@@ -1,0 +1,419 @@
+[
+  {
+    "id": "a1-unit-1",
+    "level": "a1",
+    "order": 1,
+    "title": "To be: am, is, are",
+    "summaryVi": "Động từ to be dùng để giới thiệu bản thân, nói về nghề nghiệp, tuổi và tính chất.",
+    "points": [
+      {
+        "ruleVi": "I đi với am; he, she, it đi với is; you, we, they đi với are. Phủ định thêm not sau động từ.",
+        "examples": [
+          { "en": "I am a developer.", "vi": "Tôi là lập trình viên." },
+          { "en": "She is not at home.", "vi": "Cô ấy không có ở nhà." }
+        ]
+      },
+      {
+        "ruleVi": "Câu hỏi: đảo động từ to be lên trước chủ ngữ.",
+        "examples": [
+          { "en": "Are you ready?", "vi": "Bạn sẵn sàng chưa?" },
+          { "en": "Is he your brother?", "vi": "Anh ấy có phải anh trai bạn không?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a1-unit-2",
+    "level": "a1",
+    "order": 2,
+    "title": "Present simple",
+    "summaryVi": "Thì hiện tại đơn nói về thói quen, sự thật và lịch trình lặp lại.",
+    "points": [
+      {
+        "ruleVi": "Dùng động từ nguyên mẫu; với he, she, it thêm -s hoặc -es (go → goes, study → studies).",
+        "examples": [
+          { "en": "I work from home on Fridays.", "vi": "Tôi làm việc ở nhà vào thứ Sáu." },
+          { "en": "He studies English every night.", "vi": "Anh ấy học tiếng Anh mỗi tối." }
+        ]
+      },
+      {
+        "ruleVi": "Phủ định và câu hỏi dùng trợ động từ do/does; sau does động từ trở về nguyên mẫu.",
+        "examples": [
+          { "en": "She does not drink tea.", "vi": "Cô ấy không uống trà." },
+          { "en": "Do you live near the office?", "vi": "Bạn có sống gần văn phòng không?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a1-unit-3",
+    "level": "a1",
+    "order": 3,
+    "title": "There is / There are",
+    "summaryVi": "Dùng để nói có cái gì đó ở một nơi nào đó.",
+    "points": [
+      {
+        "ruleVi": "There is đi với danh từ số ít hoặc không đếm được; there are đi với danh từ số nhiều.",
+        "examples": [
+          { "en": "There is a laptop on the desk.", "vi": "Có một cái laptop trên bàn." },
+          { "en": "There are three chairs in the room.", "vi": "Có ba cái ghế trong phòng." }
+        ]
+      },
+      {
+        "ruleVi": "Phủ định: there is not (isn't), there are not (aren't). Câu hỏi: Is there…? Are there…?",
+        "examples": [
+          { "en": "There isn't any milk.", "vi": "Không còn chút sữa nào." },
+          { "en": "Are there any questions?", "vi": "Có câu hỏi nào không?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a2-unit-1",
+    "level": "a2",
+    "order": 1,
+    "title": "Past simple",
+    "summaryVi": "Thì quá khứ đơn kể về việc đã xảy ra và kết thúc trong quá khứ.",
+    "points": [
+      {
+        "ruleVi": "Động từ có quy tắc thêm -ed (work → worked); động từ bất quy tắc có dạng riêng (go → went, see → saw).",
+        "examples": [
+          { "en": "We visited Hue last summer.", "vi": "Mùa hè năm ngoái chúng tôi đã thăm Huế." },
+          { "en": "I saw him yesterday.", "vi": "Hôm qua tôi đã gặp anh ấy." }
+        ]
+      },
+      {
+        "ruleVi": "Phủ định và câu hỏi dùng did; sau did động từ trở về nguyên mẫu.",
+        "examples": [
+          { "en": "He did not call me.", "vi": "Anh ấy đã không gọi cho tôi." },
+          { "en": "Did you finish the report?", "vi": "Bạn đã làm xong báo cáo chưa?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a2-unit-2",
+    "level": "a2",
+    "order": 2,
+    "title": "Comparatives and superlatives",
+    "summaryVi": "So sánh hơn và so sánh nhất của tính từ.",
+    "points": [
+      {
+        "ruleVi": "Tính từ ngắn: thêm -er / the -est (cheap → cheaper → the cheapest). Tính từ dài: more / the most (expensive → more expensive).",
+        "examples": [
+          { "en": "This bag is cheaper than that one.", "vi": "Cái túi này rẻ hơn cái kia." },
+          {
+            "en": "It is the most expensive phone in the shop.",
+            "vi": "Đó là chiếc điện thoại đắt nhất trong cửa hàng."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Các dạng bất quy tắc cần nhớ: good → better → the best; bad → worse → the worst.",
+        "examples": [
+          { "en": "Today is better than yesterday.", "vi": "Hôm nay tốt hơn hôm qua." },
+          {
+            "en": "That was the worst film I have seen.",
+            "vi": "Đó là bộ phim tệ nhất mà tôi từng xem."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a2-unit-3",
+    "level": "a2",
+    "order": 3,
+    "title": "Will and be going to",
+    "summaryVi": "Hai cách nói về tương lai: quyết định tức thời và kế hoạch đã có.",
+    "points": [
+      {
+        "ruleVi": "Be going to + động từ nguyên mẫu: kế hoạch đã định trước hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+        "examples": [
+          {
+            "en": "I am going to learn Spanish next year.",
+            "vi": "Năm sau tôi sẽ học tiếng Tây Ban Nha."
+          },
+          {
+            "en": "Look at those clouds. It is going to rain.",
+            "vi": "Nhìn đám mây kia kìa. Trời sắp mưa."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Will + động từ nguyên mẫu: quyết định ngay lúc nói, lời hứa, lời đề nghị.",
+        "examples": [
+          { "en": "I'll carry that bag for you.", "vi": "Để tôi xách cái túi đó giúp bạn." },
+          { "en": "I will call you tonight.", "vi": "Tối nay tôi sẽ gọi cho bạn." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b1-unit-1",
+    "level": "b1",
+    "order": 1,
+    "title": "Present perfect",
+    "summaryVi": "Thì hiện tại hoàn thành nối quá khứ với hiện tại: trải nghiệm, kết quả còn lại, việc kéo dài đến nay.",
+    "points": [
+      {
+        "ruleVi": "Have / has + quá khứ phân từ. Dùng cho trải nghiệm (ever, never) và việc vừa xảy ra có kết quả ở hiện tại (just, already, yet).",
+        "examples": [
+          { "en": "I have never been to Japan.", "vi": "Tôi chưa bao giờ đến Nhật Bản." },
+          { "en": "She has just finished her homework.", "vi": "Cô ấy vừa làm xong bài tập." }
+        ]
+      },
+      {
+        "ruleVi": "Dùng for (khoảng thời gian) và since (mốc thời gian) với việc bắt đầu trong quá khứ và còn tiếp diễn. Không dùng với mốc quá khứ đã kết thúc như yesterday.",
+        "examples": [
+          {
+            "en": "We have lived here for ten years.",
+            "vi": "Chúng tôi đã sống ở đây được mười năm."
+          },
+          { "en": "He has worked there since 2020.", "vi": "Anh ấy làm ở đó từ năm 2020." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b1-unit-2",
+    "level": "b1",
+    "order": 2,
+    "title": "First conditional",
+    "summaryVi": "Câu điều kiện loại 1 nói về điều có thể xảy ra ở hiện tại hoặc tương lai.",
+    "points": [
+      {
+        "ruleVi": "If + hiện tại đơn, will + động từ nguyên mẫu. Không dùng will trong mệnh đề if.",
+        "examples": [
+          { "en": "If it rains, we will stay at home.", "vi": "Nếu trời mưa, chúng tôi sẽ ở nhà." },
+          {
+            "en": "If you study hard, you will pass the exam.",
+            "vi": "Nếu bạn học chăm, bạn sẽ đỗ kỳ thi."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Unless nghĩa là if … not. Mệnh đề if có thể đứng sau, khi đó không cần dấu phẩy.",
+        "examples": [
+          {
+            "en": "I will not go unless you come with me.",
+            "vi": "Tôi sẽ không đi trừ khi bạn đi cùng."
+          },
+          {
+            "en": "We will be late if we miss this bus.",
+            "vi": "Chúng ta sẽ trễ nếu lỡ chuyến xe này."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b1-unit-3",
+    "level": "b1",
+    "order": 3,
+    "title": "Must, have to, should",
+    "summaryVi": "Các động từ khiếm khuyết nói về bắt buộc và lời khuyên.",
+    "points": [
+      {
+        "ruleVi": "Must: bắt buộc từ ý kiến của người nói. Have to: bắt buộc từ quy định bên ngoài. Cả hai đều có nghĩa mạnh.",
+        "examples": [
+          { "en": "I must call my mother tonight.", "vi": "Tối nay tôi phải gọi cho mẹ." },
+          { "en": "Employees have to wear a badge.", "vi": "Nhân viên phải đeo thẻ." }
+        ]
+      },
+      {
+        "ruleVi": "Should: lời khuyên. Mustn't là cấm; don't have to là không cần thiết (không bị bắt buộc).",
+        "examples": [
+          { "en": "You should see a doctor.", "vi": "Bạn nên đi khám bác sĩ." },
+          { "en": "You don't have to come early.", "vi": "Bạn không cần phải đến sớm." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b2-unit-1",
+    "level": "b2",
+    "order": 1,
+    "title": "Passive voice",
+    "summaryVi": "Câu bị động nhấn mạnh đối tượng chịu tác động hoặc khi không cần nói ai làm.",
+    "points": [
+      {
+        "ruleVi": "To be (đúng thì) + quá khứ phân từ. Thêm by + người làm khi cần nêu tác nhân.",
+        "examples": [
+          { "en": "The report was written by the team.", "vi": "Báo cáo được cả nhóm viết." },
+          {
+            "en": "English is spoken all over the world.",
+            "vi": "Tiếng Anh được nói khắp thế giới."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Các thì khác: will be + V3 (tương lai), has/have been + V3 (hoàn thành), modal + be + V3.",
+        "examples": [
+          { "en": "The bug has been fixed.", "vi": "Lỗi đã được sửa." },
+          {
+            "en": "The update will be released next week.",
+            "vi": "Bản cập nhật sẽ được phát hành vào tuần sau."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b2-unit-2",
+    "level": "b2",
+    "order": 2,
+    "title": "Second and third conditionals",
+    "summaryVi": "Câu điều kiện loại 2 nói về điều không có thật ở hiện tại; loại 3 nói về điều không có thật trong quá khứ.",
+    "points": [
+      {
+        "ruleVi": "Loại 2: If + quá khứ đơn, would + động từ nguyên mẫu. Với to be thường dùng were cho mọi chủ ngữ.",
+        "examples": [
+          {
+            "en": "If I had more time, I would learn the piano.",
+            "vi": "Nếu có thêm thời gian, tôi sẽ học piano."
+          },
+          {
+            "en": "If I were you, I would accept the offer.",
+            "vi": "Nếu tôi là bạn, tôi sẽ nhận lời đề nghị đó."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Loại 3: If + quá khứ hoàn thành, would have + quá khứ phân từ. Diễn tả sự tiếc nuối về điều đã không xảy ra.",
+        "examples": [
+          {
+            "en": "If she had left earlier, she would have caught the train.",
+            "vi": "Nếu cô ấy đi sớm hơn, cô ấy đã kịp chuyến tàu."
+          },
+          {
+            "en": "We would have won if we had played better.",
+            "vi": "Chúng tôi đã thắng nếu chơi tốt hơn."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b2-unit-3",
+    "level": "b2",
+    "order": 3,
+    "title": "Reported speech",
+    "summaryVi": "Câu gián tiếp thuật lại lời người khác nói.",
+    "points": [
+      {
+        "ruleVi": "Lùi thì một bậc khi động từ tường thuật ở quá khứ (present simple → past simple, will → would) và đổi đại từ, trạng từ chỉ thời gian cho hợp.",
+        "examples": [
+          { "en": "She said that she was tired.", "vi": "Cô ấy nói rằng cô ấy mệt." },
+          {
+            "en": "He told me he would call the next day.",
+            "vi": "Anh ấy bảo tôi là hôm sau anh ấy sẽ gọi."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Câu hỏi gián tiếp dùng trật tự câu khẳng định, không đảo trợ động từ: asked if / whether …",
+        "examples": [
+          { "en": "They asked me where I lived.", "vi": "Họ hỏi tôi sống ở đâu." },
+          { "en": "She asked whether I had finished.", "vi": "Cô ấy hỏi tôi đã làm xong chưa." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-unit-1",
+    "level": "c1",
+    "order": 1,
+    "title": "Inversion for emphasis",
+    "summaryVi": "Đảo ngữ sau trạng từ phủ định hoặc hạn định đứng đầu câu để nhấn mạnh, thường gặp trong văn viết trang trọng.",
+    "points": [
+      {
+        "ruleVi": "Trạng từ như never, rarely, seldom, hardly, not only đứng đầu câu thì trợ động từ đảo lên trước chủ ngữ.",
+        "examples": [
+          {
+            "en": "Never have I seen such a beautiful view.",
+            "vi": "Tôi chưa bao giờ thấy một khung cảnh đẹp như vậy."
+          },
+          { "en": "Rarely does he make mistakes.", "vi": "Hiếm khi anh ấy mắc lỗi." }
+        ]
+      },
+      {
+        "ruleVi": "Cấu trúc Not only … but also, No sooner … than, Hardly … when cũng đảo ngữ ở vế đầu.",
+        "examples": [
+          {
+            "en": "Not only did she win, but she also broke the record.",
+            "vi": "Cô ấy không chỉ thắng mà còn phá kỷ lục."
+          },
+          {
+            "en": "No sooner had we arrived than it started to rain.",
+            "vi": "Chúng tôi vừa đến thì trời bắt đầu mưa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-unit-2",
+    "level": "c1",
+    "order": 2,
+    "title": "Mixed conditionals",
+    "summaryVi": "Câu điều kiện hỗn hợp: vế điều kiện và vế kết quả thuộc hai thời điểm khác nhau.",
+    "points": [
+      {
+        "ruleVi": "Điều kiện ở quá khứ, kết quả ở hiện tại: If + quá khứ hoàn thành, would + động từ nguyên mẫu.",
+        "examples": [
+          {
+            "en": "If I had studied medicine, I would be a doctor now.",
+            "vi": "Nếu hồi đó tôi học y, bây giờ tôi đã là bác sĩ."
+          },
+          {
+            "en": "If they had saved more, they would own a house today.",
+            "vi": "Nếu họ tiết kiệm nhiều hơn, hôm nay họ đã có nhà."
+          }
+        ]
+      },
+      {
+        "ruleVi": "Điều kiện luôn đúng ở hiện tại, kết quả ở quá khứ: If + quá khứ đơn, would have + quá khứ phân từ.",
+        "examples": [
+          {
+            "en": "If he were more careful, he would not have lost the files.",
+            "vi": "Nếu anh ấy cẩn thận hơn thì anh ấy đã không làm mất các tệp."
+          },
+          {
+            "en": "If she spoke French, she would have got the job.",
+            "vi": "Nếu cô ấy nói được tiếng Pháp thì cô ấy đã có được công việc đó."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c1-unit-3",
+    "level": "c1",
+    "order": 3,
+    "title": "Cleft sentences",
+    "summaryVi": "Câu nhấn mạnh tách một thành phần ra bằng It is … that … hoặc What … is …",
+    "points": [
+      {
+        "ruleVi": "It is / was + thành phần cần nhấn mạnh + that / who + phần còn lại.",
+        "examples": [
+          { "en": "It was Linh who found the bug.", "vi": "Chính Linh là người tìm ra lỗi." },
+          {
+            "en": "It is the deadline that worries me.",
+            "vi": "Điều làm tôi lo chính là hạn chót."
+          }
+        ]
+      },
+      {
+        "ruleVi": "What + mệnh đề + is / was + thành phần nhấn mạnh (wh-cleft).",
+        "examples": [
+          {
+            "en": "What I need is a quiet place to work.",
+            "vi": "Điều tôi cần là một nơi yên tĩnh để làm việc."
+          },
+          { "en": "What surprised me was the price.", "vi": "Điều làm tôi ngạc nhiên là giá cả." }
+        ]
+      }
+    ]
+  }
+]

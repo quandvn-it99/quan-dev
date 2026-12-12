@@ -1,0 +1,293 @@
+[
+  {
+    "id": "ving-enjoy",
+    "level": "a2",
+    "form": "verb-ing",
+    "trigger": "enjoy",
+    "pattern": "enjoy + V-ing",
+    "example": { "en": "I enjoy reading at night.", "vi": "Tôi thích đọc sách vào ban đêm." },
+    "noteVi": "Enjoy luôn theo sau bằng V-ing, không dùng to V."
+  },
+  {
+    "id": "ving-finish",
+    "level": "a2",
+    "form": "verb-ing",
+    "trigger": "finish",
+    "pattern": "finish + V-ing",
+    "example": { "en": "She finished writing the report.", "vi": "Cô ấy đã viết xong báo cáo." },
+    "noteVi": "Finish + V-ing nghĩa là hoàn thành việc đó."
+  },
+  {
+    "id": "ving-avoid",
+    "level": "b1",
+    "form": "verb-ing",
+    "trigger": "avoid",
+    "pattern": "avoid + V-ing",
+    "example": { "en": "He avoids eating late at night.", "vi": "Anh ấy tránh ăn khuya." },
+    "noteVi": "Avoid = tránh làm gì; luôn đi với V-ing."
+  },
+  {
+    "id": "ving-suggest",
+    "level": "b1",
+    "form": "verb-ing",
+    "trigger": "suggest",
+    "pattern": "suggest + V-ing",
+    "example": {
+      "en": "I suggest taking the early train.",
+      "vi": "Tôi đề nghị đi chuyến tàu sớm."
+    },
+    "noteVi": "Sau suggest dùng V-ing, không nói suggest to do."
+  },
+  {
+    "id": "ving-mind",
+    "level": "b1",
+    "form": "verb-ing",
+    "trigger": "mind",
+    "pattern": "mind + V-ing",
+    "example": { "en": "Do you mind opening the window?", "vi": "Bạn có phiền mở cửa sổ không?" },
+    "noteVi": "Thường gặp trong câu hỏi lịch sự và câu phủ định."
+  },
+  {
+    "id": "ving-keep",
+    "level": "a2",
+    "form": "verb-ing",
+    "trigger": "keep",
+    "pattern": "keep + V-ing",
+    "example": {
+      "en": "Keep practising and you will improve.",
+      "vi": "Cứ tiếp tục luyện tập rồi bạn sẽ tiến bộ."
+    },
+    "noteVi": "Keep + V-ing = tiếp tục làm gì."
+  },
+  {
+    "id": "ving-admit",
+    "level": "b2",
+    "form": "verb-ing",
+    "trigger": "admit",
+    "pattern": "admit + V-ing",
+    "example": {
+      "en": "He admitted breaking the window.",
+      "vi": "Anh ấy thừa nhận đã làm vỡ cửa sổ."
+    },
+    "noteVi": "Admit + V-ing nói về việc đã xảy ra."
+  },
+  {
+    "id": "ving-consider",
+    "level": "b2",
+    "form": "verb-ing",
+    "trigger": "consider",
+    "pattern": "consider + V-ing",
+    "example": {
+      "en": "We are considering moving to Hanoi.",
+      "vi": "Chúng tôi đang cân nhắc chuyển ra Hà Nội."
+    },
+    "noteVi": "Consider + V-ing = cân nhắc làm gì."
+  },
+
+  {
+    "id": "toverb-want",
+    "level": "a1",
+    "form": "to-verb",
+    "trigger": "want",
+    "pattern": "want + to V",
+    "example": { "en": "I want to learn English.", "vi": "Tôi muốn học tiếng Anh." },
+    "noteVi": "Want luôn đi với to V."
+  },
+  {
+    "id": "toverb-decide",
+    "level": "a2",
+    "form": "to-verb",
+    "trigger": "decide",
+    "pattern": "decide + to V",
+    "example": { "en": "They decided to buy a new car.", "vi": "Họ quyết định mua xe mới." },
+    "noteVi": "Decide + to V = quyết định làm gì."
+  },
+  {
+    "id": "toverb-hope",
+    "level": "a2",
+    "form": "to-verb",
+    "trigger": "hope",
+    "pattern": "hope + to V",
+    "example": { "en": "I hope to see you soon.", "vi": "Tôi hy vọng sớm gặp lại bạn." },
+    "noteVi": "Hope + to V; cũng có thể nói hope + mệnh đề."
+  },
+  {
+    "id": "toverb-plan",
+    "level": "a2",
+    "form": "to-verb",
+    "trigger": "plan",
+    "pattern": "plan + to V",
+    "example": { "en": "She plans to study abroad.", "vi": "Cô ấy dự định đi du học." },
+    "noteVi": "Plan + to V = dự định làm gì."
+  },
+  {
+    "id": "toverb-manage",
+    "level": "b1",
+    "form": "to-verb",
+    "trigger": "manage",
+    "pattern": "manage + to V",
+    "example": {
+      "en": "We managed to finish on time.",
+      "vi": "Chúng tôi đã xoay xở làm xong đúng hạn."
+    },
+    "noteVi": "Manage to = làm được việc khó, có kết quả."
+  },
+  {
+    "id": "toverb-afford",
+    "level": "b1",
+    "form": "to-verb",
+    "trigger": "afford",
+    "pattern": "afford + to V",
+    "example": { "en": "I cannot afford to buy a house.", "vi": "Tôi không đủ khả năng mua nhà." },
+    "noteVi": "Afford thường đi với can / can't."
+  },
+  {
+    "id": "toverb-refuse",
+    "level": "b1",
+    "form": "to-verb",
+    "trigger": "refuse",
+    "pattern": "refuse + to V",
+    "example": {
+      "en": "He refused to answer the question.",
+      "vi": "Anh ấy từ chối trả lời câu hỏi."
+    },
+    "noteVi": "Refuse + to V = từ chối làm gì."
+  },
+  {
+    "id": "toverb-forget",
+    "level": "b2",
+    "form": "to-verb",
+    "trigger": "forget",
+    "pattern": "forget + to V / forget + V-ing",
+    "example": { "en": "Don't forget to lock the door.", "vi": "Đừng quên khoá cửa." },
+    "noteVi": "Forget to V = quên làm (việc chưa làm); forget V-ing = quên chuyện đã làm."
+  },
+
+  {
+    "id": "bare-can",
+    "level": "a1",
+    "form": "bare-verb",
+    "trigger": "can",
+    "pattern": "can + V",
+    "example": { "en": "She can swim very well.", "vi": "Cô ấy bơi rất giỏi." },
+    "noteVi": "Sau động từ khiếm khuyết dùng động từ nguyên mẫu không to."
+  },
+  {
+    "id": "bare-must",
+    "level": "b1",
+    "form": "bare-verb",
+    "trigger": "must",
+    "pattern": "must + V",
+    "example": { "en": "You must wear a seat belt.", "vi": "Bạn phải thắt dây an toàn." },
+    "noteVi": "Must, should, will, would, may, might đều đi với V nguyên mẫu."
+  },
+  {
+    "id": "bare-let",
+    "level": "b2",
+    "form": "bare-verb",
+    "trigger": "let",
+    "pattern": "let + object + V",
+    "example": { "en": "The teacher let us leave early.", "vi": "Giáo viên cho chúng tôi về sớm." },
+    "noteVi": "Let + tân ngữ + V nguyên mẫu (không to)."
+  },
+  {
+    "id": "bare-make",
+    "level": "b2",
+    "form": "bare-verb",
+    "trigger": "make",
+    "pattern": "make + object + V",
+    "example": {
+      "en": "Their jokes always make me laugh.",
+      "vi": "Những câu đùa của họ luôn làm tôi cười."
+    },
+    "noteVi": "Make + tân ngữ + V nguyên mẫu (không to): khiến ai làm gì."
+  },
+
+  {
+    "id": "prep-good-at",
+    "level": "a2",
+    "form": "preposition",
+    "trigger": "good",
+    "pattern": "good at + noun / V-ing",
+    "example": { "en": "He is good at solving problems.", "vi": "Anh ấy giỏi giải quyết vấn đề." },
+    "noteVi": "Sau giới từ dùng danh từ hoặc V-ing, không dùng to V."
+  },
+  {
+    "id": "prep-interested-in",
+    "level": "a2",
+    "form": "preposition",
+    "trigger": "interested",
+    "pattern": "interested in + noun / V-ing",
+    "example": {
+      "en": "I am interested in learning React.",
+      "vi": "Tôi quan tâm đến việc học React."
+    },
+    "noteVi": "Interested đi với in, không phải on hay about."
+  },
+  {
+    "id": "prep-afraid-of",
+    "level": "a2",
+    "form": "preposition",
+    "trigger": "afraid",
+    "pattern": "afraid of + noun / V-ing",
+    "example": { "en": "She is afraid of flying.", "vi": "Cô ấy sợ đi máy bay." },
+    "noteVi": "Afraid of + V-ing; afraid to V cũng có nhưng nghĩa là ngại làm."
+  },
+  {
+    "id": "prep-depend-on",
+    "level": "b1",
+    "form": "preposition",
+    "trigger": "depend",
+    "pattern": "depend on + noun",
+    "example": { "en": "It depends on the weather.", "vi": "Việc đó còn tuỳ thời tiết." },
+    "noteVi": "Depend luôn đi với on."
+  },
+  {
+    "id": "prep-look-forward-to",
+    "level": "b1",
+    "form": "preposition",
+    "trigger": "look forward",
+    "pattern": "look forward to + noun / V-ing",
+    "example": {
+      "en": "I look forward to hearing from you.",
+      "vi": "Tôi mong nhận được hồi âm của bạn."
+    },
+    "noteVi": "Ở đây to là giới từ, nên sau nó là V-ing, không phải V nguyên mẫu."
+  },
+  {
+    "id": "prep-responsible-for",
+    "level": "b2",
+    "form": "preposition",
+    "trigger": "responsible",
+    "pattern": "responsible for + noun / V-ing",
+    "example": {
+      "en": "She is responsible for testing the app.",
+      "vi": "Cô ấy chịu trách nhiệm kiểm thử ứng dụng."
+    },
+    "noteVi": "Responsible đi với for."
+  },
+  {
+    "id": "prep-insist-on",
+    "level": "c1",
+    "form": "preposition",
+    "trigger": "insist",
+    "pattern": "insist on + noun / V-ing",
+    "example": {
+      "en": "He insisted on paying for dinner.",
+      "vi": "Anh ấy nhất quyết trả tiền bữa tối."
+    },
+    "noteVi": "Insist on + V-ing = khăng khăng làm gì."
+  },
+  {
+    "id": "prep-capable-of",
+    "level": "c1",
+    "form": "preposition",
+    "trigger": "capable",
+    "pattern": "capable of + noun / V-ing",
+    "example": {
+      "en": "The system is capable of handling a million requests.",
+      "vi": "Hệ thống có khả năng xử lý một triệu yêu cầu."
+    },
+    "noteVi": "Capable of + V-ing; không nói capable to V."
+  }
+]

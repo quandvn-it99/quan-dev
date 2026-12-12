@@ -1,0 +1,288 @@
+[
+  {
+    "id": "q-001",
+    "kind": "multiple-choice",
+    "level": "a1",
+    "skill": "grammar",
+    "prompt": "She ___ a teacher.",
+    "options": ["am", "is", "are", "be"],
+    "answerIndex": 1,
+    "explanationVi": "She là ngôi thứ ba số ít nên dùng is."
+  },
+  {
+    "id": "q-002",
+    "kind": "fill-in",
+    "level": "a1",
+    "skill": "grammar",
+    "prompt": "He ___ coffee every morning. (drink)",
+    "acceptedAnswers": ["drinks"],
+    "explanationVi": "Hiện tại đơn với he, she, it: thêm -s vào động từ (drinks)."
+  },
+  {
+    "id": "q-003",
+    "kind": "sentence-order",
+    "level": "a1",
+    "skill": "grammar",
+    "promptVi": "Có ba cái ghế trong phòng.",
+    "correctWords": ["There", "are", "three", "chairs", "in", "the", "room"],
+    "explanationVi": "Chairs là danh từ số nhiều nên dùng there are."
+  },
+  {
+    "id": "q-004",
+    "kind": "multiple-choice",
+    "level": "a1",
+    "skill": "vocabulary",
+    "prompt": "Which word means \"gia đình\"?",
+    "options": ["friend", "family", "school", "breakfast"],
+    "answerIndex": 1,
+    "explanationVi": "Family là gia đình; friend là bạn bè, school là trường học, breakfast là bữa sáng."
+  },
+  {
+    "id": "q-005",
+    "kind": "fill-in",
+    "level": "a1",
+    "skill": "structure",
+    "prompt": "I want ___ learn English.",
+    "acceptedAnswers": ["to"],
+    "explanationVi": "Want luôn đi với to V: want to learn."
+  },
+  {
+    "id": "q-006",
+    "kind": "sentence-order",
+    "level": "a1",
+    "skill": "grammar",
+    "promptVi": "Tôi không sống gần văn phòng.",
+    "correctWords": ["I", "do", "not", "live", "near", "the", "office"],
+    "explanationVi": "Phủ định hiện tại đơn: chủ ngữ + do not + động từ nguyên mẫu."
+  },
+
+  {
+    "id": "q-007",
+    "kind": "multiple-choice",
+    "level": "a2",
+    "skill": "grammar",
+    "prompt": "We ___ to the beach last summer.",
+    "options": ["go", "goed", "went", "gone"],
+    "answerIndex": 2,
+    "explanationVi": "Last summer là mốc quá khứ nên dùng quá khứ đơn; go là động từ bất quy tắc: went."
+  },
+  {
+    "id": "q-008",
+    "kind": "fill-in",
+    "level": "a2",
+    "skill": "grammar",
+    "prompt": "This phone is ___ (cheap) than that one.",
+    "acceptedAnswers": ["cheaper"],
+    "explanationVi": "Tính từ ngắn so sánh hơn: thêm -er (cheaper)."
+  },
+  {
+    "id": "q-009",
+    "kind": "sentence-order",
+    "level": "a2",
+    "skill": "grammar",
+    "promptVi": "Năm sau tôi sẽ học tiếng Tây Ban Nha.",
+    "correctWords": ["I", "am", "going", "to", "learn", "Spanish", "next", "year"],
+    "explanationVi": "Kế hoạch đã định trước dùng be going to + động từ nguyên mẫu."
+  },
+  {
+    "id": "q-010",
+    "kind": "multiple-choice",
+    "level": "a2",
+    "skill": "structure",
+    "prompt": "She is afraid ___ flying.",
+    "options": ["to", "for", "at", "of"],
+    "answerIndex": 3,
+    "explanationVi": "Afraid đi với giới từ of, sau đó là danh từ hoặc V-ing."
+  },
+  {
+    "id": "q-011",
+    "kind": "fill-in",
+    "level": "a2",
+    "skill": "structure",
+    "prompt": "He enjoys ___ (play) football.",
+    "acceptedAnswers": ["playing"],
+    "explanationVi": "Enjoy luôn theo sau bằng V-ing."
+  },
+  {
+    "id": "q-012",
+    "kind": "multiple-choice",
+    "level": "a2",
+    "skill": "vocabulary",
+    "prompt": "It is ___ to swim here. The water is very deep.",
+    "options": ["early", "dangerous", "enough", "probably"],
+    "answerIndex": 1,
+    "explanationVi": "Dangerous (nguy hiểm) là tính từ hợp nghĩa; early và probably là trạng từ, enough nghĩa là đủ."
+  },
+
+  {
+    "id": "q-013",
+    "kind": "multiple-choice",
+    "level": "b1",
+    "skill": "grammar",
+    "prompt": "I have lived here ___ 2019.",
+    "options": ["for", "since", "during", "from"],
+    "answerIndex": 1,
+    "explanationVi": "Since đi với mốc thời gian (2019); for đi với khoảng thời gian (five years)."
+  },
+  {
+    "id": "q-014",
+    "kind": "fill-in",
+    "level": "b1",
+    "skill": "grammar",
+    "prompt": "If it ___ (rain) tomorrow, we will cancel the trip.",
+    "acceptedAnswers": ["rains"],
+    "explanationVi": "Câu điều kiện loại 1: mệnh đề if dùng hiện tại đơn, không dùng will."
+  },
+  {
+    "id": "q-015",
+    "kind": "sentence-order",
+    "level": "b1",
+    "skill": "grammar",
+    "promptVi": "Bạn không cần phải đến sớm.",
+    "correctWords": ["You", "do", "not", "have", "to", "come", "early"],
+    "explanationVi": "Don't have to nghĩa là không cần thiết; khác với mustn't (cấm)."
+  },
+  {
+    "id": "q-016",
+    "kind": "multiple-choice",
+    "level": "b1",
+    "skill": "structure",
+    "prompt": "I look forward to ___ you.",
+    "options": ["see", "seeing", "to see", "saw"],
+    "answerIndex": 1,
+    "explanationVi": "Trong look forward to, từ to là giới từ nên sau nó dùng V-ing."
+  },
+  {
+    "id": "q-017",
+    "kind": "fill-in",
+    "level": "b1",
+    "skill": "vocabulary",
+    "prompt": "She has five years of ___ (experience) in teaching.",
+    "acceptedAnswers": ["experience"],
+    "explanationVi": "Experience là kinh nghiệm; danh từ không đếm được nên không thêm -s trong nghĩa này."
+  },
+  {
+    "id": "q-018",
+    "kind": "sentence-order",
+    "level": "b1",
+    "skill": "structure",
+    "promptVi": "Anh ấy từ chối trả lời câu hỏi.",
+    "correctWords": ["He", "refused", "to", "answer", "the", "question"],
+    "explanationVi": "Refuse + to V = từ chối làm gì."
+  },
+
+  {
+    "id": "q-019",
+    "kind": "multiple-choice",
+    "level": "b2",
+    "skill": "grammar",
+    "prompt": "The bug ___ by the team yesterday.",
+    "options": ["fixed", "was fixed", "is fixing", "has fix"],
+    "answerIndex": 1,
+    "explanationVi": "Lỗi là đối tượng chịu tác động, mốc quá khứ: bị động quá khứ đơn was + quá khứ phân từ."
+  },
+  {
+    "id": "q-020",
+    "kind": "fill-in",
+    "level": "b2",
+    "skill": "grammar",
+    "prompt": "If I ___ you, I would accept the offer.",
+    "acceptedAnswers": ["were", "was"],
+    "explanationVi": "Điều kiện loại 2 dùng were cho mọi chủ ngữ (was cũng gặp trong văn nói)."
+  },
+  {
+    "id": "q-021",
+    "kind": "sentence-order",
+    "level": "b2",
+    "skill": "grammar",
+    "promptVi": "Cô ấy hỏi tôi đã làm xong chưa.",
+    "correctWords": ["She", "asked", "whether", "I", "had", "finished"],
+    "explanationVi": "Câu hỏi gián tiếp giữ trật tự khẳng định và lùi thì: had finished."
+  },
+  {
+    "id": "q-022",
+    "kind": "multiple-choice",
+    "level": "b2",
+    "skill": "structure",
+    "prompt": "The teacher let us ___ early.",
+    "options": ["to leave", "leaving", "left", "leave"],
+    "answerIndex": 3,
+    "explanationVi": "Let + tân ngữ + động từ nguyên mẫu không to."
+  },
+  {
+    "id": "q-023",
+    "kind": "fill-in",
+    "level": "b2",
+    "skill": "structure",
+    "prompt": "She is responsible ___ testing the app.",
+    "acceptedAnswers": ["for"],
+    "explanationVi": "Responsible đi với giới từ for."
+  },
+  {
+    "id": "q-024",
+    "kind": "multiple-choice",
+    "level": "b2",
+    "skill": "vocabulary",
+    "prompt": "The ___ for the report is Friday.",
+    "options": ["feedback", "challenge", "deadline", "environment"],
+    "answerIndex": 2,
+    "explanationVi": "Deadline là hạn chót; feedback là phản hồi, challenge là thử thách."
+  },
+
+  {
+    "id": "q-025",
+    "kind": "multiple-choice",
+    "level": "c1",
+    "skill": "grammar",
+    "prompt": "Never ___ such a beautiful view.",
+    "options": ["I have seen", "I saw", "have I seen", "did I see it"],
+    "answerIndex": 2,
+    "explanationVi": "Never đứng đầu câu để nhấn mạnh thì trợ động từ đảo lên trước chủ ngữ: have I seen."
+  },
+  {
+    "id": "q-026",
+    "kind": "fill-in",
+    "level": "c1",
+    "skill": "grammar",
+    "prompt": "If I had studied medicine, I ___ be a doctor now.",
+    "acceptedAnswers": ["would"],
+    "explanationVi": "Điều kiện hỗn hợp: quá khứ hoàn thành ở vế if, would + V ở vế kết quả hiện tại."
+  },
+  {
+    "id": "q-027",
+    "kind": "sentence-order",
+    "level": "c1",
+    "skill": "grammar",
+    "promptVi": "Chính Linh là người tìm ra lỗi.",
+    "correctWords": ["It", "was", "Linh", "who", "found", "the", "bug"],
+    "explanationVi": "Câu nhấn mạnh: It was + thành phần cần nhấn mạnh + who / that + phần còn lại."
+  },
+  {
+    "id": "q-028",
+    "kind": "multiple-choice",
+    "level": "c1",
+    "skill": "structure",
+    "prompt": "He insisted ___ paying for dinner.",
+    "options": ["to", "for", "on", "at"],
+    "answerIndex": 2,
+    "explanationVi": "Insist đi với giới từ on, sau đó là V-ing."
+  },
+  {
+    "id": "q-029",
+    "kind": "fill-in",
+    "level": "c1",
+    "skill": "vocabulary",
+    "prompt": "Regular backups help ___ (mitigate) the risk of data loss.",
+    "acceptedAnswers": ["mitigate"],
+    "explanationVi": "Mitigate = giảm nhẹ rủi ro hoặc tác hại; sau help dùng động từ nguyên mẫu."
+  },
+  {
+    "id": "q-030",
+    "kind": "sentence-order",
+    "level": "c1",
+    "skill": "grammar",
+    "promptVi": "Điều tôi cần là một nơi yên tĩnh để làm việc.",
+    "correctWords": ["What", "I", "need", "is", "a", "quiet", "place", "to", "work"],
+    "explanationVi": "Câu nhấn mạnh dạng What + mệnh đề + is + thành phần nhấn mạnh."
+  }
+]
