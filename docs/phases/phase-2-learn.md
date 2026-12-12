@@ -19,7 +19,8 @@ Phạm vi MVP đã chốt với người dùng: **thẻ từ có lặp lại ng�
 | Thư viện | Trạng thái | Lý do |
 |---|---|---|
 | react-router-dom | **Đã duyệt** (2026-12-12) | Mỗi trang có URL riêng (ví dụ `/grammar/a2`), nút Back hoạt động, dễ chia sẻ liên kết. |
-| react-i18next, motion, lucide-react, Tailwind v4 | Dùng lại từ Phase 1 | Đã có quy ước trong `apps/web`. |
+| react-i18next, lucide-react, Tailwind v4 | Dùng lại từ Phase 1 | Đã có quy ước trong `apps/web`. |
+| motion | **Đã duyệt** task 6, dùng ở `apps/learn` | `motion@^15` (cùng bản với web) cho chuyển động vào/ra của thẻ flashcard, kiểm tra `useReducedMotion`; lật 3D vẫn bằng CSS. |
 | clsx, tailwind-merge | Dùng lại từ Phase 1 (duyệt 2026-12-12, task 3) | `cn()` trong `lib/cn.ts` chép từ `apps/web`, cùng cấu hình `extendTailwindMerge` cho token của `layout.css`. |
 | Vitest, Testing Library, Playwright, @axe-core/playwright | Dùng lại từ Phase 1 | Bộ công cụ test đã dùng ở `apps/web`, không phải thư viện mới. |
 | zod, TanStack Query | Chưa dùng | Dữ liệu mock nằm trong repo, kiểu TypeScript là đủ; xem lại ở Phase 3 (DECISIONS 2026-12-05). |
@@ -56,10 +57,10 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu. (PR #49, xong; 5 tab Home/Flashcards/Grammar/Practice/Progress, trang chưa làm hiện trang tạm, thêm `cn()` + clsx + tailwind-merge; DECISIONS 2026-12-12 "Task 3")
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`. (PR #51, xong; thêm mẫu cấu trúc V-ing/to V/giới từ `structures.json` và test dữ liệu; DECISIONS 2026-12-12 "Task 4")
 5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ. (PR #53, xong; chỉ hàm thuần, chưa lưu trữ – `lib/storage.ts` ở task 9; DECISIONS 2026-12-12 "Task 5")
-6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn, thêm từ của riêng bạn.
+6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn.
 7. `feat/p2-grammar-units` – danh sách trình độ, trang unit `/grammar/:level/:unit`.
 8. `feat/p2-practice-quiz` – phiên 8 câu, ba dạng (chọn đáp án, điền từ, sắp xếp câu), giải thích sau mỗi câu; dùng `useReducer`.
-9. `feat/p2-progress-settings` – `lib/storage.ts`, thống kê đúng/sai theo kỹ năng, lịch sử điểm, chọn trình độ, mục tiêu mỗi ngày.
+9. `feat/p2-progress-settings` – `lib/storage.ts`, thống kê đúng/sai theo kỹ năng, lịch sử điểm, chọn trình độ, mục tiêu mỗi ngày, thêm từ của riêng bạn (`AddWordForm`; chuyển từ task 6 vì từ người dùng thêm cần lưu trữ, nếu không sẽ mất khi tải lại trang).
 10. `test/p2-e2e-axe` – e2e cho luồng học thẻ, làm trắc nghiệm và trang tiến độ; axe chặn `serious`/`critical`.
 11. `chore/p2-deploy` – Cloudflare Pages project cho learn; người dùng đặt biến và gắn tên miền; bổ sung check mới vào ruleset.
 

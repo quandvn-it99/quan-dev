@@ -20,8 +20,15 @@ describe('routes', () => {
     expect(screen.getByRole('main')).toHaveTextContent('Flashcards with spaced repetition');
   });
 
+  it('shows the flashcards page at /cards', async () => {
+    renderRoute(ROUTE_PATH.cards);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Flashcards' })).toBeInTheDocument();
+    expect(screen.queryByText('This page is coming soon.')).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Show answer' })).toBeInTheDocument();
+  });
+
   it.each([
-    [ROUTE_PATH.cards, 'Flashcards'],
     [ROUTE_PATH.grammar, 'Grammar'],
     [ROUTE_PATH.practice, 'Practice'],
     [ROUTE_PATH.progress, 'Progress'],
@@ -77,11 +84,11 @@ describe('routes', () => {
 
   it('shows the page in Vietnamese after the language changes', async () => {
     const user = userEvent.setup();
-    renderRoute(ROUTE_PATH.cards);
+    renderRoute(ROUTE_PATH.grammar);
 
     await user.click(screen.getByRole('button', { name: 'VI (Tiếng Việt)' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Thẻ từ' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ngữ pháp' })).toBeInTheDocument();
     expect(screen.getByText('Trang này sắp ra mắt.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Về trang chủ' })).toBeInTheDocument();
   });

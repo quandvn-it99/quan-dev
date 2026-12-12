@@ -20,6 +20,51 @@
     "title": "Learn English, a little every day",
     "description": "Flashcards with spaced repetition, grammar by unit and short quizzes. Your progress stays in this browser."
   },
+  "cards": {
+    "title": "Flashcards",
+    "loading": "Loading words…",
+    "loadError": {
+      "title": "Could not load the words",
+      "description": "Reload the page to try again."
+    },
+    "empty": {
+      "title": "No cards yet",
+      "description": "There are no words to study at the moment."
+    },
+    "progress": "Learned {{learned}} of {{total}} words",
+    "partOfSpeech": {
+      "noun": "noun",
+      "verb": "verb",
+      "adjective": "adjective",
+      "adverb": "adverb",
+      "preposition": "preposition",
+      "phrase": "phrase"
+    },
+    "flip": {
+      "showAnswer": "Show answer",
+      "showWord": "Show word"
+    },
+    "rating": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "studyArea": "Study area",
+    "flipHint": "Turn the card over to rate it. Keyboard: Space or Enter turns the card.",
+    "rateHint": "How well did you know it? Keyboard: 1 Again, 2 Hard, 3 Good, 4 Easy.",
+    "waiting": {
+      "title": "Take a short break",
+      "description": "No card is due right now. You can study now or come back later.",
+      "studyNow": "Study it now"
+    },
+    "complete": {
+      "title": "Session complete",
+      "description": "You have learned every word of this session. Come back later to review them.",
+      "summary": "Words learned: {{learned}} · Answers given: {{answers}}",
+      "restart": "Study again"
+    }
+  },
   "placeholder": {
     "description": "This page is coming soon."
   },

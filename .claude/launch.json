@@ -12,6 +12,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "web", "preview", "--port", "4173", "--strictPort"],
       "port": 4173
+    },
+    {
+      "name": "learn-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "learn", "preview", "--port", "4176", "--strictPort"],
+      "port": 4176
     }
   ]
 }
