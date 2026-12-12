@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+/* Design tokens, same values as apps/web. Shared layout tokens move to packages/ui in the next task. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #0b0f14;
+  --color-foreground: #e6e8eb;
+  --color-muted: #a9b1ba;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
