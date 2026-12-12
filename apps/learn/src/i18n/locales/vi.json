@@ -20,6 +20,51 @@
     "title": "Học tiếng Anh, mỗi ngày một chút",
     "description": "Thẻ từ có lặp lại ngắt quãng, ngữ pháp theo unit và bài trắc nghiệm ngắn. Tiến độ được lưu ngay trên trình duyệt này."
   },
+  "cards": {
+    "title": "Thẻ từ",
+    "loading": "Đang tải từ vựng…",
+    "loadError": {
+      "title": "Không tải được từ vựng",
+      "description": "Hãy tải lại trang để thử lại."
+    },
+    "empty": {
+      "title": "Chưa có thẻ nào",
+      "description": "Hiện chưa có từ nào để học."
+    },
+    "progress": "Đã học {{learned}}/{{total}} từ",
+    "partOfSpeech": {
+      "noun": "danh từ",
+      "verb": "động từ",
+      "adjective": "tính từ",
+      "adverb": "trạng từ",
+      "preposition": "giới từ",
+      "phrase": "cụm từ"
+    },
+    "flip": {
+      "showAnswer": "Xem đáp án",
+      "showWord": "Xem lại từ"
+    },
+    "rating": {
+      "again": "Quên",
+      "hard": "Khó",
+      "good": "Được",
+      "easy": "Dễ"
+    },
+    "studyArea": "Khu vực học",
+    "flipHint": "Lật thẻ để đánh giá. Bàn phím: Space hoặc Enter để lật thẻ.",
+    "rateHint": "Bạn nhớ từ này đến đâu? Bàn phím: 1 Quên, 2 Khó, 3 Được, 4 Dễ.",
+    "waiting": {
+      "title": "Nghỉ một chút",
+      "description": "Hiện chưa có thẻ nào đến hạn. Bạn có thể học ngay hoặc quay lại sau.",
+      "studyNow": "Học ngay"
+    },
+    "complete": {
+      "title": "Hoàn thành phiên học",
+      "description": "Bạn đã học xong mọi từ trong phiên này. Hãy quay lại sau để ôn lại.",
+      "summary": "Từ đã học: {{learned}} · Số lần đánh giá: {{answers}}",
+      "restart": "Học lại"
+    }
+  },
   "placeholder": {
     "description": "Trang này sắp ra mắt."
   },

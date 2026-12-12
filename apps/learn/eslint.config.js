@@ -11,6 +11,13 @@ const NAMED_EXPORTS_ONLY = {
   message: 'Use named exports (see .claude/rules/naming.md).',
 };
 
+// import('./data/…') or import('…/content/data/…'). An esquery regex cannot contain "/", so it is written \x2f.
+const NO_DYNAMIC_CONTENT_DATA_IMPORT = {
+  selector: 'ImportExpression[source.value=/(content|^\\.)\\x2fdata\\x2f/]',
+  message:
+    'Read learning content through src/content/contentApi.ts (getVocabulary…), not the JSON files.',
+};
+
 export default defineConfig([
   globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results']),
 
@@ -44,7 +51,37 @@ export default defineConfig([
       '@typescript-eslint/ban-ts-comment': 'error',
       // Props and data shapes use `type` (see .claude/rules/frontend.md).
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      'no-restricted-syntax': ['error', NAMED_EXPORTS_ONLY, NO_DYNAMIC_CONTENT_DATA_IMPORT],
+      // Content JSON only through contentApi.ts, so Phase 3 can swap the JSON files for the API without touching
+      // components (no-restricted-imports covers `import … from`, NO_DYNAMIC_CONTENT_DATA_IMPORT covers import()).
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/content/data/*', './data/*'],
+              message:
+                'Read learning content through src/content/contentApi.ts (getVocabulary…), not the JSON files.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    // The single place allowed to load content JSON (dynamically, one chunk per file).
+    files: ['src/content/contentApi.ts'],
+    rules: {
       'no-restricted-syntax': ['error', NAMED_EXPORTS_ONLY],
+    },
+  },
+
+  {
+    // Tests that check the content files themselves may read them directly.
+    files: ['src/content/**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
     },
   },
 
