@@ -4,7 +4,7 @@
 > Cập nhật bằng `/wrap-up` cuối mỗi phiên. Giữ ngắn, chỉ ghi trạng thái hiện tại.
 
 **Cập nhật:** 2026-12-12
-**Phase:** 2 – Luyện tiếng Anh (learn.nhatquan.dev) – task 6/11 xong + giao diện theo bản mẫu (PR #57)
+**Phase:** 2 – Luyện tiếng Anh (learn.nhatquan.dev) – task 6/11 xong + giao diện theo bản mẫu (PR #57, #59)
 **Nhánh đang làm:** `main` (chưa bắt đầu task 7)
 **PR đang mở:** _không_
 
@@ -12,7 +12,8 @@
 
 - Phase 1 gần xong: production `https://nhatquan.dev` (Cloudflare Pages), Lighthouse mobile trung vị 96 / 100 / 100 / 100.
 - Phase 2, kế hoạch `docs/phases/phase-2-learn.md`. Task 1–6 (PR #46, #48, #49, #51, #53, #55): khung `apps/learn` + CI job `Learn`, `@quandev/ui` (`layout.css`), router + 5 tab + `cn()`, nội dung mẫu (`content/`, 50 từ, 15 unit, 25 mẫu cấu trúc, 30 câu hỏi), `lib/srs.ts`, trang `/cards` (reducer thuần, lật 3D CSS, phím tắt trong vùng học, Motion cho thẻ vào/ra). Chi tiết từng task: DECISIONS 2026-12-12.
-- **PR #57 (phiên này): giao diện learn theo bản mẫu**, chỉ các trang đã có:
+- **PR #59 (phiên này): màn rộng gần bản mẫu hơn.** Từ 768px (`md:`): blur 60px cho 3 khối nền nổi, `backdrop-blur` cho header, `CARD_CLASS` và mặt trước thẻ từ; quầng `bg-page-glow` 25% (biến `--page-glow-alpha`). Điện thoại giữ bản nhẹ: không blur, 18%. Chữ `muted` thấp nhất 4.52:1 trên nền trang, 6.46:1 trên thẻ (script tính từng điểm ảnh, 5 cỡ màn hình). Chi tiết: DECISIONS "Blur và quầng sáng 25% từ 768px".
+- **PR #57: giao diện learn theo bản mẫu**, chỉ các trang đã có:
   - Token riêng của learn trong `apps/learn/src/styles/index.css` (`@theme static`): nền tối `#0b0d1f`, mặt kính `surface`, màu nhấn hồng/tím/cyan + stop `*-strong` cho chữ trắng, `rounded-card/panel/header`, `shadow-glow`, `p-card`/`p-panel`, keyframes, `text-gradient`, `bg-page-glow`.
   - Class dùng chung: `CARD_CLASS`/`CARD_HOVER_CLASS`, `PRIMARY_BUTTON_CLASS`/`GHOST_BUTTON_CLASS`, `PAGE_TITLE_CLASS`/`PAGE_DESCRIPTION_CLASS`.
   - Thương hiệu "✦ EnglishUp" (không dịch), header kính + viên gradient trượt dưới tab (không bóng: bị khung cuộn cắt).
@@ -35,6 +36,7 @@
 
 - **Bản mẫu** `docs/design/prototype/index.html` chỉ có trên máy này: `.git/info/exclude` bỏ qua `docs/design/` (không bao giờ commit), `.prettierignore` cũng bỏ qua. Máy khác không có file này.
 - **Chức năng bản mẫu chưa làm** (ngoài MVP, người dùng quyết định sau): xếp trình độ, Nghe & Đọc, thi thử, mục cấu trúc có lọc, XP/chuỗi ngày/huy hiệu, vòng tiến độ + đếm ngược ngày thi, biểu đồ, sáng/tối, sao lưu bằng mã, nút "🔊 Nghe" trên thẻ, footer. Danh sách đủ: DECISIONS "Giao diện learn theo bản mẫu".
+- **Blur chỉ từ `md:`** (PR #59): trang/thẻ mới dùng `CARD_CLASS` là có sẵn; không thêm blur ở mặc định. Đổi độ sáng quầng hoặc dời khối nổi thì đo lại tương phản `muted` (biên trên nền trang chỉ 0.02). Chưa kiểm Safari/Firefox và hiệu năng tablet; đo Lighthouse learn ở task 11 (nếu tablet giật thì nâng ngưỡng blur lên `lg`).
 - Trang mới: chữ trắng trên gradient dùng `accent-pink-strong`/`accent-violet-strong`; animation chỉ với `motion-safe:`; icon đang là emoji (learn chưa cài lucide-react).
 - **Task 9** (`lib/storage.ts` cho SRS): loại `cardId` trùng, cân nhắc `version`, kiểm từng field khi đọc (DECISIONS "Task 5"). Phiên thẻ lấy 10 từ đầu (`SESSION_CARD_LIMIT`); khi có trình độ thì lọc theo trình độ và thẻ đến hạn đã lưu. Màn hình chờ chưa tự cập nhật (không timer).
 - **Thẻ từ:** phím tắt chỉ chạy khi focus trong vùng học (WCAG 2.1.4), gợi ý trên trang chưa nói rõ; `aria-live` bọc cả hai mặt thẻ có thể đọc lặp: thử với NVDA.
