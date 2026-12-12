@@ -92,11 +92,12 @@ export function Header() {
               it). The list padding keeps the focus ring inside the scroll box, which would otherwise clip it. */}
           <div className="relative overflow-x-auto">
             {/* Decoration under the current tab, outside the list (a <ul> holds only <li>); the tab itself says
-                "current page" (aria-current). Positioned like the tabs: the list starts at the box's left edge. */}
+                "current page" (aria-current). Positioned like the tabs: the list starts at the box's left edge.
+                No shadow: the scroll box clips it into a faint square behind the tab. */}
             <span
               ref={pillRef}
               aria-hidden="true"
-              className="from-accent-pink-strong to-accent-violet-strong shadow-button pointer-events-none absolute top-1 bottom-1 left-0 w-0 rounded-full bg-linear-135 opacity-0 motion-safe:data-placed:transition-[transform,width] motion-safe:data-placed:duration-500 motion-safe:data-placed:ease-[cubic-bezier(0.3,1.4,0.5,1)]"
+              className="from-accent-pink-strong to-accent-violet-strong pointer-events-none absolute top-1 bottom-1 left-0 w-0 rounded-full bg-linear-135 opacity-0 motion-safe:data-placed:transition-[transform,width] motion-safe:data-placed:duration-500 motion-safe:data-placed:ease-[cubic-bezier(0.3,1.4,0.5,1)]"
             />
             {/* `relative`: the tabs measure their offsetLeft from the list, and the list paints over the pill. */}
             <ul role="list" ref={tabListRef} className="relative flex w-max gap-0.5 p-1">
