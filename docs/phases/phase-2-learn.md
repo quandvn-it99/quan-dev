@@ -55,7 +55,7 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 2. `chore/p2-share-layout-tokens` – chuyển `layout.css` sang `packages/ui`, `apps/web` và `apps/learn` cùng import; cập nhật `extendTailwindMerge`. (PR #48, xong; gói `@quandev/ui`, chỉ layout – màu của learn và `extendTailwindMerge` cho learn để task sau, DECISIONS 2026-12-12 "Task 2")
 3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu. (PR #49, xong; 5 tab Home/Flashcards/Grammar/Practice/Progress, trang chưa làm hiện trang tạm, thêm `cn()` + clsx + tailwind-merge; DECISIONS 2026-12-12 "Task 3")
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`. (PR #51, xong; thêm mẫu cấu trúc V-ing/to V/giới từ `structures.json` và test dữ liệu; DECISIONS 2026-12-12 "Task 4")
-5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ.
+5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ. (PR #53, xong; chỉ hàm thuần, chưa lưu trữ – `lib/storage.ts` ở task 9; DECISIONS 2026-12-12 "Task 5")
 6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn, thêm từ của riêng bạn.
 7. `feat/p2-grammar-units` – danh sách trình độ, trang unit `/grammar/:level/:unit`.
 8. `feat/p2-practice-quiz` – phiên 8 câu, ba dạng (chọn đáp án, điền từ, sắp xếp câu), giải thích sau mỗi câu; dùng `useReducer`.
