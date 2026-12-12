@@ -44,6 +44,26 @@ jobs:
       - run: pnpm --filter web test
       - run: pnpm --filter web build
 
+  # Phase 2: apps/learn. Chỉ lint, typecheck, test, build; e2e thêm ở task 10.
+  # Required check in the protect-main ruleset: keep `name:` in sync with it.
+  learn:
+    name: Learn – lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm --filter learn lint
+      - run: pnpm --filter learn typecheck
+      - run: pnpm --filter learn test
+      - run: pnpm --filter learn build
+
   # Playwright on the production build (apps/web/playwright.config.ts builds and serves it on port 4174).
   # Required check in the protect-main ruleset: keep `name:` in sync with it.
   e2e:
