@@ -65,7 +65,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 page-container pt-2.5">
-      <div className="rounded-header border-surface-border shadow-glow flex flex-wrap items-center gap-2 border bg-surface p-2 backdrop-blur-md">
+      <div className="rounded-header border-surface-border shadow-glow flex flex-wrap items-center gap-2 border bg-surface p-2 md:backdrop-blur-[14px]">
         <Link
           to={ROUTE_PATH.home}
           lang="en"

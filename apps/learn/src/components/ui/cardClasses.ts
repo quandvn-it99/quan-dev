@@ -2,7 +2,8 @@
  * Glass card of the prototype: see-through dark surface and a thin light border. Padding, layout and the violet glow
  * (shadow-glow, on cards that are not links) are added where the card is used, not here.
  */
-export const CARD_CLASS = 'rounded-card border border-surface-border bg-surface';
+export const CARD_CLASS =
+  'rounded-card border border-surface-border bg-surface md:backdrop-blur-[12px]';
 
 /**
  * Card that is a link (home page): lifts and tilts a little on hover, the border turns violet and the glow appears.

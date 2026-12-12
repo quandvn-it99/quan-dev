@@ -32,7 +32,10 @@ export function Flashcard({ word, isFlipped }: FlashcardProps) {
       >
         <div
           aria-hidden={isFlipped}
-          className={cn(FACE_CLASS, 'border-surface-border shadow-glow border bg-surface')}
+          className={cn(
+            FACE_CLASS,
+            'border-surface-border shadow-glow border bg-surface md:backdrop-blur-[14px]',
+          )}
         >
           <p className="text-body-sm text-muted">
             {word.level.toUpperCase()} · {t(`cards.partOfSpeech.${word.partOfSpeech}`)}
