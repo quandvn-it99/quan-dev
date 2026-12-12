@@ -866,7 +866,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   thêm `packages/*`; web và learn khai báo `"@quandev/ui": "workspace:*"` trong `dependencies` và
   `@import '@quandev/ui/layout.css'` ngay sau `@import 'tailwindcss'`.
   - Phạm vi (người dùng chốt): **chỉ layout**. Màu của learn (`--color-background/foreground/muted`) vẫn chép trong
-    `apps/learn/src/styles/index.css`, chuyển sang `packages/ui` ở một task sau (chưa gán task).
+    `apps/learn/src/styles/index.css`, chuyển sang `packages/ui` ở một task sau (chưa gán task). Từ PR #57 learn có
+    bảng màu riêng theo bản mẫu, khác web (xem mục "Giao diện learn theo bản mẫu").
   - `extendTailwindMerge` (người dùng chốt): **giữ ở `apps/web/src/lib/cn.ts`**, chỉ sửa đường dẫn trong comment.
     Learn chưa có `cn()`; khi có thì cần cùng cấu hình (chép hoặc đưa vào `packages/ui`, hỏi trước).
   - Kiểm chứng giao diện web không đổi: build vẫn ra `assets/index-SQY2Ffdh.css` (tên theo hash nội dung, trùng bản
@@ -901,7 +902,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     `document.title` (chưa có meta description). `LanguageSwitcher` không có cờ (không thêm `lucide-react`/`FlagIcon`).
   - **`cn()`:** chép `apps/web/src/lib/cn.ts` (cùng `extendTailwindMerge`) + `cn.test.ts`; thêm `clsx ^2.1.1`,
     `tailwind-merge ^3.7.3` (người dùng duyệt, ghi vào bảng thư viện của phase-2-learn.md). Không chuyển sang
-    `packages/ui`; màu của learn giữ nguyên. `FOCUS_RING_CLASS` của learn dùng `outline-foreground` (chưa có màu nhấn).
+    `packages/ui`; màu của learn giữ nguyên. `FOCUS_RING_CLASS` của learn dùng `outline-foreground` (chưa có màu nhấn;
+    từ PR #57 là `outline-accent-cyan`).
   - **Test:** `it.each` cho mọi route + `/no-such-page` kiểm tra đúng một `<h1>` (sau `/review`: bản đầu chỉ thử
     `/grammar`). jsdom không có `scrollTo` mà `ScrollRestoration` gọi nó → `window.scrollTo = vi.fn()` đầu
     `src/test/setup.ts`. Đã xem trên trình duyệt ở 1024px và 375px, EN và VI, không cuộn ngang.
@@ -918,7 +920,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Deploy (task 11): Cloudflare Pages không có `404.html` nên coi learn là SPA, trả `index.html` cho mọi URL → deep
     link `/grammar` chạy, URL sai trả HTTP 200 kèm `NotFoundPage` (soft 404, chấp nhận). Mở thử cả hai trên production.
   - Chuyển màu sang `packages/ui` (chưa gán task): cân nhắc đưa luôn `cn()` + `extendTailwindMerge` để hết hai bản giống
-    hệt nhau.
+    hệt nhau. (PR #57: learn có bảng màu riêng theo bản mẫu, hỏi người dùng còn chuyển không.)
   - Task 1 ("task 3 thêm `lang` và `title` theo ngôn ngữ") và task 2 ("learn thêm `cn()` (task 3)") đã xong ở đây
     (2026-12-12, PR #49).
 
@@ -975,3 +977,30 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Gợi ý bàn phím trên trang nên nói rõ cần click vào thẻ hoặc Tab tới nút lật trước; `aria-live` bọc cả hai mặt thẻ có thể đọc lặp: thử với NVDA (chưa thử).
   - Màn hình chờ không tự cập nhật: thêm timer nếu người dùng thấy bất tiện.
   - Khi trang khác của learn cũng dùng Motion: quyết định có cần luật ESLint kiểu web hay chấp nhận import tĩnh; đo gzip chunk chính trước/sau.
+
+## 2026-12-12 · Giao diện learn theo bản mẫu: token riêng, thương hiệu EnglishUp, confetti canvas, âm thanh Web Audio (Phase 2, PR #57)
+
+- **Quyết định:**
+  - **Nguồn:** bản mẫu `docs/design/prototype/index.html` (file của người dùng) **chỉ nằm trên máy**: `.git/info/exclude` bỏ qua `docs/design/` (không commit), `.prettierignore` cũng có `docs/design/` để `format:check` không quét file đó. Chuyển sang React/TS/Tailwind, không chép HTML.
+  - **Phạm vi (người dùng chốt):** chỉ đổi giao diện các trang đã có (header, trang chủ, `/cards`, trang tạm, trang không tìm thấy); logic và test cũ giữ nguyên. Trang grammar/practice/progress dùng token và class mới khi làm ở task 7–9.
+  - **Token riêng của learn** trong `@theme static` của `apps/learn/src/styles/index.css` (`static` để canvas đọc được `--color-*` qua `getComputedStyle`): nền `#0b0d1f`, chữ `#eef0ff`, `muted` `#9aa3d1`, mặt kính `surface` `rgb(22 24 52 / .75)` + `surface-border`, màu nhấn `accent-pink/violet/cyan`, `success/danger/warning`, cặp gradient cho 4 nút đánh giá (`rating-*-start/end`), `rounded-header/card/panel`, `shadow-glow/button`, `p-card`/`p-panel` (theo `--spacing-scaled`), keyframes `float`/`shine`/`rise`/`blink`, utility `text-gradient`, `text-gradient-logo`, `bg-page-glow`, `card-spotlight`. `packages/ui` và `apps/web` không đổi. Font: stack hệ thống (`Segoe UI`, `system-ui`…), không tải font.
+  - **Class dùng chung** (learn): `components/ui/cardClasses.ts` (`CARD_CLASS`, `CARD_HOVER_CLASS`), `buttonClasses.ts` (`PRIMARY_BUTTON_CLASS`, `GHOST_BUTTON_CLASS`), `components/layout/pageClasses.ts` (`PAGE_TITLE_CLASS`, `PAGE_DESCRIPTION_CLASS`); `FOCUS_RING_CLASS` dùng `outline-accent-cyan`.
+  - **Thương hiệu (người dùng chọn):** "✦ EnglishUp" chữ gradient, không dịch (`lang="en"`), vẫn 5 tab, không có huy hiệu trình độ. `meta.title`: "EnglishUp · Learn English" / "EnglishUp · Luyện tiếng Anh".
+  - **Header:** thanh kính nổi (`sticky`), viên gradient trượt dưới tab đang chọn: `useLayoutEffect` đo `a[aria-current="page"]` rồi ghi thẳng `style` (không `setState`), `ResizeObserver` nếu có (jsdom không có), `data-placed` đặt sau rAF đầu nên lúc tải không trượt. Viên nằm trong `div` cuộn ngang, ngoài `<ul>`. **Không có bóng:** `overflow-x-auto` kéo theo `overflow-y: auto`, bóng 26px bị cắt thành ô vuông mờ (sửa trong cùng PR); thêm padding cho bóng thì header cao hơn nhiều.
+  - **Trang chủ (người dùng chọn "hero + lưới thẻ"):** tiêu đề gradient bằng **hai khoá i18n** (`home.title.highlight`, `home.title.rest`) thay `<Trans>` (`<Trans>` làm chunk chính tăng thêm ~4.4 kB gzip); dòng chữ gõ dần (`typingSteps.ts` hàm thuần `nextTypingState`, mỗi bước một `setTimeout`) có **nút tạm dừng** (`aria-pressed`, nhãn cố định – WCAG 2.2.2), trình đọc màn hình đọc cả 3 câu trong `sr-only`, giảm chuyển động thì đứng ở câu đầu và không có nút; mẹo hôm nay (một mẹo mỗi ngày, `getDailyTipKey(now)`); 4 thẻ kính tới 4 tab (emoji như bản mẫu vì learn chưa cài lucide-react), hover nhấc + spotlight theo chuột.
+  - **Thẻ từ:** mặt trước kính, mặt sau gradient tím→hồng, lật 3D vẫn CSS; nút đánh giá gradient chữ tối; thanh tiến độ (`aria-hidden`, chữ "Đã học x/10" vẫn đọc được).
+  - **Confetti (không thư viện):** `lib/confetti.ts` hàm thuần (`createConfettiBurst` nhận `random`, `stepConfetti`, `drawConfetti`, `runConfetti` nhận `FrameScheduler`) + `components/ui/ConfettiBurst.tsx` (canvas `fixed` `aria-hidden`, scale theo `devicePixelRatio`, tự gỡ canvas khi hết hạt, dừng frame khi unmount). Chạy khi phiên thẻ hoàn thành; giảm chuyển động thì không render gì.
+  - **Âm thanh (người dùng chọn "chỉ lib + test"):** `lib/soundEffects.ts` (`createSoundPlayer(createContext)`: sine 880 Hz đúng / 220 Hz sai, 0.25 s, gain giảm dần; tạo `AudioContext` lúc phát lần đầu, `resume()` khi `suspended`, lỗi thì im lặng) + `hooks/useSoundEffects(isEnabled)`. **Chưa nối vào trang nào:** task 8 (trắc nghiệm) là nơi phát đầu tiên, nút bật/tắt ở cài đặt task 9. Giảm chuyển động **không** tắt âm thanh (không phải chuyển động).
+  - **Tương phản (đo lại, nền `#0b0d1f`):** chữ trắng trên hồng bản mẫu `#ff5ec4` chỉ 2.75:1, trên `#7c5cff` 4.35:1 → nút/mặt sau thẻ dùng `accent-pink-strong` `#cc2f98` (4.74:1) và `accent-violet-strong` `#7652ff` (4.75:1). Nút đánh giá: chữ trắng chỉ 1.67–3.68:1 → chữ màu nền, điểm thấp nhất 5.23:1 (`#3b82f6`). `muted` trên nền 7.82:1, chữ chính 16.99:1. Quầng sáng 18%, mặt kính là màu tối trong suốt (bản mẫu: trắng 6%) để số đo không đổi theo vị trí.
+  - **Khác bản mẫu:** không `filter: blur` và không xoay màu nền liên tục (quy tắc quầng bằng radial-gradient, DECISIONS 2026-12-06); logo nhỏ dùng gradient hồng→cyan cho đủ tương phản.
+  - **Kích thước:** chunk chính 148.6 → 152.4 kB gzip (đo bằng build có sourcemap so với `main`). Test 158 → 194.
+  - **Chức năng của bản mẫu chưa làm (ngoài kế hoạch MVP, người dùng quyết định sau):** bài xếp trình độ + huy hiệu trình độ trên header; tab Nghe & Đọc (nghe, đọc hiểu, nói theo mẫu); thi thử 15 câu có đồng hồ; mục "Cấu trúc đi kèm" có tìm kiếm và bộ lọc; XP/cấp, chuỗi ngày, huy hiệu, toast; 4 vòng tiến độ + mục tiêu thi + đếm ngược ở trang chủ; biểu đồ điểm và thanh kỹ năng (một phần thuộc task 9); giao diện sáng/tối; sao lưu/khôi phục bằng mã + xoá dữ liệu; thẻ từ: nút "🔊 Nghe" (`speechSynthesis`), "Ôn thêm", chữ cái hiện dần; footer.
+- **Lý do:** gom màu, bo góc, bóng, animation vào token như gom hằng cấu hình bên C#, component chỉ gọi tên class. Confetti và âm thanh tách hàm thuần nhận phụ thuộc tiêm vào (giống service nhận clock/factory) nên test bằng canvas giả, `AudioContext` giả, frame chạy tay; component/hook chỉ nối vào React. Bản mẫu làm cho màn hình lớn và không đo tương phản, nên đổi màu ở chỗ chữ nằm trên màu.
+- **Phương án đã loại:** thư viện confetti/âm thanh (không cần, hỏi trước khi cài); `<Trans>` cho tiêu đề; gắn âm thanh vào thẻ từ ngay (chưa có nút tắt); làm luôn các trang task 7–9 theo bản mẫu; chép HTML bản mẫu vào repo.
+- **Xem lại khi:**
+  - Task 8: phát `correct`/`wrong` qua `useSoundEffects`; task 9: nút bật/tắt âm thanh lưu localStorage, mặc định bật hay tắt thì hỏi người dùng.
+  - Task 7–9: dùng `CARD_CLASS`, `PRIMARY_BUTTON_CLASS`, `PAGE_TITLE_CLASS` thay vì viết class mới; chữ trên gradient dùng stop `*-strong`.
+  - Muốn có icon lucide thay emoji: hỏi cài `lucide-react` cho learn.
+  - Việc "chuyển màu learn sang `packages/ui`" (Task 2, chưa gán task): bảng màu learn giờ khác hẳn web, chỉ còn
+    phần chung là bố cục; hỏi người dùng còn làm không trước khi gán task.
+  - Thử pause dòng chữ gõ và confetti với NVDA/Edge thật (mới kiểm bằng test và preview).

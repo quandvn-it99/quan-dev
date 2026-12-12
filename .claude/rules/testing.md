@@ -44,6 +44,12 @@
   - Motion giữ **một IntersectionObserver cho cả file test** (theo `document`, không `disconnect`):
     `stubIntersectionObserver` giữ danh sách observer suốt file, chỉ gỡ global sau mỗi test. Từ test thứ hai chunk lazy
     đã nạp nên phần tử Motion có thể render ngay (không qua phần tử tạm) – đừng assert phải có bước thay phần tử.
+  - Canvas và Web Audio (`apps/learn`): test hàm thuần bằng phụ thuộc giả (`FrameScheduler` chạy frame bằng tay, context
+    canvas giả ghi lời gọi, `AudioContext` giả có `createOscillator`/`createGain` là `vi.fn`), kiểm đúng hàm được gọi
+    với đúng tham số. Component `ConfettiBurst`: `vi.spyOn(HTMLCanvasElement.prototype, 'getContext')` + stub
+    `requestAnimationFrame`/`cancelAnimationFrame`, `setPrefersReducedMotion(false)`; kiểm cả khi giảm chuyển động
+    (không có canvas, không gọi `getContext`). Mẫu: `lib/confetti.test.ts`, `lib/soundEffects.test.ts`,
+    `components/ui/ConfettiBurst.test.tsx`. Learn có `src/test/fakeTimers.ts` chép từ web.
   - Test trang có phím tắt (`apps/learn`, `features/cards/CardsPage.test.tsx`): mock `content/contentApi` bằng `vi.mock` + `mockResolvedValue`; bọc hàm thuần cần kiểm lời gọi bằng `vi.fn(original)` trong `vi.mock(..., importOriginal)` (logic thật vẫn chạy). Phím chỉ chạy khi focus trong vùng học: `focusStudyArea()`; cần biết handler có `preventDefault` không thì `dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true }))` rồi đọc `event.defaultPrevented`. Space trên nút đang focus: nhấn giữ `user.keyboard('[Space>]')` – thẻ chưa lật lúc nhấn, chỉ lật khi nhả; test `{Enter}`/`' '` một lần không phân biệt được lật một hay hai lần. Test bảo vệ một guard thì thử phá guard (mutation) để chắc test đỏ. `setup.ts` của learn đặt giảm chuyển động mặc định (như web): animation Motion không chạy trong test trừ khi `setPrefersReducedMotion(false)`.
   - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
@@ -106,7 +112,7 @@
 - Ảnh chụp cho mô tả PR (desktop 1280×720 + mobile 375×812): pane có thể bị thu nhỏ, Playwright MCP cần Chrome (máy
   này không có) → script Node tạm trong scratchpad dùng `@playwright/test` của `apps/web` (`createRequire`),
   `PLAYWRIGHT_BROWSERS_PATH=D:\DevCache\ms-playwright`, `reducedMotion: 'reduce'`, chờ h1 rồi chụp JPEG từ
-  `web-preview` (4173). Xem lại ảnh trước khi `--attach`.
+  `web-preview` (4173; learn: `learn-preview` 4176). Xem lại ảnh trước khi `--attach`.
 - Lighthouse: cách đo (Edge headless, `--port`, `--user-data-dir` riêng, 3 lần lấy trung vị) ở mục Lighthouse của
   `docs/DECISIONS.md`. Build với `VITE_SITE_URL=http://localhost:4173`. Điểm Performance tụt mà LCP không đổi: so
   `environment.benchmarkIndex` trong JSON với lần đo trước – máy bận thì TBT tăng theo, không phải lỗi code. Số mô
