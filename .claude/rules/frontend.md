@@ -121,6 +121,10 @@ src/
   - Tailwind quét cả comment: không viết tên class dạng `[prop:value]` trong comment (sinh CSS thừa).
 - Hiệu ứng nền / quầng sáng lớn: dùng `radial-gradient` (`bg-radial-[closest-side] from-<token> to-transparent`), không
   dùng `filter: blur` lớn (nặng trên điện thoại khi đang chuyển động).
+  - Ngoại lệ `apps/learn`: blur chỉ từ `md` (768px), luôn viết dạng `md:blur-[…]` / `md:backdrop-blur-[…]`, không có
+    blur ở mặc định (điện thoại). `bg-page-glow` sáng 18%, từ `md` là 25% (`--page-glow-alpha`). Đổi độ sáng quầng hoặc
+    dời khối nổi thì đo lại tương phản chữ `muted` (≥ 4.5:1 trên nền trang và trên thẻ, ở 768–1920px). Lý do và số đo:
+    DECISIONS 2026-12-12 "Blur và quầng sáng 25% từ 768px". `apps/web` vẫn không blur.
   - Lớp quầng bằng radial-gradient **không** thêm `rounded-full`: gradient đã tròn sẵn, cắt khung thành hình tròn sẽ
     cắt ngang chỗ màu còn nhạt và để lại viền tròn mảnh. Viền/vòng sáng cần mềm khi đang xoay: `mask-image:
     radial-gradient(...)` tròn (vd `avatar-ring-mask`), chỉ animate `transform` – không blur.
