@@ -53,7 +53,7 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 
 1. `chore/p2-init-learn-app` – tạo `apps/learn` (Vite, React, TS strict, ESLint, Prettier, Vitest, Playwright), thêm vào pnpm workspace. (PR #46, xong; kèm job CI `Learn – lint, typecheck, test, build`, chưa có trong ruleset)
 2. `chore/p2-share-layout-tokens` – chuyển `layout.css` sang `packages/ui`, `apps/web` và `apps/learn` cùng import; cập nhật `extendTailwindMerge`. (PR #48, xong; gói `@quandev/ui`, chỉ layout – màu của learn và `extendTailwindMerge` cho learn để task sau, DECISIONS 2026-12-12 "Task 2")
-3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu.
+3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu. (PR #49, xong; 5 tab Home/Flashcards/Grammar/Practice/Progress, trang chưa làm hiện trang tạm, thêm `cn()` + clsx + tailwind-merge; DECISIONS 2026-12-12 "Task 3")
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`.
 5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ.
 6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn, thêm từ của riêng bạn.

@@ -38,7 +38,7 @@ Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt q
 
 - [x] `apps/learn` khởi tạo: Vite, React, TS strict, ESLint, Vitest, Playwright (config), Tailwind, i18n VI/EN, job CI `Learn` (task 1, PR #46)
 - [x] Chuyển `layout.css` sang `packages/ui` (task 2, PR #48; gói `@quandev/ui`, chỉ layout – màu của learn chuyển sau)
-- [ ] Router + khung app (task 3)
+- [x] Router + khung app: react-router-dom, header có 5 tab, trang chủ tối thiểu, trang tạm, `lang`/`title` theo ngôn ngữ, `cn()` (task 3, PR #49)
 - [ ] Dữ liệu mẫu: từ vựng, ngữ pháp, câu hỏi (task 4)
 - [ ] Lõi lặp lại ngắt quãng `lib/srs.ts` có test (task 5)
 - [ ] Thẻ từ, ngữ pháp theo unit, trắc nghiệm nhiều dạng (task 6–8)
