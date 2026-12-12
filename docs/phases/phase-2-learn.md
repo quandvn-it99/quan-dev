@@ -20,6 +20,7 @@ Phạm vi MVP đã chốt với người dùng: **thẻ từ có lặp lại ng�
 |---|---|---|
 | react-router-dom | **Đã duyệt** (2026-12-12) | Mỗi trang có URL riêng (ví dụ `/grammar/a2`), nút Back hoạt động, dễ chia sẻ liên kết. |
 | react-i18next, motion, lucide-react, Tailwind v4 | Dùng lại từ Phase 1 | Đã có quy ước trong `apps/web`. |
+| Vitest, Testing Library, Playwright, @axe-core/playwright | Dùng lại từ Phase 1 | Bộ công cụ test đã dùng ở `apps/web`, không phải thư viện mới. |
 | zod, TanStack Query | Chưa dùng | Dữ liệu mock nằm trong repo, kiểu TypeScript là đủ; xem lại ở Phase 3 (DECISIONS 2026-12-05). |
 
 ## Cấu trúc thư mục sẽ tạo
