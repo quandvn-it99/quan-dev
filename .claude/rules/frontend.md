@@ -31,8 +31,8 @@ src/
   có `@quandev/ui` (chỉ `layout.css`; màu vẫn riêng từng app). Lý do: DECISIONS 2026-12-12 "Task 2".
 - Mỗi thư mục feature có `index.ts` export ra ngoài.
 - Router (`apps/learn`): bảng route `APP_ROUTES` ở `app/router.tsx`, đường dẫn và tab ở `content/navigation.ts`
-  (`ROUTE_PATH`, `NAV_ITEMS`). Tab chưa có trang hiện `PlaceholderPage`, không để link chết; làm xong trang thì thay
-  đúng route đó. Lý do: DECISIONS 2026-12-12 "Task 3".
+  (`ROUTE_PATH`, `NAV_ITEMS`). Tab chưa có trang hiện `PlaceholderPage`, không để link chết; làm xong trang thì thêm
+  đường dẫn vào `BUILT_PATHS` và thêm route thật (route con như `/grammar/:level/:unit` khai báo cạnh đó). Lý do: DECISIONS 2026-12-12 "Task 3".
 
 ## Chữ giao diện và dữ liệu nội dung
 
@@ -164,6 +164,9 @@ src/
   - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
     không có profile để đọc `displayName`. Mọi trạng thái khác lấy tên qua `useProfile()`.
   - `en.json` là file gốc cho kiểu khoá (`src/i18n/i18next.d.ts`): gõ sai khoá thì typecheck báo lỗi; `locales.test.ts` kiểm tra hai file cùng bộ khoá.
+  - Nhãn cho giá trị union của dữ liệu (`'verb-ing' | 'to-verb' …`): không dùng giá trị dữ liệu làm khoá i18n (khoá
+    luôn camelCase); ánh xạ qua bảng `as const satisfies Record<Union, string>` rồi `t(TABLE[value])`, để thiếu nhãn
+    là lỗi typecheck. Mẫu: `FORM_LABEL_KEY` trong `apps/learn/src/features/grammar/StructureSection.tsx`.
   - Đổi ngôn ngữ qua `changeLanguage()` của `src/i18n` (lưu localStorage; handler `languageChanged` gọi
     `applyDocumentMeta()` trong `documentMeta.ts` để đổi `<html lang>`, `document.title` và meta description), không
     gọi thẳng `i18n.changeLanguage`.
@@ -191,6 +194,11 @@ src/
   axe `label-content-name-mismatch`), vd nút ngôn ngữ `EN` → `EN (English)`.
 - Mọi link/nút dùng `FOCUS_RING_CLASS` từ `components/ui/focusClasses.ts`; không viết lại chuỗi `focus-visible:outline-…`.
 - Phím tắt một phím (Space, Enter, 1–4…): gắn `onKeyDown` trên vùng bọc (`role="group"` có tên, `tabIndex={-1}`), **không** gắn `document`; bỏ qua `event.repeat` và phím có Ctrl/Meta/Alt; phần tử `button` đang focus giữ Space/Enter của nó; ngoài vùng không `preventDefault` (Space vẫn cuộn trang, WCAG 2.1.4). Khi một màn hình thay thế phần đang focus (nút bị gỡ), chuyển focus vào tiêu đề của màn hình mới (`tabIndex={-1}` + `ref`). Mẫu: `features/cards/StudySession.tsx`.
+- Tab chọn nội dung (`role="tablist"`): theo mẫu WAI-ARIA – roving tabindex, ←/→ vòng quanh, Home/End, bỏ qua phím
+  có Alt/Ctrl/Meta, mỗi tab một `tabpanel` (`aria-controls`/`aria-labelledby` từ `useId`, panel ẩn có `hidden`); panel
+  chỉ `tabIndex={0}` khi bên trong không có phần tử focus được. Tab đổi nội dung theo URL thì lưu ở query
+  (`setSearchParams(…, { replace: true, preventScrollReset: true })`). Header điều hướng là `<nav>` + link, không phải
+  tablist. Mẫu: `apps/learn/src/features/grammar/LevelTabs.tsx`.
 - Thông báo trạng thái (đang tải…): vùng `role="status"` (hoặc `aria-live`) **luôn có trong DOM**, chỉ đổi chữ bên trong;
   không thêm vùng cùng lúc với chữ, không kèm `aria-busy` trên vùng cha. Lỗi chặn nội dung dùng `role="alert"`.
   - Thông báo tạm (vd "Đã sao chép email"): hết thời gian thì **xoá chữ về rỗng, không gỡ phần tử**, để lần sau vẫn được

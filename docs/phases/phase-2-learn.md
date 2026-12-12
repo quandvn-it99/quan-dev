@@ -35,7 +35,7 @@ apps/learn/
     components/       layout/ (Header, AppShell), ui/ (Button, Card, ProgressBar…)
     features/
       cards/          Flashcard, RatingBar, StudySession, CardsPage (task 6); AddWordForm (task 9)
-      grammar/        UnitList, UnitPage
+      grammar/        GrammarPage, LevelTabs, UnitList, GrammarUnitPage, StructureSection (task 7)
       practice/       QuizSession, các dạng câu hỏi (mc, fill, order)
       progress/       StatsPanel, bảng điểm
       settings/       chọn trình độ, mục tiêu, sao lưu
@@ -60,7 +60,7 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn. (PR #55, xong; phiên 10 từ, màn hình chờ/trống/hoàn thành, phím tắt trong vùng học, Motion cho thẻ vào/ra; "thêm từ của riêng bạn" chuyển sang task 9; DECISIONS 2026-12-12 "Task 6")
    - Thêm ngoài kế hoạch (người dùng yêu cầu): `feat/p2-prototype-ui` – giao diện theo bản mẫu cho các trang đã có: token, header, trang chủ, thẻ từ, confetti, `lib/soundEffects.ts` + `useSoundEffects`. (PR #57, xong; chức năng bản mẫu ngoài MVP liệt kê ở DECISIONS 2026-12-12 "Giao diện learn theo bản mẫu")
    - Thêm ngoài kế hoạch (người dùng yêu cầu): `feat/p2-desktop-visual` – từ 768px blur cho khối nền, header, thẻ, quầng nền 25%; điện thoại giữ bản nhẹ. (PR #59, xong; số đo tương phản và lý do: DECISIONS 2026-12-12 "Blur và quầng sáng 25% từ 768px")
-7. `feat/p2-grammar-units` – danh sách trình độ, trang unit `/grammar/:level/:unit`.
+7. `feat/p2-grammar-units` – danh sách trình độ, trang unit `/grammar/:level/:unit`. (PR #61, xong; tab trình độ theo mẫu WAI-ARIA, trình độ lưu ở `?level=`, thêm mục "Cấu trúc đi kèm" có tìm kiếm + lọc theo loại theo yêu cầu người dùng; DECISIONS 2026-12-12 "Task 7")
 8. `feat/p2-practice-quiz` – phiên 8 câu, ba dạng (chọn đáp án, điền từ, sắp xếp câu), giải thích sau mỗi câu; dùng `useReducer`; phát âm thanh đúng/sai qua `useSoundEffects`.
 9. `feat/p2-progress-settings` – `lib/storage.ts`, thống kê đúng/sai theo kỹ năng, lịch sử điểm, chọn trình độ, mục tiêu mỗi ngày, nút bật/tắt âm thanh, thêm từ của riêng bạn (`AddWordForm`; chuyển từ task 6 vì từ người dùng thêm cần lưu trữ, nếu không sẽ mất khi tải lại trang).
 10. `test/p2-e2e-axe` – e2e cho luồng học thẻ, làm trắc nghiệm và trang tiến độ; axe chặn `serious`/`critical`.
