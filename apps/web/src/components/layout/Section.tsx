@@ -53,7 +53,7 @@ export function Section({
             })}
           </p>
         )}
-        {/* text-section-title: 36px phones, 44px from sm, 40px from lg (styles/layout.css). */}
+        {/* text-section-title: 36px phones, 44px from sm, 40px from lg (packages/ui/layout.css). */}
         <h2 id={titleId} className="text-section-title font-bold tracking-[-0.02em]">
           {title}
         </h2>

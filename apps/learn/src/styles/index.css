@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
-/* Design tokens, same values as apps/web. Shared layout tokens move to packages/ui in the next task. */
+/* Page width, side padding, section spacing, display text sizes (shared with apps/web, packages/ui). */
+@import '@quandev/ui/layout.css';
+
+/* Colors, same values as apps/web (declared here for now: only the layout tokens are shared yet). */
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 

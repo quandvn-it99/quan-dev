@@ -37,7 +37,7 @@ Chỉ làm việc trong phạm vi phase hiện tại. Không tạo trước thư
 apps/web/          Phase 1 – nhatquan.dev (Playwright e2e trong apps/web/e2e/)
 apps/learn/        Phase 2 – learn.nhatquan.dev
 apps/admin/        Phase 4 – admin.nhatquan.dev
-packages/          Code dùng chung giữa các app (chỉ tạo khi thật sự có 2 app cần)
+packages/ui/       Gói `@quandev/ui`: `layout.css` dùng chung cho web và learn (gói mới chỉ tạo khi có 2 app cần)
 backend/           Phase 3–4 – solution ASP.NET
 docs/              ROADMAP, HANDOFF, DECISIONS, phases/
 .github/           workflows/ci.yml (CI), pull_request_template.md
