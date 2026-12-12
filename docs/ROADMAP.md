@@ -37,7 +37,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt quãng, ngữ pháp theo unit, trắc nghiệm, tiến độ)
 
 - [ ] Chuyển `layout.css` sang `packages/ui` (task 2)
-- [ ] `apps/learn` khởi tạo, router + i18n + khung app (task 1, 3)
+- [x] `apps/learn` khởi tạo: Vite, React, TS strict, ESLint, Vitest, Playwright (config), Tailwind, i18n VI/EN, job CI `Learn` (task 1, PR #46)
+- [ ] Router + khung app (task 3)
 - [ ] Dữ liệu mẫu: từ vựng, ngữ pháp, câu hỏi (task 4)
 - [ ] Lõi lặp lại ngắt quãng `lib/srs.ts` có test (task 5)
 - [ ] Thẻ từ, ngữ pháp theo unit, trắc nghiệm nhiều dạng (task 6–8)

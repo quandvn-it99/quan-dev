@@ -50,7 +50,7 @@ Chia sẻ bố cục: `apps/web/src/styles/layout.css` sẽ chuyển sang `packa
 
 ## Task (mỗi task = 1 nhánh = 1 PR, theo thứ tự)
 
-1. `chore/p2-init-learn-app` – tạo `apps/learn` (Vite, React, TS strict, ESLint, Prettier, Vitest, Playwright), thêm vào pnpm workspace.
+1. `chore/p2-init-learn-app` – tạo `apps/learn` (Vite, React, TS strict, ESLint, Prettier, Vitest, Playwright), thêm vào pnpm workspace. (PR #46, xong; kèm job CI `Learn – lint, typecheck, test, build`, chưa có trong ruleset)
 2. `chore/p2-share-layout-tokens` – chuyển `layout.css` sang `packages/ui`, `apps/web` và `apps/learn` cùng import; cập nhật `extendTailwindMerge`.
 3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu.
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`.
