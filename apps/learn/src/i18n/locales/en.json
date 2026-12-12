@@ -88,6 +88,69 @@
       "restart": "Study again"
     }
   },
+  "grammar": {
+    "title": "Grammar",
+    "description": "Grammar by level, A1 to C1. Pick a level, then open a unit to read its rules and examples.",
+    "loading": "Loading grammar…",
+    "loadError": {
+      "title": "Could not load the grammar",
+      "description": "Reload the page to try again."
+    },
+    "levelTabs": "Level",
+    "levelLabel": "Level {{level}}",
+    "levels": {
+      "a1": {
+        "code": "A1",
+        "name": "Beginner"
+      },
+      "a2": {
+        "code": "A2",
+        "name": "Elementary"
+      },
+      "b1": {
+        "code": "B1",
+        "name": "Intermediate"
+      },
+      "b2": {
+        "code": "B2",
+        "name": "Upper intermediate"
+      },
+      "c1": {
+        "code": "C1",
+        "name": "Advanced"
+      }
+    },
+    "unitsHeading": "Units by level",
+    "unitLabel": "Unit {{order}}",
+    "unitEyebrow": "{{level}} · Unit {{order}}",
+    "noUnits": "There are no units for this level yet.",
+    "ruleLabel": "Rule {{number}}",
+    "noContent": {
+      "title": "Content coming soon",
+      "description": "This unit has no rules or examples yet. Try another unit in the meantime."
+    },
+    "unitNotFound": {
+      "title": "Unit not found",
+      "description": "The address may be mistyped, or the unit no longer exists."
+    },
+    "backToUnits": "Back to the units",
+    "structures": {
+      "title": "Verb patterns",
+      "description": "What comes after a word: V-ing, to V, a bare verb or a preposition.",
+      "searchLabel": "Search patterns",
+      "searchPlaceholder": "e.g. enjoy, interested",
+      "filterLabel": "Pattern type",
+      "forms": {
+        "all": "All",
+        "verbIng": "V-ing",
+        "toVerb": "to V",
+        "bareVerb": "Bare verb",
+        "preposition": "Preposition"
+      },
+      "resultCount": "Patterns found: {{count}}",
+      "noResults": "No pattern matches your search. Try another word or type."
+    }
+  },
   "placeholder": {
     "description": "This page is coming soon."
   },
