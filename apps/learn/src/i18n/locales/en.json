@@ -1,5 +1,33 @@
 {
   "app": {
     "title": "Learn English"
+  },
+  "meta": {
+    "title": "Learn English"
+  },
+  "languageSwitcher": {
+    "label": "Language"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "cards": "Flashcards",
+    "grammar": "Grammar",
+    "practice": "Practice",
+    "progress": "Progress"
+  },
+  "home": {
+    "title": "Learn English, a little every day",
+    "description": "Flashcards with spaced repetition, grammar by unit and short quizzes. Your progress stays in this browser."
+  },
+  "placeholder": {
+    "description": "This page is coming soon."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address may be mistyped, or the page no longer exists."
+  },
+  "common": {
+    "backHome": "Back to home"
   }
 }

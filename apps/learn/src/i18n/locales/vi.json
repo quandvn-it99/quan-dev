@@ -1,5 +1,33 @@
 {
   "app": {
     "title": "Luyện tiếng Anh"
+  },
+  "meta": {
+    "title": "Luyện tiếng Anh"
+  },
+  "languageSwitcher": {
+    "label": "Ngôn ngữ"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "home": "Trang chủ",
+    "cards": "Thẻ từ",
+    "grammar": "Ngữ pháp",
+    "practice": "Luyện tập",
+    "progress": "Tiến độ"
+  },
+  "home": {
+    "title": "Học tiếng Anh, mỗi ngày một chút",
+    "description": "Thẻ từ có lặp lại ngắt quãng, ngữ pháp theo unit và bài trắc nghiệm ngắn. Tiến độ được lưu ngay trên trình duyệt này."
+  },
+  "placeholder": {
+    "description": "Trang này sắp ra mắt."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Địa chỉ có thể bị gõ sai, hoặc trang không còn tồn tại."
+  },
+  "common": {
+    "backHome": "Về trang chủ"
   }
 }
