@@ -847,3 +847,12 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     cho `classGroups['font-size']`.
 - **Xem lại khi:** thêm app/trang mới (dùng `page-container`, phần bên trong thẻ dùng `*-scaled-*`); đổi nội dung
   hero/kỹ năng thì đo lại khung xương như trên; bắt đầu `apps/learn` thì chuyển `layout.css` sang `packages/`.
+
+## 2026-12-12 · Khởi tạo `apps/learn` (Phase 2, task 1, PR #46)
+
+- **Quyết định:** `apps/learn` lấy cấu hình từ `apps/web` nhưng chỉ giữ phần đang dùng: Vite, React 19, TS strict, ESLint, Vitest + Testing Library, Playwright + axe (chỉ cấu hình, chưa có spec), Tailwind v4, react-i18next. `App` chỉ có một `<h1>` qua `t('app.title')`. Cổng e2e của learn là **4175** (4173 = web-preview, 4174 = e2e của web).
+- **Lý do:** mỗi task một việc; font, Motion, SEO, `VITE_*` và luật chặn import JSON chỉ thêm khi task sau cần. Bộ công cụ test là dùng lại từ Phase 1 nên không phải thư viện mới.
+- **CI:** thêm job `Learn – lint, typecheck, test, build` (có `pnpm format:check` riêng, không dựa vào job `web`). E2E của learn thêm ở task 10.
+- **Phương án đã loại:** sao chép nguyên `apps/web` (kéo theo code SEO, ảnh OG, profile không liên quan); `passWithNoTests` trong `playwright.config.ts` (không phải option của config, chỉ là cờ CLI).
+- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (khi đó `index.css` của learn import token dùng chung thay vì tự khai báo màu); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
+- **Việc của người dùng (còn treo):** thêm check `Learn – lint, typecheck, test, build` vào ruleset `protect-main` (Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add checks; check đã chạy xanh nên chọn được).
