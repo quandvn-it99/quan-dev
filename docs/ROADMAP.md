@@ -40,7 +40,7 @@ Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt q
 - [x] Chuyển `layout.css` sang `packages/ui` (task 2, PR #48; gói `@quandev/ui`, chỉ layout – màu của learn chuyển sau)
 - [x] Router + khung app: react-router-dom, header có 5 tab, trang chủ tối thiểu, trang tạm, `lang`/`title` theo ngôn ngữ, `cn()` (task 3, PR #49)
 - [x] Dữ liệu mẫu: 50 từ vựng, 15 unit ngữ pháp A1–C1, 25 mẫu cấu trúc, 30 câu hỏi + `contentApi.ts` + test dữ liệu (task 4, PR #51; nội dung do Claude viết, cần người dùng đọc lại)
-- [ ] Lõi lặp lại ngắt quãng `lib/srs.ts` có test (task 5)
+- [x] Lõi lặp lại ngắt quãng `lib/srs.ts` + 23 test (task 5, PR #53; bước học 1 phút, 10 phút rồi 1/3/7/14/30 ngày; chưa lưu localStorage, để task 9)
 - [ ] Thẻ từ, ngữ pháp theo unit, trắc nghiệm nhiều dạng (task 6–8)
 - [ ] Tiến độ và cài đặt trình độ, mục tiêu (task 9)
 - [ ] e2e + axe, deploy learn.nhatquan.dev (task 10–11)

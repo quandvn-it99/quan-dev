@@ -939,3 +939,18 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Phase 3 nối API: response từ mạng không được TypeScript đảm bảo, cân nhắc kiểm schema lúc chạy (bỏ `as`) và thêm test cho hành vi `getX()`.
   - Hai gợi ý fill-in `q-017`, `q-029` trùng đúng đáp án nên gần như không phải suy nghĩ; cân nhắc gợi ý khác (chữ cái đầu) khi người dùng đọc lại nội dung.
   - Thêm luật ESLint chặn import `content/data/` cho learn (chỉ `contentApi.ts` được `import()`, test trong `content/` được import tĩnh) khi có component đầu tiên dùng nội dung (task 6).
+
+## 2026-12-12 · Task 5: lõi lặp lại ngắt quãng `lib/srs.ts` – bước học, khoảng cách ôn, chưa lưu trữ (Phase 2, PR #53)
+
+- **Quyết định:**
+  - `apps/learn/src/lib/srs.ts` chỉ có hàm thuần và kiểu (`type`): `createSrsCard(cardId, now)`, `rateSrsCard(card, rating, now)` (trả thẻ mới, `dueAt` là lần ôn kế tiếp, không sửa thẻ đầu vào), `getDueCards(cards, now)` (thẻ `dueAt <= now`, quá hạn lâu nhất trước, cùng giờ giữ thứ tự đầu vào). `now` là mili-giây truyền vào, trong hàm không gọi `Date.now()`.
+  - Lịch (người dùng chốt): thẻ mới qua **bước học 1 phút, 10 phút**, sau bước cuối vào **khoảng cách ôn 1, 3, 7, 14, 30 ngày** (`LEARNING_STEPS_MINUTES`, `REVIEW_INTERVALS_DAYS`). Trạng thái thẻ: `phase` (`learning` | `review`), `stepIndex`, `dueAt`, `lapses`.
+  - Đánh giá: **Được** tiến một bước (bước cuối thì thành 1 ngày; khoảng ôn tối đa 30 ngày). **Dễ** thẻ đang học nhảy thẳng 3 ngày, thẻ đang ôn tiến hai mức (tối đa 30). **Khó** giữ nguyên bước/mức. **Quên** về bước 1 phút; nếu thẻ đang ôn thì tăng `lapses`, và phải qua lại các bước học trước khi về 1 ngày.
+  - `toLearningStep` và `toReviewInterval` đều clamp `stepIndex` về khoảng hợp lệ, để `stepIndex` và `dueAt` luôn khớp nhau (sau `/review`).
+  - **Lệch kế hoạch (người dùng chọn):** ban đầu làm thêm `lib/srsStorage.ts` (localStorage, try/catch) nhưng **gỡ trước khi merge**: kế hoạch xếp `lib/storage.ts` ở task 9, task 5 chỉ có `srs.ts` + test.
+  - Các bước học 1 phút, 10 phút là lựa chọn của người dùng khi bản mẫu HTML không có trong repo để đối chiếu; khoảng cách [1, 3, 7, 14, 30] đúng theo bản mẫu.
+- **Lý do:** hàm thuần với thời gian là tham số giống service nhận clock bên C#: test cố định giờ, không cần fake timer. Giữ task 5 đúng phạm vi để lớp lưu trữ thiết kế một lần ở task 9 cho cả SRS lẫn thống kê.
+- **Phương án đã loại:** `Date.now()` trong hàm; lịch chỉ gồm khoảng ngày không có bước phút (thẻ quên phải chờ cả ngày); lưu trạng thái ngay ở task 5 bằng lớp riêng.
+- **Xem lại khi:**
+  - Task 9 làm `lib/storage.ts` lưu thẻ SRS: loại `cardId` trùng (giữ bản ghi cuối), cân nhắc lưu kèm `version` (đổi lịch ôn thì `stepIndex` cũ đổi nghĩa), kiểm từng field khi đọc (`stepIndex` nằm trong độ dài bước của `phase`, `dueAt` là số hữu hạn), mọi đọc/ghi có try/catch như `languages.ts`.
+  - Task 6 dùng `getDueCards`: sau Quên thẻ chỉ đến hạn sau 1 phút nên hàng đợi có thể rỗng dù phiên chưa xong; quyết định cho học trước thẻ `learning` sắp đến hạn hay hiện thông báo chờ (qua i18n).
