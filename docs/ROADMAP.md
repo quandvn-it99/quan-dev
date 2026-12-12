@@ -32,11 +32,17 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Lighthouse ≥ 90 cả 4 mục (PR #44; mobile trên `https://nhatquan.dev` 2026-12-06, Lantern 3 lần, trung vị 96 / 100 / 100 / 100; chi tiết: DECISIONS "Hosting")
 - [x] Deploy nhatquan.dev (task 15: Cloudflare Pages tự build từ `main`, cấu hình trong DECISIONS "Hosting"; phần repo PR #40; production đã lên 2026-12-06; Facebook Sharing Debugger / LinkedIn Post Inspector do người dùng kiểm tra)
 
-## Phase 2 – Luyện tiếng Anh (learn.nhatquan.dev) ⬜
+## Phase 2 – Luyện tiếng Anh (learn.nhatquan.dev) 🟦
 
-- [ ] Chốt tính năng (từ vựng, flashcard, quiz, theo dõi tiến độ…)
-- [ ] Tách code dùng chung sang `packages/ui` nếu cần
-- [ ] `apps/learn` chạy với dữ liệu mẫu (mock) trước khi có API
+Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt quãng, ngữ pháp theo unit, trắc nghiệm, tiến độ)
+
+- [ ] Chuyển `layout.css` sang `packages/ui` (task 2)
+- [ ] `apps/learn` khởi tạo, router + i18n + khung app (task 1, 3)
+- [ ] Dữ liệu mẫu: từ vựng, ngữ pháp, câu hỏi (task 4)
+- [ ] Lõi lặp lại ngắt quãng `lib/srs.ts` có test (task 5)
+- [ ] Thẻ từ, ngữ pháp theo unit, trắc nghiệm nhiều dạng (task 6–8)
+- [ ] Tiến độ và cài đặt trình độ, mục tiêu (task 9)
+- [ ] e2e + axe, deploy learn.nhatquan.dev (task 10–11)
 
 ## Phase 3 – Backend (learn-api.nhatquan.dev) ⬜
 
