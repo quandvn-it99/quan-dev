@@ -54,6 +54,7 @@ Copy-Item apps/web/.env.example apps/web/.env.local  # lần đầu: biến VITE
 pnpm --filter web dev        # chạy trang chính
 pnpm --filter web build      # build
 pnpm --filter web preview    # xem bản build ở cổng 4173 (cấu hình `web-preview` trong .claude/launch.json)
+pnpm --filter learn preview  # bản build của learn, cổng 4176 (cấu hình `learn-preview`)
 pnpm --filter web lint       # ESLint
 pnpm --filter web typecheck  # tsc -b
 pnpm --filter web test       # Vitest

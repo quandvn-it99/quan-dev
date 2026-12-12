@@ -44,6 +44,7 @@
   - Motion giữ **một IntersectionObserver cho cả file test** (theo `document`, không `disconnect`):
     `stubIntersectionObserver` giữ danh sách observer suốt file, chỉ gỡ global sau mỗi test. Từ test thứ hai chunk lazy
     đã nạp nên phần tử Motion có thể render ngay (không qua phần tử tạm) – đừng assert phải có bước thay phần tử.
+  - Test trang có phím tắt (`apps/learn`, `features/cards/CardsPage.test.tsx`): mock `content/contentApi` bằng `vi.mock` + `mockResolvedValue`; bọc hàm thuần cần kiểm lời gọi bằng `vi.fn(original)` trong `vi.mock(..., importOriginal)` (logic thật vẫn chạy). Phím chỉ chạy khi focus trong vùng học: `focusStudyArea()`; cần biết handler có `preventDefault` không thì `dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true }))` rồi đọc `event.defaultPrevented`. Space trên nút đang focus: nhấn giữ `user.keyboard('[Space>]')` – thẻ chưa lật lúc nhấn, chỉ lật khi nhả; test `{Enter}`/`' '` một lần không phân biệt được lật một hay hai lần. Test bảo vệ một guard thì thử phá guard (mutation) để chắc test đỏ. `setup.ts` của learn đặt giảm chuyển động mặc định (như web): animation Motion không chạy trong test trừ khi `setPrefersReducedMotion(false)`.
   - Code Node trong `build/` (plugin Vite, middleware): **không** đặt `// @vitest-environment node` (setup.ts cần
     `document` nên cả file lỗi); jsdom vẫn dùng được `node:http`. Middleware test bằng server thật
     `createServer(...).listen(0, '127.0.0.1')` + thư mục tạm `mkdtemp`, không mock request/response. Hook của plugin
@@ -75,7 +76,7 @@
     (nút Tạm dừng dải tech) quét riêng bằng `AxeBuilder.include(selector)` ở chế độ chuyển động mặc định.
   - Cuộn mượt (`scroll-smooth`): chờ bằng `expect.poll` tới khi đỉnh section bằng `scroll-padding-top`, không đo ngay.
   - Test không ổn định sau 2 lần sửa: dừng, `test.fixme` + lý do, ghi HANDOFF mục "Còn treo", báo người dùng.
-- Kiểm tra trên trình duyệt (pane của Claude, cấu hình `web-preview` sau khi build):
+- Kiểm tra trên trình duyệt (pane của Claude, cấu hình `web-preview` sau khi build; learn dùng `learn-preview`, cổng 4176, cùng cách):
   - Pane bị ẩn hoặc cửa sổ app không trong tầm nhìn: rAF chạy ~1 frame/giây hoặc dừng hẳn, IntersectionObserver không
     báo → animation/reveal trông như "kẹt". Đo trước số frame/giây (rAF trong 1 s). Không đủ thì dùng Edge headless qua
     CDP (WebSocket của Node, `--remote-debugging-port`, cờ `--disable-renderer-backgrounding`, và

@@ -913,7 +913,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   `packages/ui` ngay (cần peer dependency, chưa gán task); bỏ `cn()` khỏi task 3; đặt `title` và chuyển focus vào `<h1>`
   theo từng route (người dùng chốt làm khi có trang thật, không làm ở task này).
 - **Xem lại khi:**
-  - Làm trang thật (task 6–9): `document.title` theo route (`<tên trang> – Learn English`, WCAG 2.4.2) và chuyển focus
+  - Làm trang thật (task 6–9; task 6 chưa làm, xem DECISIONS "Task 6"): `document.title` theo route (`<tên trang> – Learn English`, WCAG 2.4.2) và chuyển focus
     vào `<h1 tabIndex={-1}>` khi đổi route.
   - Deploy (task 11): Cloudflare Pages không có `404.html` nên coi learn là SPA, trả `index.html` cho mọi URL → deep
     link `/grammar` chạy, URL sai trả HTTP 200 kèm `NotFoundPage` (soft 404, chấp nhận). Mở thử cả hai trên production.
@@ -938,7 +938,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Xem lại khi:**
   - Phase 3 nối API: response từ mạng không được TypeScript đảm bảo, cân nhắc kiểm schema lúc chạy (bỏ `as`) và thêm test cho hành vi `getX()`.
   - Hai gợi ý fill-in `q-017`, `q-029` trùng đúng đáp án nên gần như không phải suy nghĩ; cân nhắc gợi ý khác (chữ cái đầu) khi người dùng đọc lại nội dung.
-  - Thêm luật ESLint chặn import `content/data/` cho learn (chỉ `contentApi.ts` được `import()`, test trong `content/` được import tĩnh) khi có component đầu tiên dùng nội dung (task 6).
+  - ~~Thêm luật ESLint chặn import `content/data/` cho learn (chỉ `contentApi.ts` được `import()`, test trong `content/` được import tĩnh) khi có component đầu tiên dùng nội dung (task 6).~~ (xong 2026-12-12, PR #55)
 
 ## 2026-12-12 · Task 5: lõi lặp lại ngắt quãng `lib/srs.ts` – bước học, khoảng cách ôn, chưa lưu trữ (Phase 2, PR #53)
 
@@ -953,4 +953,25 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Phương án đã loại:** `Date.now()` trong hàm; lịch chỉ gồm khoảng ngày không có bước phút (thẻ quên phải chờ cả ngày); lưu trạng thái ngay ở task 5 bằng lớp riêng.
 - **Xem lại khi:**
   - Task 9 làm `lib/storage.ts` lưu thẻ SRS: loại `cardId` trùng (giữ bản ghi cuối), cân nhắc lưu kèm `version` (đổi lịch ôn thì `stepIndex` cũ đổi nghĩa), kiểm từng field khi đọc (`stepIndex` nằm trong độ dài bước của `phase`, `dueAt` là số hữu hạn), mọi đọc/ghi có try/catch như `languages.ts`.
-  - Task 6 dùng `getDueCards`: sau Quên thẻ chỉ đến hạn sau 1 phút nên hàng đợi có thể rỗng dù phiên chưa xong; quyết định cho học trước thẻ `learning` sắp đến hạn hay hiện thông báo chờ (qua i18n).
+  - ~~Task 6 dùng `getDueCards`: sau Quên thẻ chỉ đến hạn sau 1 phút nên hàng đợi có thể rỗng dù phiên chưa xong; quyết định cho học trước thẻ `learning` sắp đến hạn hay hiện thông báo chờ (qua i18n).~~ (xong 2026-12-12, PR #55: cả hai, xem "Task 6")
+
+## 2026-12-12 · Task 6: thẻ từ `/cards` – reducer thuần, màn hình chờ, phím tắt trong vùng học, Motion cho thẻ (Phase 2, PR #55)
+
+- **Quyết định:**
+  - **Phiên học:** `features/cards/flashcardSession.ts` là reducer thuần (action `flip` / `rate` / `studyEarly`, `now` nằm trong action như `srs.ts`), `getSessionView` suy ra `studying` | `waiting` | `complete` từ trạng thái. Phiên lấy **10 từ đầu** của `getVocabulary()` (`SESSION_CARD_LIMIT`; chưa có chọn trình độ, để task 9), mọi thẻ mới và đến hạn ngay. Chỉ chấm được khi thẻ đã lật. Học lại = remount `StudySession` bằng `key` (tạo thẻ mới).
+  - **Thẻ `learning` chưa đến hạn (người dùng yêu cầu xử lý):** hết thẻ đến hạn mà còn thẻ `learning` thì hiện "Nghỉ một chút" + nút "Học ngay" (`studyEarly` học trước thẻ sắp đến hạn nhất); không có đồng hồ tự chạy. Câu chữ không hứa thời gian ("Bạn có thể học ngay hoặc quay lại sau"): bản đầu ghi "sẵn sàng sau khoảng N phút" nhưng màn hình không tự cập nhật, nên `waitMinutes` bị bỏ sau `/review`. Hoàn thành = mọi thẻ đã sang `review` và không còn thẻ đến hạn. Màn hình trống, lỗi tải (`role="alert"`), hoàn thành đều qua i18n.
+  - **Lật 3D bằng CSS:** hai mặt chung một ô lưới (thẻ cao bằng mặt cao hơn, chữ dài không bị cắt ở 375px), `backface-hidden`, `rotate-y-180`, `motion-safe:transition-transform`; mặt đang úp `aria-hidden`. Phần tử chứa chữ Anh/Việt có `lang`.
+  - **Motion (người dùng duyệt, `motion@^15.0.1` cùng bản web):** chỉ `CardTransition` (thẻ trượt vào/ra bằng `AnimatePresence mode="wait"`, chỉ `opacity`/`x`); giảm chuyển động thì chỉ là `<div>`. `domAnimation` nạp động qua `motionFeatures.ts` (chunk riêng ~21 kB gzip); `m`/`AnimatePresence`/`LazyMotion` import tĩnh nên nằm trong chunk chính (148.6 kB gzip, chưa đo bản trước). **Không** chép luật ESLint chặn import Motion của web (`Reveal`/`RevealMotion` là thiết kế riêng của web).
+  - **Phím tắt:** Space/Enter lật, 1–4 chấm, qua `onKeyDown` của `<div role="group" aria-label tabIndex={-1}>` bọc thẻ + nút lật + nút đánh giá. Nút đang focus giữ Space/Enter của chính nó; phím lặp (`event.repeat`) và phím có Ctrl/Meta/Alt bị bỏ qua; ngoài vùng không `preventDefault`. Sau khi chấm focus về nút lật; khi đổi sang màn hình chờ/hoàn thành focus vào `<h2>` (`tabIndex={-1}`). Vùng thẻ có `aria-live="polite"`.
+  - **ESLint (learn):** chặn `import … from '…/content/data/*'` (`no-restricted-imports`) và `import('./data/…')` (selector `ImportExpression`, regex dùng `\x2f` vì esquery không cho dấu `/`); ngoại lệ `contentApi.ts` và test trong `content/`. Kiểm bằng file thử: `./data/x.json`, `../content/data/x.json` bị chặn, `contentXdataY`, `./notdata` thì không.
+  - **Test:** 158 test tổng (task này thêm 49: reducer + `CardsPage`). `src/test/reducedMotion.ts` (chép từ web) + mặc định giảm chuyển động trong `setup.ts`. `CardsPage.test.tsx` mock `contentApi` và bọc `rateSrsCard` bằng `vi.fn(original)` để kiểm đúng lời gọi; phím kiểm bằng `dispatchEvent(new KeyboardEvent(…))` khi cần biết `preventDefault`. Các test Space-trên-nút và `repeat` đã thử phá code: đỏ như mong muốn (test Space ban đầu vẫn xanh khi bỏ đoạn xử lý nút nên đổi sang kiểu nhấn giữ `[Space>]`).
+  - **Đổi kế hoạch (người dùng chọn):** "thêm từ của riêng bạn" (`AddWordForm`) chuyển từ task 6 sang task 9 vì cần lưu trữ. Bảng thư viện của phase-2-learn.md ghi `motion` một dòng "Đã duyệt task 6, dùng ở `apps/learn`".
+  - Thêm cấu hình `learn-preview` (cổng 4176) vào `.claude/launch.json` để xem bản build của learn.
+- **Lý do:** reducer thuần giống state machine/service không có clock bên C#: logic hàng đợi, chờ, hoàn thành test không cần render. Gắn phím tắt vào vùng học thay vì `document` (người dùng chốt sau `/review`) để Space ngoài vùng vẫn cuộn trang và phím đơn không bắt nhầm (WCAG 2.1.4: phím chỉ hoạt động khi component có focus). CSS lo phần lật vì không phụ thuộc state phức tạp; Motion chỉ cho phần cần `AnimatePresence` (animation thoát).
+- **Phương án đã loại:** `document.addEventListener('keydown')` (Space không cuộn, bắt nhầm khi focus ở nơi khác, giữ phím lật liên tục); đồng hồ tự chuyển màn hình chờ sang thẻ khi đến hạn (thêm timer + action `tick`, chưa cần); chép `Reveal`/`RevealMotion` và luật ESLint Motion của web cho learn; `React.lazy` cho cả route `/cards` (`router.test` kiểm h1 đồng bộ ở mọi route); làm `document.title` + focus `<h1>` theo route ngay (đụng mọi trang và `documentMeta.ts`, ngoài phạm vi task).
+- **Xem lại khi:**
+  - Làm `document.title` theo route và chuyển focus vào `<h1>` (WCAG 2.4.2) ở task 7–9 hoặc nhánh riêng; `/cards` hiện vẫn title "Learn English".
+  - Task 9 có `lib/storage.ts`: phiên lấy thẻ đến hạn từ dữ liệu đã lưu thay vì tạo mới; cân nhắc chọn trình độ để lọc từ; thêm `AddWordForm`.
+  - Gợi ý bàn phím trên trang nên nói rõ cần click vào thẻ hoặc Tab tới nút lật trước; `aria-live` bọc cả hai mặt thẻ có thể đọc lặp: thử với NVDA (chưa thử).
+  - Màn hình chờ không tự cập nhật: thêm timer nếu người dùng thấy bất tiện.
+  - Khi trang khác của learn cũng dùng Motion: quyết định có cần luật ESLint kiểu web hay chấp nhận import tĩnh; đo gzip chunk chính trước/sau.
