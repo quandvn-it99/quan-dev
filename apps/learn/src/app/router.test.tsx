@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { getGrammarUnits } from '../content/contentApi';
 import { ROUTE_PATH } from '../content/navigation';
 import { renderRoute } from '../test/renderRoute';
 
@@ -28,8 +29,28 @@ describe('routes', () => {
     expect(await screen.findByRole('button', { name: 'Show answer' })).toBeInTheDocument();
   });
 
+  it('shows the grammar page at /grammar', async () => {
+    renderRoute(ROUTE_PATH.grammar);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Grammar' })).toBeInTheDocument();
+    expect(screen.queryByText('This page is coming soon.')).not.toBeInTheDocument();
+    expect(await screen.findByRole('tablist', { name: 'Level' })).toBeInTheDocument();
+  });
+
+  it('shows a grammar unit at /grammar/:level/:unit, with the Grammar tab current', async () => {
+    // This test reads the real grammar.json: check the unit it relies on first, so a content change fails here.
+    const unit = (await getGrammarUnits()).find((item) => item.id === 'a1-unit-1');
+    expect([unit?.level, unit?.title]).toEqual(['a1', 'To be: am, is, are']);
+
+    renderRoute(`${ROUTE_PATH.grammar}/a1/a1-unit-1`);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'To be: am, is, are' }),
+    ).toBeInTheDocument();
+    expect(getTab('Grammar')).toHaveAttribute('aria-current', 'page');
+  });
+
   it.each([
-    [ROUTE_PATH.grammar, 'Grammar'],
     [ROUTE_PATH.practice, 'Practice'],
     [ROUTE_PATH.progress, 'Progress'],
   ])('shows a temporary page at %s until its feature is built', (path, title) => {
@@ -49,6 +70,7 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Grammar' })).toBeInTheDocument();
     expect(getTab('Grammar')).toHaveAttribute('aria-current', 'page');
     expect(getTab('Home')).not.toHaveAttribute('aria-current');
+    await screen.findByRole('tablist', { name: 'Level' });
   });
 
   it('goes back home from a temporary page', async () => {
@@ -84,11 +106,11 @@ describe('routes', () => {
 
   it('shows the page in Vietnamese after the language changes', async () => {
     const user = userEvent.setup();
-    renderRoute(ROUTE_PATH.grammar);
+    renderRoute(ROUTE_PATH.practice);
 
     await user.click(screen.getByRole('button', { name: 'VI (Tiếng Việt)' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Ngữ pháp' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Luyện tập' })).toBeInTheDocument();
     expect(screen.getByText('Trang này sắp ra mắt.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Về trang chủ' })).toBeInTheDocument();
   });

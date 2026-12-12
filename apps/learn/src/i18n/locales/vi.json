@@ -88,6 +88,69 @@
       "restart": "Học lại"
     }
   },
+  "grammar": {
+    "title": "Ngữ pháp",
+    "description": "Ngữ pháp theo trình độ, từ A1 đến C1. Chọn trình độ rồi mở một unit để xem quy tắc và ví dụ.",
+    "loading": "Đang tải ngữ pháp…",
+    "loadError": {
+      "title": "Không tải được ngữ pháp",
+      "description": "Hãy tải lại trang để thử lại."
+    },
+    "levelTabs": "Trình độ",
+    "levelLabel": "Trình độ {{level}}",
+    "levels": {
+      "a1": {
+        "code": "A1",
+        "name": "Mới bắt đầu"
+      },
+      "a2": {
+        "code": "A2",
+        "name": "Sơ cấp"
+      },
+      "b1": {
+        "code": "B1",
+        "name": "Trung cấp"
+      },
+      "b2": {
+        "code": "B2",
+        "name": "Trên trung cấp"
+      },
+      "c1": {
+        "code": "C1",
+        "name": "Nâng cao"
+      }
+    },
+    "unitsHeading": "Các unit theo trình độ",
+    "unitLabel": "Unit {{order}}",
+    "unitEyebrow": "{{level}} · Unit {{order}}",
+    "noUnits": "Trình độ này chưa có unit nào.",
+    "ruleLabel": "Quy tắc {{number}}",
+    "noContent": {
+      "title": "Nội dung sắp có",
+      "description": "Unit này chưa có quy tắc và ví dụ. Bạn hãy thử unit khác trong lúc chờ."
+    },
+    "unitNotFound": {
+      "title": "Không tìm thấy unit",
+      "description": "Địa chỉ có thể bị gõ sai, hoặc unit này không còn nữa."
+    },
+    "backToUnits": "Về danh sách unit",
+    "structures": {
+      "title": "Cấu trúc đi kèm",
+      "description": "Sau một từ thì dùng gì: V-ing, to V, động từ nguyên mẫu hay giới từ.",
+      "searchLabel": "Tìm mẫu cấu trúc",
+      "searchPlaceholder": "Ví dụ: enjoy, interested",
+      "filterLabel": "Loại mẫu",
+      "forms": {
+        "all": "Tất cả",
+        "verbIng": "V-ing",
+        "toVerb": "to V",
+        "bareVerb": "V nguyên mẫu",
+        "preposition": "Giới từ"
+      },
+      "resultCount": "Số mẫu tìm thấy: {{count}}",
+      "noResults": "Không có mẫu nào khớp. Hãy thử từ khác hoặc loại khác."
+    }
+  },
   "placeholder": {
     "description": "Trang này sắp ra mắt."
   },
