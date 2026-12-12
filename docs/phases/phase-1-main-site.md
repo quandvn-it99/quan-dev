@@ -114,7 +114,7 @@ apps/web/
       Debugger + LinkedIn Post Inspector
     - Ngoài phạm vi: DNS/cấu hình `learn.`, tracking/analytics, `_headers`/`_redirects`, trang 404
 16. `chore/p1-layout-scale` (PR #41, xong): bố cục từ `lg` bằng 90% bản đầu, token + utility trong
-    `src/styles/layout.css` (DECISIONS "Bố cục gọn hơn ở 100%")
+    `packages/ui/layout.css` (DECISIONS "Bố cục gọn hơn ở 100%")
 
 ## Điểm cần học trong phase này
 

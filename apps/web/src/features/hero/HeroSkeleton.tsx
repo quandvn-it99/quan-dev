@@ -49,7 +49,7 @@ export function HeroSkeleton() {
           />
         </h1>
         {/* Headline: one line of text-base / sm:text-lg mono. Same text classes and a 1lh bar, so it follows
-            the line height when the text sizes change (smaller from lg, styles/layout.css). */}
+            the line height when the text sizes change (smaller from lg, packages/ui/layout.css). */}
         <div
           aria-hidden="true"
           className={cn(

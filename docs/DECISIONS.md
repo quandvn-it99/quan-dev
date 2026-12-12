@@ -791,7 +791,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Chữ thân bài ×0.9 (người dùng chọn): `--text-body-sm` 15 → 13.5, `--text-base` 16 → 14.4, `--text-lg` 18 → 16.2,
     `--text-xl` 20 → 18 (đổi biến của Tailwind trong media query; `body` dùng `--text-base`). **Không** co:
     `text-sm`/`text-xs` (12.6/10.8px quá nhỏ), chữ `px` của header/logo/nút ngôn ngữ, `rem` (vùng bấm 44px, spacing).
-  - Token trong `apps/web/src/styles/layout.css` (import trong `index.css`): `--container-page` (`max-w-page`),
+  - Token trong `packages/ui/layout.css` (import trong `index.css`): `--container-page` (`max-w-page`),
     `--spacing-page-gutter`, `--spacing-section`, `--text-display`, `--text-section-title`, `--text-body-sm`; giá trị
     theo breakpoint đặt trong `@layer base` bằng `@variant sm|lg|xl` trên `:root`. Utility `page-container` (header,
     menu mobile, footer, hero, mọi `Section`) và `page-section`.
@@ -854,5 +854,5 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** mỗi task một việc; font, Motion, SEO, `VITE_*` và luật chặn import JSON chỉ thêm khi task sau cần. Bộ công cụ test là dùng lại từ Phase 1 nên không phải thư viện mới.
 - **CI:** thêm job `Learn – lint, typecheck, test, build` (có `pnpm format:check` riêng, không dựa vào job `web`). E2E của learn thêm ở task 10.
 - **Phương án đã loại:** sao chép nguyên `apps/web` (kéo theo code SEO, ảnh OG, profile không liên quan); `passWithNoTests` trong `playwright.config.ts` (không phải option của config, chỉ là cờ CLI).
-- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (khi đó `index.css` của learn import token dùng chung thay vì tự khai báo màu); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
+- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (task 2 chỉ chuyển layout; màu của learn vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
 - **Việc của người dùng (còn treo):** thêm check `Learn – lint, typecheck, test, build` vào ruleset `protect-main` (Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add checks; check đã chạy xanh nên chọn được).

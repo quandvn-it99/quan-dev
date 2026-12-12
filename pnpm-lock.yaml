@@ -194,6 +194,9 @@ importers:
 
   apps/learn:
     dependencies:
+      '@quandev/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       i18next:
         specifier: ^27.2.10
         version: 27.2.10(typescript@6.0.3)
@@ -285,6 +288,9 @@ importers:
       '@fontsource/be-vietnam-pro':
         specifier: ^5.3.0
         version: 5.3.0
+      '@quandev/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -379,6 +385,8 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
+
+  packages/ui: {}
 
 packages:
 

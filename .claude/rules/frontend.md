@@ -67,7 +67,8 @@ src/
 - Bố cục trang (lý do: DECISIONS "Bố cục gọn hơn ở 100%"): khung rộng hết trang dùng `page-container` (chiều rộng
   `max-w-page` + lề `--spacing-page-gutter`), khoảng cách dọc section dùng `page-section`; không viết lại
   `mx-auto max-w-7xl px-4 sm:px-6 xl:px-8`. h1 trang dùng `text-display`, h2 section `text-section-title`, chữ phụ
-  15px `text-body-sm`. Token nằm ở `src/styles/layout.css` (dùng chung cho app learn sau này): đổi chiều rộng trang,
+  15px `text-body-sm`. Token nằm ở `packages/ui/layout.css` (import `@quandev/ui/layout.css`, dùng chung cho
+  `apps/web` và `apps/learn`): đổi chiều rộng trang,
   lề, khoảng cách section và cỡ chữ token theo breakpoint thì sửa biến trong file đó, không thêm `lg:` ở từng
   component. Kích thước riêng của một component (hero: gap, padding, avatar, bio; header: padding) được dùng `lg:`
   tại chỗ.

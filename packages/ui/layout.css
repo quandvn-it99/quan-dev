@@ -1,6 +1,8 @@
 /* Shared page layout: page width, side padding, section spacing and the display text sizes.
-   Written without anything specific to this app, so the learn app (Phase 2) can import the same file: move it to
-   packages/ when apps/learn starts (see docs/DECISIONS.md, "Bố cục gọn hơn ở 100%").
+   Imported by apps/web and apps/learn (`@import '@quandev/ui/layout.css'` after `@import 'tailwindcss'`), so both
+   apps get the same layout (see docs/DECISIONS.md, "Bố cục gọn hơn ở 100%"). Nothing here is specific to one app.
+   A new --text-* token or *-scaled-* utility must also go into extendTailwindMerge of every app's lib/cn.ts
+   (today only apps/web has one).
 
    Desktop (from lg, 1024px) is 90% of the first design: the site looked right at browser zoom 90%, so the
    container, gaps and text are about 0.9 of their old values there. Phones and tablets keep the full sizes. */

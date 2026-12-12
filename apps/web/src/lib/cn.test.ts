@@ -18,7 +18,7 @@ describe('cn', () => {
     expect(cn('text-sm text-muted')).toBe('text-sm text-muted');
   });
 
-  // Font-size tokens of styles/layout.css: without them tailwind-merge took text-body-sm for a color and
+  // Font-size tokens of packages/ui/layout.css: without them tailwind-merge took text-body-sm for a color and
   // dropped it next to text-muted (the skills skeleton lost its 13.5px size).
   it.each(['text-display', 'text-section-title', 'text-body-sm', 'text-banner'])(
     'keeps the layout font size %s next to a color token',

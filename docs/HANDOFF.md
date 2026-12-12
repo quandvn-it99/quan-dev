@@ -20,7 +20,7 @@
 
 ## Việc tiếp theo
 
-1. Task 2 `chore/p2-share-layout-tokens`: chuyển `apps/web/src/styles/layout.css` sang `packages/ui`, cả hai app cùng import; cập nhật `extendTailwindMerge` (`lib/cn.ts`). `apps/learn` hiện tự khai báo màu trong `index.css`, đổi sang token dùng chung.
+1. Task 2 `chore/p2-share-layout-tokens`: chuyển `apps/web/src/styles/layout.css` sang `packages/ui`, cả hai app cùng import; cập nhật `extendTailwindMerge` (`lib/cn.ts`). Task 2 chỉ chuyển layout; màu của `apps/learn` vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau.
 2. Task 3 `feat/p2-app-shell`: react-router-dom, đổi `lang` và `title` theo ngôn ngữ, header có tab, trang chủ tối thiểu.
 3. Task 4 `feat/p2-content-mock`: dữ liệu mẫu từ vựng, ngữ pháp, câu hỏi.
 

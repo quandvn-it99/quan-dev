@@ -7,8 +7,8 @@
 @import '@fontsource/be-vietnam-pro/700.css';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* Page width, side padding, section spacing, display text sizes (shared with the learn app later). */
-@import './layout.css';
+/* Page width, side padding, section spacing, display text sizes (shared with the learn app, packages/ui). */
+@import '@quandev/ui/layout.css';
 
 /* Design tokens: each variable becomes Tailwind utilities, e.g. --color-accent-teal -> bg-accent-teal. */
 @theme {

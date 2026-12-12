@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge, validators } from 'tailwind-merge';
 
 /**
- * tailwind-merge only knows Tailwind's own utilities. The custom ones of src/styles/layout.css must be listed here,
+ * tailwind-merge only knows Tailwind's own utilities. The custom ones of packages/ui/layout.css must be listed here,
  * or they are mis-sorted: an unknown text-* is taken for a COLOR, so cn('text-body-sm text-muted') would drop the
  * font size. Keep this list in step with the --text-* tokens and *-scaled-* utilities of layout.css.
  */
