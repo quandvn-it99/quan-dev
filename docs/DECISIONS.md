@@ -856,7 +856,7 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** mỗi task một việc; font, Motion, SEO, `VITE_*` và luật chặn import JSON chỉ thêm khi task sau cần. Bộ công cụ test là dùng lại từ Phase 1 nên không phải thư viện mới.
 - **CI:** thêm job `Learn – lint, typecheck, test, build` (có `pnpm format:check` riêng, không dựa vào job `web`). E2E của learn thêm ở task 10.
 - **Phương án đã loại:** sao chép nguyên `apps/web` (kéo theo code SEO, ảnh OG, profile không liên quan); `passWithNoTests` trong `playwright.config.ts` (không phải option của config, chỉ là cờ CLI).
-- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (xong 2026-12-12, PR #48; task 2 chỉ chuyển layout; màu của learn vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
+- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (xong 2026-12-12, PR #48; task 2 chỉ chuyển layout; màu của learn vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau); ~~task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ~~ (xong 2026-12-12, PR #49; `index.html` vẫn khởi đầu bằng `en`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
 - **Việc của người dùng (còn treo):** thêm check `Learn – lint, typecheck, test, build` vào ruleset `protect-main` (Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add checks; check đã chạy xanh nên chọn được).
 
 ## 2026-12-12 · Task 2: `layout.css` dùng chung qua gói workspace `@quandev/ui` (Phase 2, PR #48)
@@ -881,5 +881,43 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   (chưa kiểm chứng riêng; CSS build của web không đổi). `layout.css` chỉ khai báo token và
   `@utility` nên không ảnh hưởng; nếu sau này `packages/ui` có component `.tsx` dùng class thì cần thêm `@source` trỏ
   tới gói trong `index.css` của mỗi app.
-- **Xem lại khi:** chuyển màu sang `packages/ui`; learn thêm `cn()` (task 3); `packages/ui` có file TS/TSX (khi đó cần
+- **Xem lại khi:** chuyển màu sang `packages/ui`; ~~learn thêm `cn()` (task 3)~~ (xong 2026-12-12, PR #49: chép từ web, hai bản giống nhau); `packages/ui` có file TS/TSX (khi đó cần
   tsconfig, lint, test cho gói và bước tương ứng trong CI).
+
+## 2026-12-12 · Task 3: khung app của learn – router, tab, `lang`/`title`, `cn()` (Phase 2, PR #49)
+
+- **Quyết định:**
+  - **Router:** `react-router-dom` 7.18.7. Bảng route nằm riêng trong `app/router.tsx` (`APP_ROUTES: RouteObject[]`);
+    `App.tsx` chạy bằng `createBrowserRouter` (tạo một lần ở cấp module), test chạy cùng bảng đó bằng
+    `createMemoryRouter` qua `src/test/renderRoute.tsx`. Route không path `AppShell` (header + `<main>` + `<Outlet />`
+    + `<ScrollRestoration />`) bọc mọi trang; `path: '*'` là `NotFoundPage` nằm trong cùng khung.
+  - **Tab:** `content/navigation.ts` có `ROUTE_PATH` và `NAV_ITEMS` (Home, Flashcards, Grammar, Practice, Progress →
+    `/`, `/cards`, `/grammar`, `/practice`, `/progress`). `NavLink` tự gắn `aria-current="page"`, tab Home có `end` (không
+    thì sáng ở mọi trang). Trang chưa làm: `PlaceholderPage` ("sắp ra mắt") + nút "Về trang chủ", sinh từ `NAV_ITEMS`
+    nên không có link chết; mỗi task sau thay đúng một route. Điện thoại 375px: hàng tab `overflow-x-auto` (cuộn ngang
+    trong hàng, trang không cuộn ngang), không dùng hamburger.
+  - **Ngôn ngữ:** chép từ `apps/web` (`languages.ts`, `i18n/index.ts`, `changeLanguage()`): khoá `quandev.language`,
+    ưu tiên localStorage > `en`, chỉ lưu khi người dùng chọn. `documentMeta.ts` của learn chỉ đổi `<html lang>` và
+    `document.title` (chưa có meta description). `LanguageSwitcher` không có cờ (không thêm `lucide-react`/`FlagIcon`).
+  - **`cn()`:** chép `apps/web/src/lib/cn.ts` (cùng `extendTailwindMerge`) + `cn.test.ts`; thêm `clsx ^2.1.1`,
+    `tailwind-merge ^3.7.3` (người dùng duyệt, ghi vào bảng thư viện của phase-2-learn.md). Không chuyển sang
+    `packages/ui`; màu của learn giữ nguyên. `FOCUS_RING_CLASS` của learn dùng `outline-foreground` (chưa có màu nhấn).
+  - **Test:** `it.each` cho mọi route + `/no-such-page` kiểm tra đúng một `<h1>` (sau `/review`: bản đầu chỉ thử
+    `/grammar`). jsdom không có `scrollTo` mà `ScrollRestoration` gọi nó → `window.scrollTo = vi.fn()` đầu
+    `src/test/setup.ts`. Đã xem trên trình duyệt ở 1024px và 375px, EN và VI, không cuộn ngang.
+- **Lý do:** tách bảng route khỏi `createBrowserRouter` giống tách bảng endpoint khỏi host trong ASP.NET: test dựng lại
+  được ở mọi URL mà không đụng `window.location`. Trang tạm sinh từ cùng `NAV_ITEMS` với header nên tab và route không
+  thể lệch nhau. Chép `cn()` (thay vì đưa vào `packages/ui`) vì đã chốt giữ phạm vi task 3 nhỏ; hai bản phải sửa cùng
+  lúc khi `layout.css` thêm token (đã ghi trong `.claude/rules/frontend.md`).
+- **Phương án đã loại:** hamburger cho 5 tab (thừa ở trang còn rất ít việc); đưa `cn()`/`tailwind-merge` vào
+  `packages/ui` ngay (cần peer dependency, chưa gán task); bỏ `cn()` khỏi task 3; đặt `title` và chuyển focus vào `<h1>`
+  theo từng route (người dùng chốt làm khi có trang thật, không làm ở task này).
+- **Xem lại khi:**
+  - Làm trang thật (task 6–9): `document.title` theo route (`<tên trang> – Learn English`, WCAG 2.4.2) và chuyển focus
+    vào `<h1 tabIndex={-1}>` khi đổi route.
+  - Deploy (task 11): Cloudflare Pages không có `404.html` nên coi learn là SPA, trả `index.html` cho mọi URL → deep
+    link `/grammar` chạy, URL sai trả HTTP 200 kèm `NotFoundPage` (soft 404, chấp nhận). Mở thử cả hai trên production.
+  - Chuyển màu sang `packages/ui` (chưa gán task): cân nhắc đưa luôn `cn()` + `extendTailwindMerge` để hết hai bản giống
+    hệt nhau.
+  - Task 1 ("task 3 thêm `lang` và `title` theo ngôn ngữ") và task 2 ("learn thêm `cn()` (task 3)") đã xong ở đây
+    (2026-12-12, PR #49).

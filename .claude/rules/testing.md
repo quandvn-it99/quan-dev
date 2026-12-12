@@ -29,6 +29,9 @@
   - Clipboard: `userEvent.setup()` gắn clipboard giả vào `navigator` (jsdom không có) → `vi.spyOn(navigator.clipboard,
     'writeText')`. Giả lập trình duyệt không có API: `Reflect.deleteProperty(navigator, 'clipboard')` và assert
     `'clipboard' in navigator` là `false` trước khi render.
+  - Test có router (`apps/learn`): `renderRoute(path)` trong `src/test/renderRoute.tsx` dựng `APP_ROUTES` bằng
+    `createMemoryRouter` (mỗi test một lịch sử, không dùng `window.location`); chỉ `App.test.tsx` render `<App />` với
+    router trình duyệt. `setup.ts` gán `window.scrollTo = vi.fn()` vì jsdom không có và `ScrollRestoration` gọi nó.
   - `src/test/setup.ts` xoá localStorage và đưa ngôn ngữ về `en` trước mỗi test; test cần tiếng Việt thì tự đổi trong test.
   - `setup.ts` cũng cài `matchMedia` giả và đặt **giảm chuyển động** trước mỗi test: `Reveal` render phần tử thường, test
     component không tải chunk `RevealMotion`. Test animation thật: `setPrefersReducedMotion(false)`
