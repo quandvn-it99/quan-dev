@@ -26,6 +26,9 @@ src/
 ```
 
 - `features/*` chỉ import từ `components/`, `hooks/`, `lib/`, `i18n/`, `content/` – không import chéo giữa các feature.
+- Gói dùng chung trong `packages/<tên>`: tên `@quandev/<tên>`, `private`, `exports` liệt kê từng file được dùng; app
+  khai báo `"@quandev/<tên>": "workspace:*"` và import theo tên gói, không dùng đường dẫn tương đối ra ngoài app. Hiện
+  có `@quandev/ui` (chỉ `layout.css`; màu vẫn riêng từng app). Lý do: DECISIONS 2026-12-12 "Task 2".
 - Mỗi thư mục feature có `index.ts` export ra ngoài.
 
 ## Chữ giao diện và dữ liệu nội dung
@@ -76,7 +79,7 @@ src/
     `py-scaled-*`/`top-scaled-*`/`size-scaled-*` (cùng thang số Tailwind, ×0.9 từ `lg`). Vùng bấm (`min-h-11`, `size-11`)
     giữ utility thường. Khoảng cách giữa thẻ (`gap-scaled-*`) và banner (`h-scaled-*`) cũng co.
   - Thêm token chữ (`--text-*`) hoặc utility `*-scaled-*` mới vào `layout.css` thì thêm vào `extendTailwindMerge` của
-    `lib/cn.ts` + test: tailwind-merge coi `text-<lạ>` là màu và xoá nó khi gặp `text-muted`.
+    `lib/cn.ts` **ở mọi app có `cn()`** (hiện chỉ `apps/web`) + test: tailwind-merge coi `text-<lạ>` là màu và xoá nó khi gặp `text-muted`.
   - Từ `lg` chữ `text-base`/`text-lg`/`text-xl`/`text-body-sm` nhỏ hơn 10% (biến đổi trong media query): đo chiều cao
     dòng trên trình duyệt hoặc dùng `em`/`lh`, không viết cứng `h-6`/`h-7` theo cỡ chữ cũ.
 - Lưới thẻ: 4 cột bắt đầu từ `xl`, không từ `lg` (ở 1024px thẻ chỉ còn ~180–220px): `grid sm:grid-cols-2 xl:grid-cols-4`.

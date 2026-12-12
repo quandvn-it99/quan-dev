@@ -800,7 +800,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
     thanh cuộn ngang. Trang ở 1440px cao 5043 → 4767px (padding thẻ, ô icon, dải tech `py-5.5` không co).
 - **Lý do:** gom chiều rộng/lề/khoảng cách section vào token thay vì viết lại `max-w-7xl px-4 sm:px-6 xl:px-8` ở 5
   chỗ; app learn (Phase 2) import cùng file là có cùng bố cục. File nằm trong `apps/web` vì CLAUDE.md chỉ cho tạo
-  `packages/` khi đã có 2 app cần – **khi bắt đầu `apps/learn` chuyển nguyên file sang `packages/`**.
+  `packages/` khi đã có 2 app cần – **khi bắt đầu `apps/learn` chuyển nguyên file sang `packages/`** (đã làm
+  2026-12-12, PR #48: `packages/ui/layout.css`).
 - **Đã loại:** `html { font-size: 90% }` (một dòng nhưng không co giá trị `px`, vùng bấm còn 40px, không có token rõ
   ràng cho app khác); co cả điện thoại (đã gọn, cần chữ ≥16px và vùng bấm 44px); giữ chữ thân bài 16/18px (người
   dùng chọn co).
@@ -846,7 +847,8 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
   - Để sau (không bắt buộc, người dùng chọn chưa làm): khai báo token chữ bằng `theme.text` của tailwind-merge thay
     cho `classGroups['font-size']`.
 - **Xem lại khi:** thêm app/trang mới (dùng `page-container`, phần bên trong thẻ dùng `*-scaled-*`); đổi nội dung
-  hero/kỹ năng thì đo lại khung xương như trên; bắt đầu `apps/learn` thì chuyển `layout.css` sang `packages/`.
+  hero/kỹ năng thì đo lại khung xương như trên; ~~bắt đầu `apps/learn` thì chuyển `layout.css` sang `packages/`~~
+  (xong 2026-12-12, PR #48).
 
 ## 2026-12-12 · Khởi tạo `apps/learn` (Phase 2, task 1, PR #46)
 
@@ -854,5 +856,30 @@ Bổ sung cho mục "Squash merge, PR tiêu đề `#<số> - …`" ở trên.
 - **Lý do:** mỗi task một việc; font, Motion, SEO, `VITE_*` và luật chặn import JSON chỉ thêm khi task sau cần. Bộ công cụ test là dùng lại từ Phase 1 nên không phải thư viện mới.
 - **CI:** thêm job `Learn – lint, typecheck, test, build` (có `pnpm format:check` riêng, không dựa vào job `web`). E2E của learn thêm ở task 10.
 - **Phương án đã loại:** sao chép nguyên `apps/web` (kéo theo code SEO, ảnh OG, profile không liên quan); `passWithNoTests` trong `playwright.config.ts` (không phải option của config, chỉ là cờ CLI).
-- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (task 2 chỉ chuyển layout; màu của learn vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
+- **Xem lại khi:** task 2 chuyển `layout.css` sang `packages/ui` (xong 2026-12-12, PR #48; task 2 chỉ chuyển layout; màu của learn vẫn khai báo riêng trong `index.css`, chuyển sang `packages/ui` ở task sau); task 3 thêm `document.documentElement.lang` và `document.title` theo ngôn ngữ (hiện cố định `en` trong `index.html`); task 10 thêm job e2e và nhớ tắt `no-restricted-imports` cho `e2e/` nếu đọc JSON nội dung.
 - **Việc của người dùng (còn treo):** thêm check `Learn – lint, typecheck, test, build` vào ruleset `protect-main` (Settings → Rules → Rulesets → `protect-main` → Require status checks to pass → Add checks; check đã chạy xanh nên chọn được).
+
+## 2026-12-12 · Task 2: `layout.css` dùng chung qua gói workspace `@quandev/ui` (Phase 2, PR #48)
+
+- **Quyết định:** tạo `packages/ui` (gói `@quandev/ui`, `private`, `exports` chỉ liệt kê `./layout.css`), chuyển
+  `apps/web/src/styles/layout.css` sang `packages/ui/layout.css` bằng `git mv` (giữ lịch sử). `pnpm-workspace.yaml`
+  thêm `packages/*`; web và learn khai báo `"@quandev/ui": "workspace:*"` trong `dependencies` và
+  `@import '@quandev/ui/layout.css'` ngay sau `@import 'tailwindcss'`.
+  - Phạm vi (người dùng chốt): **chỉ layout**. Màu của learn (`--color-background/foreground/muted`) vẫn chép trong
+    `apps/learn/src/styles/index.css`, chuyển sang `packages/ui` ở một task sau (chưa gán task).
+  - `extendTailwindMerge` (người dùng chốt): **giữ ở `apps/web/src/lib/cn.ts`**, chỉ sửa đường dẫn trong comment.
+    Learn chưa có `cn()`; khi có thì cần cùng cấu hình (chép hoặc đưa vào `packages/ui`, hỏi trước).
+  - Kiểm chứng giao diện web không đổi: build vẫn ra `assets/index-SQY2Ffdh.css` (tên theo hash nội dung, trùng bản
+    trước) → CSS giống từng byte, không cần chụp ảnh.
+- **Lý do:** import theo tên gói thay vì đường dẫn tương đối ra ngoài app (`../../../packages/...`); giống hai project
+  .NET cùng tham chiếu một class library. Cloudflare Pages build từ gốc repo (`pnpm install --frozen-lockfile`) nên
+  gói workspace có sẵn, CI cũng vậy. Không thêm thư viện ngoài.
+- **Phương án đã loại:** đường dẫn tương đối tới `packages/ui` (dễ gãy khi đổi chỗ, không rõ phụ thuộc); dùng chung luôn
+  màu và cấu hình tailwind-merge trong task này (ngoài phạm vi kế hoạch task 2, cần `tailwind-merge` làm peer
+  dependency của gói).
+- **Lưu ý:** Tailwind tự tìm class trong thư mục của app (gốc Vite), nên không dựa vào việc nó quét `packages/ui`
+  (chưa kiểm chứng riêng; CSS build của web không đổi). `layout.css` chỉ khai báo token và
+  `@utility` nên không ảnh hưởng; nếu sau này `packages/ui` có component `.tsx` dùng class thì cần thêm `@source` trỏ
+  tới gói trong `index.css` của mỗi app.
+- **Xem lại khi:** chuyển màu sang `packages/ui`; learn thêm `cn()` (task 3); `packages/ui` có file TS/TSX (khi đó cần
+  tsconfig, lint, test cho gói và bước tương ứng trong CI).

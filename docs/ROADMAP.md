@@ -23,7 +23,7 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 - [x] Liên hệ + footer (footer PR #10; section Liên hệ PR #27: thẻ gradient, eyebrow "05", sao chép email, không Zalo)
 - [x] Không render `<ul>` rỗng cho projects, experience, skills (PR #29; thẻ học vấn/ngoại ngữ rỗng ẩn cả thẻ, dải tech ẩn khi rỗng)
 - [x] Animation khi cuộn (Motion), tôn trọng reduced-motion (PR #33, task 12b; `Reveal` + chunk lazy `RevealMotion`, chunk chính giữ ~111 kB gzip, chunk treo/lỗi thì hiện nội dung không animation)
-- [x] Bố cục gọn hơn ở 100%: từ `lg` bằng 90% bản đầu, token dùng chung trong `styles/layout.css` (PR #41)
+- [x] Bố cục gọn hơn ở 100%: từ `lg` bằng 90% bản đầu, token dùng chung trong `styles/layout.css` (PR #41; Phase 2 chuyển sang `packages/ui/layout.css`, PR #48)
 - [x] Responsive (375px → 1440px) (kiểm tra ở 375, 640, 1024, 1280, 1440px, cả EN và VI)
 - [x] SEO: title, meta description, Open Graph, favicon, `robots.txt`, `sitemap.xml` (PR #31, task 12a; JSON-LD Person, URL qua `VITE_SITE_URL`, ảnh OG vẽ bằng `build/og-image/`)
 - [ ] File CV PDF cho nút "Tải CV"
@@ -36,8 +36,8 @@ Chi tiết: `docs/phases/phase-1-main-site.md`
 
 Chi tiết: `docs/phases/phase-2-learn.md` (MVP: thẻ từ lặp lại ngắt quãng, ngữ pháp theo unit, trắc nghiệm, tiến độ)
 
-- [ ] Chuyển `layout.css` sang `packages/ui` (task 2)
 - [x] `apps/learn` khởi tạo: Vite, React, TS strict, ESLint, Vitest, Playwright (config), Tailwind, i18n VI/EN, job CI `Learn` (task 1, PR #46)
+- [x] Chuyển `layout.css` sang `packages/ui` (task 2, PR #48; gói `@quandev/ui`, chỉ layout – màu của learn chuyển sau)
 - [ ] Router + khung app (task 3)
 - [ ] Dữ liệu mẫu: từ vựng, ngữ pháp, câu hỏi (task 4)
 - [ ] Lõi lặp lại ngắt quãng `lib/srs.ts` có test (task 5)

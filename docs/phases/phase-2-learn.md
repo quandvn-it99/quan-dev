@@ -46,12 +46,12 @@ apps/learn/
 
 Quy ước giữ như Phase 1: props khai báo bằng `type`, không `any`, không hard-code chuỗi hiển thị, nội dung học đi qua `content/` còn chữ giao diện đi qua i18n.
 
-Chia sẻ bố cục: `apps/web/src/styles/layout.css` sẽ chuyển sang `packages/ui/` ngay trong task đầu tiên của Phase 2, vì từ đây có hai app dùng chung (DECISIONS 2026-12-06, "Bố cục gọn hơn").
+Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` sang `packages/ui/` (task 2, PR #48), vì từ đây có hai app dùng chung (DECISIONS 2026-12-06, "Bố cục gọn hơn").
 
 ## Task (mỗi task = 1 nhánh = 1 PR, theo thứ tự)
 
 1. `chore/p2-init-learn-app` – tạo `apps/learn` (Vite, React, TS strict, ESLint, Prettier, Vitest, Playwright), thêm vào pnpm workspace. (PR #46, xong; kèm job CI `Learn – lint, typecheck, test, build`, chưa có trong ruleset)
-2. `chore/p2-share-layout-tokens` – chuyển `layout.css` sang `packages/ui`, `apps/web` và `apps/learn` cùng import; cập nhật `extendTailwindMerge`.
+2. `chore/p2-share-layout-tokens` – chuyển `layout.css` sang `packages/ui`, `apps/web` và `apps/learn` cùng import; cập nhật `extendTailwindMerge`. (PR #48, xong; gói `@quandev/ui`, chỉ layout – màu của learn và `extendTailwindMerge` cho learn để task sau, DECISIONS 2026-12-12 "Task 2")
 3. `feat/p2-app-shell` – react-router-dom, i18n VI/EN, header có tab, trang chủ tối thiểu.
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`.
 5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ.
