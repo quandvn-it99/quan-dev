@@ -109,6 +109,11 @@ src/
       thay toàn bộ options). Chỉ animate `opacity`/`transform` (không CLS). Thẻ có hover nhấc lên vẫn dùng `translate` của Tailwind – cộng dồn với
       `transform` của Motion, không giành nhau.
   - `apps/learn` (task 6): Motion chỉ dùng cho thẻ vào/ra ở `features/cards/CardTransition.tsx` (kiểm tra `useReducedMotion`, `domAnimation` nạp động qua `motionFeatures.ts`); **không** có luật ESLint chặn import Motion như web. Lý do: DECISIONS 2026-12-12 "Task 6".
+  - `apps/learn` hiệu ứng canvas/âm thanh: logic là hàm thuần nhận phụ thuộc tiêm vào (`lib/confetti.ts` nhận `random` và
+    `FrameScheduler`, `lib/soundEffects.ts` nhận `AudioContextFactory`), component/hook chỉ nối vào React
+    (`components/ui/ConfettiBurst.tsx`, `hooks/useSoundEffects.ts`). Confetti không render khi giảm chuyển động; âm thanh
+    **không** tắt theo giảm chuyển động (chỉ theo nút trong cài đặt). Không thêm thư viện hiệu ứng. Lý do: DECISIONS
+    2026-12-12 "Giao diện learn theo bản mẫu".
   - Nội dung tự chạy quá 5 giây (dải chạy ngang…): có nút tạm dừng (`aria-pressed`, nhãn cố định) – WCAG 2.2.2.
     Dừng bằng `animation-play-state` luôn kèm variant (`motion-safe:hover:`, `motion-safe:group-data-paused:`) để quy
     tắc đứng sau `motion-safe:animate-*` trong CSS (shorthand `animation:` đặt lại `running`). Không dừng theo
@@ -130,6 +135,11 @@ src/
     có, và xô lệch ngoài viewport hầu như không tính vào CLS. Ghi rõ "gần đúng" trong comment của file khung xương.
 - Thẻ và khối khung xương dùng chung từ `components/ui/` (`CARD_CLASS`, `CARD_HOVER_CLASS`, `SKELETON_BONE_CLASS`);
   class riêng của thẻ (padding, layout, `relative`) thêm ở feature, không sửa hằng dùng chung.
+  - `apps/learn` còn có `PRIMARY_BUTTON_CLASS`/`GHOST_BUTTON_CLASS` (`components/ui/buttonClasses.ts`) và
+    `PAGE_TITLE_CLASS`/`PAGE_DESCRIPTION_CLASS` (`components/layout/pageClasses.ts`); trang mới dùng các hằng này. Chữ
+    trắng trên gradient dùng stop `accent-pink-strong`/`accent-violet-strong` (màu nhấn thường không đủ 4.5:1).
+- Phần tử nằm trong vùng `overflow-x-auto` (hàng tab cuộn ngang) không dùng `box-shadow` lớn: `overflow-y` cũng thành
+  `auto` nên bóng bị cắt thành ô vuông mờ.
 - Ảnh: có `alt`, `width`/`height`, `loading="lazy"` trừ ảnh đầu trang (ảnh đầu trang: không lazy, `fetchPriority="high"`). Ưu tiên `.webp`.
   - Ảnh nội dung có kích thước quy ước, ghi trong comment của field và kiểm tra đường dẫn trong `profileData.test.ts`
     (ảnh dự án: 1280×720 WebP, `/images/projects/<id>.webp`); `width`/`height` lấy từ hằng theo quy ước đó.
@@ -143,7 +153,8 @@ src/
     điều khiển đi kèm.
 - Mọi chữ giao diện qua `t('...')`, dữ liệu nội dung qua `useProfile()` (xem mục trên); không viết cứng chữ trong component. Thêm khoá mới thì thêm **cả** `vi.json` và `en.json`.
   - Ngoại lệ: tên ngôn ngữ viết bằng chính ngôn ngữ đó (endonym: `English`, `Tiếng Việt`) và mã `EN`/`VI` trong `i18n/languages.ts`, `components/ui/LanguageSwitcher.tsx` – không dịch. Phần tử chứa chữ khác ngôn ngữ trang phải có thuộc tính `lang` (WCAG 3.1.2).
-  - Ngoại lệ: logo thương hiệu `<nhatquan.dev />` trong `components/layout/Header.tsx` – không dịch.
+  - Ngoại lệ: logo thương hiệu `<nhatquan.dev />` trong `components/layout/Header.tsx` – không dịch. Learn:
+    `BRAND_NAME = 'EnglishUp'` trong `apps/learn/src/components/layout/Header.tsx` (`lang="en"`), cũng không dịch.
   - Ngoại lệ: tên thương hiệu của link mạng xã hội (`LinkedIn`, `GitHub`, `Facebook`) trong
     `features/contact/contactLinks.ts` – không dịch.
   - Ngoại lệ: `hero.fallbackName` (tên hiển thị trong i18n) chỉ dùng cho `<h1>` của hero ở trạng thái `error` – lúc đó
@@ -188,6 +199,6 @@ src/
     trang không lọt qua làm số đo đổi theo vị trí. Ghi số đo vào DECISIONS. Thẻ "mờ" (trạng thái phụ) dùng màu `text-muted`/viền, không dùng `opacity` cho cả thẻ.
 - Trạng thái không chỉ dựa vào màu (WCAG 1.4.1): kèm chữ (nhãn qua `t()`) và một dấu hiệu khác (icon, viền nét đứt),
   như thẻ chứng chỉ "Đang chuẩn bị".
-- Icon: lucide-react. Không dùng logo/thương hiệu của người khác (vd Anthropic/Claude) làm hình trang trí.
+- Icon: lucide-react (`apps/learn` chưa cài: trang chủ dùng emoji `aria-hidden` như bản mẫu; cần icon thì hỏi cài). Không dùng logo/thương hiệu của người khác (vd Anthropic/Claude) làm hình trang trí.
 - Mục tiêu Lighthouse ≥ 90 cho cả 4 mục (Performance, Accessibility, Best Practices, SEO).
 - Mobile-first: thiết kế từ 375px trở lên.

@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Chuyển prototype học tiếng Anh (một file HTML đã làm trong phiên Claude) sang `apps/learn`: React + TypeScript strict, Tailwind, i18n VI/EN, chạy hoàn toàn bằng dữ liệu mock và `localStorage`. Chưa có backend; Phase 3 sẽ thay lớp dữ liệu bằng API.
+Chuyển prototype học tiếng Anh (file HTML của người dùng, `docs/design/prototype/index.html`, chỉ nằm trên máy, không commit) sang `apps/learn`: React + TypeScript strict, Tailwind, i18n VI/EN, chạy hoàn toàn bằng dữ liệu mock và `localStorage`. Chưa có backend; Phase 3 sẽ thay lớp dữ liệu bằng API.
 
 Phạm vi MVP đã chốt với người dùng: **thẻ từ có lặp lại ngắt quãng, ngữ pháp theo unit, trắc nghiệm nhiều dạng, theo dõi tiến độ, chọn trình độ thủ công**. Để sau (Phase 2b, nếu muốn): xếp trình độ CEFR bằng bài kiểm tra, nghe và đọc, thi thử có đồng hồ, huy hiệu.
 
@@ -58,9 +58,10 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 4. `feat/p2-content-mock` – `content/data/*.json` cho từ vựng (khoảng 50), ngữ pháp theo unit (A1–C1), câu hỏi (khoảng 30); `contentApi.ts` đọc qua `import()` động như `profileApi`. (PR #51, xong; thêm mẫu cấu trúc V-ing/to V/giới từ `structures.json` và test dữ liệu; DECISIONS 2026-12-12 "Task 4")
 5. `feat/p2-srs-core` – `lib/srs.ts`: tính ngày ôn kế tiếp từ đánh giá Quên/Khó/Được/Dễ; unit test đầy đủ. (PR #53, xong; chỉ hàm thuần, chưa lưu trữ – `lib/storage.ts` ở task 9; DECISIONS 2026-12-12 "Task 5")
 6. `feat/p2-flashcards` – thẻ lật, đánh giá, hàng đợi thẻ đến hạn. (PR #55, xong; phiên 10 từ, màn hình chờ/trống/hoàn thành, phím tắt trong vùng học, Motion cho thẻ vào/ra; "thêm từ của riêng bạn" chuyển sang task 9; DECISIONS 2026-12-12 "Task 6")
+   - Thêm ngoài kế hoạch (người dùng yêu cầu): `feat/p2-prototype-ui` – giao diện theo bản mẫu cho các trang đã có: token, header, trang chủ, thẻ từ, confetti, `lib/soundEffects.ts` + `useSoundEffects`. (PR #57, xong; chức năng bản mẫu ngoài MVP liệt kê ở DECISIONS 2026-12-12 "Giao diện learn theo bản mẫu")
 7. `feat/p2-grammar-units` – danh sách trình độ, trang unit `/grammar/:level/:unit`.
-8. `feat/p2-practice-quiz` – phiên 8 câu, ba dạng (chọn đáp án, điền từ, sắp xếp câu), giải thích sau mỗi câu; dùng `useReducer`.
-9. `feat/p2-progress-settings` – `lib/storage.ts`, thống kê đúng/sai theo kỹ năng, lịch sử điểm, chọn trình độ, mục tiêu mỗi ngày, thêm từ của riêng bạn (`AddWordForm`; chuyển từ task 6 vì từ người dùng thêm cần lưu trữ, nếu không sẽ mất khi tải lại trang).
+8. `feat/p2-practice-quiz` – phiên 8 câu, ba dạng (chọn đáp án, điền từ, sắp xếp câu), giải thích sau mỗi câu; dùng `useReducer`; phát âm thanh đúng/sai qua `useSoundEffects`.
+9. `feat/p2-progress-settings` – `lib/storage.ts`, thống kê đúng/sai theo kỹ năng, lịch sử điểm, chọn trình độ, mục tiêu mỗi ngày, nút bật/tắt âm thanh, thêm từ của riêng bạn (`AddWordForm`; chuyển từ task 6 vì từ người dùng thêm cần lưu trữ, nếu không sẽ mất khi tải lại trang).
 10. `test/p2-e2e-axe` – e2e cho luồng học thẻ, làm trắc nghiệm và trang tiến độ; axe chặn `serious`/`critical`.
 11. `chore/p2-deploy` – Cloudflare Pages project cho learn; người dùng đặt biến và gắn tên miền; bổ sung check mới vào ruleset.
 
@@ -68,7 +69,7 @@ Chia sẻ bố cục: `layout.css` đã chuyển từ `apps/web/src/styles/` san
 
 - **Dữ liệu chỉ nằm trên trình duyệt:** đổi máy là mất tiến độ. Có chức năng sao lưu bằng mã (đã có trong prototype) để giảm rủi ro; đồng bộ thật là việc của Phase 3.
 - **Nội dung mẫu:** Claude viết khoảng 50 từ và 30 câu; cần người dùng đọc lại trước khi coi là hoàn chỉnh.
-- **Animation:** prototype dùng nhiều hiệu ứng. Giữ nguyên quy ước Phase 1: CSS cho animation lặp, Motion cho animation theo tương tác, tôn trọng reduced-motion.
+- **Animation:** prototype dùng nhiều hiệu ứng. Giữ nguyên quy ước Phase 1: CSS cho animation lặp, Motion cho animation theo tương tác, tôn trọng reduced-motion. Confetti là canvas tự viết, không render khi giảm chuyển động (PR #57).
 - **Phát âm:** chỉ dùng `speechSynthesis` của trình duyệt. Nhận dạng giọng nói để sau.
 
 ## Điểm cần học trong phase này
